@@ -1354,7 +1354,7 @@ function updDrive(dt){const D=DRV;if(D.end)return;
   if(gas)D.v=Math.min(vmax,D.v+(D.v<0?14:8.5)*dt);else if(brk)D.v=D.v>0.3?Math.max(0,D.v-17*dt):Math.max(-5,D.v-5*dt);else D.v+=(0-D.v)*Math.min(1,dt*0.35);
   if(D.v>vmax)D.v=Math.max(vmax,D.v-6*dt);
   D.steer+=(st-D.steer)*Math.min(1,dt*7);const tr=1.55*clamp(Math.abs(D.v)/7,0,1)*(1-0.35*Math.abs(D.v)/27)*Math.sign(D.v||1);
-  D.cy-=D.steer*tr*dt;if(Math.abs(st)<0.1)D.cy*=1-Math.min(1,dt*1.1);D.cy=clamp(D.cy,-0.85,0.85);
+  D.cy-=D.steer*tr*dt;if(Math.abs(st)<0.1)D.cy*=1-Math.min(1,dt*0.08);D.cy=clamp(D.cy,-0.85,0.85);
   const px=D.x,pz=D.z,pcy=D.cy;D.x+=-Math.sin(D.cy)*D.v*dt;D.z+=-Math.cos(D.cy)*D.v*dt;
   D.hitCd-=dt;D.wallCd-=dt;
   // walls / kerbs
