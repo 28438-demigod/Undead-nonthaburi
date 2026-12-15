@@ -100,7 +100,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (orientation:portrait) and (pointer:coarse){#rot{display:grid}}
 @media (pointer:coarse){#sub{bottom:auto;top:26%;font-size:16px}#pop{top:18%}}
 @media (max-width:760px),(max-height:480px){.panel{grid-template-columns:1fr}.story{max-height:none}.scr{place-items:start center}#hint{display:none}#obj{font-size:13px}}
-@media (pointer:coarse) and (max-height:340px){.tb{width:46px;height:46px;font-size:12px}.tb.big{width:62px;height:62px;font-size:14px}#btns{gap:6px;bottom:8px}#tl{width:min(200px,30vw)}#tl small{font-size:11px}#tr{font-size:12px}#ammo{font-size:17px}#stealth{font-size:12px;margin-top:2px}#bBag{top:74px;width:44px;height:44px}#bPause{width:36px;height:36px;top:4px}body.tch #obj{top:44px;font-size:12px}#timer{top:62px;font-size:17px}#sub{font-size:14px;top:22%}#joy{width:96px;height:96px;margin:-48px}}
+@media (pointer:coarse) and (max-height:340px){#bGas{width:84px;height:84px}#bBrake{width:62px;height:62px}.tb{width:46px;height:46px;font-size:12px}.tb.big{width:62px;height:62px;font-size:14px}#btns{gap:6px;bottom:8px}#tl{width:min(200px,30vw)}#tl small{font-size:11px}#tr{font-size:12px}#ammo{font-size:17px}#stealth{font-size:12px;margin-top:2px}#bBag{top:74px;width:44px;height:44px}#bPause{width:36px;height:36px;top:4px}body.tch #obj{top:44px;font-size:12px}#timer{top:62px;font-size:17px}#sub{font-size:14px;top:22%}#joy{width:96px;height:96px;margin:-48px}}
+#qte{position:fixed;inset:0;pointer-events:auto;z-index:4;touch-action:none;cursor:pointer}
+#qte .qb{position:absolute;left:50%;bottom:calc(11vh + 18px);transform:translateX(-50%);width:min(520px,72vw);text-align:center}
+#qtT{font-weight:800;font-size:clamp(24px,4.6vw,42px);color:#fff;text-shadow:0 3px 10px #000;animation:qp .3s ease-in-out infinite alternate}@keyframes qp{to{transform:scale(1.08)}}
+.qbar{height:22px;border:2px solid #fff;border-radius:12px;background:#8a1a12;overflow:hidden;margin-top:8px;box-shadow:0 0 14px #000}
+.qbar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#e8a33a,#ffd27a)}
+#qte small{display:flex;justify-content:space-between;font-size:14px;margin-top:3px;text-shadow:0 1px 3px #000}
+#dbtns{position:absolute;right:max(16px,3vw);bottom:max(14px,5vh);display:flex;gap:16px;align-items:end;pointer-events:auto}
+#bGas{width:104px;height:104px;font-size:20px;background:#1f6a2acc;border-color:#9fe0a0}#bBrake{width:78px;height:78px;font-size:16px}
+#bGas.on{background:#3a9a4a}#bBrake.on{background:#a0201a}
 #load{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:18px;opacity:.8}
 </style>
 </head>
@@ -109,7 +118,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <canvas id="cv"></canvas>
 
 <div id="hud" class="hide">
-  <div id="tl"><b>เต้</b> <small id="loc">นนทบุรี · ม.ค. 2567 · 23:47 น.</small>
+  <div id="tl"><b id="tlN">เต้</b> <small id="loc">นนทบุรี · ม.ค. 2567 · 23:47 น.</small>
     <div class="bar" id="hpb"><i></i></div>
     <div class="bar" id="stb"><i></i></div>
   </div>
@@ -140,6 +149,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <button class="tb" id="bAim">เล็ง</button>
     <button class="tb big" id="bAtk">แทง</button>
   </div>
+  <div id="dbtns" class="hide"><button class="tb" id="bBrake">เบรก</button><button class="tb big" id="bGas">เร่ง</button></div>
 </div>
 
 <div id="bag" class="hide"><div class="bagH"><b>กระเป๋า</b><button id="bagX">ปิด ✕</button></div><div id="bagL"></div></div>
@@ -150,8 +160,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       <h1>UNDEAD<br>NONTHABURI<span>ซอมบี้บุกนนท์</span></h1>
       <div class="chap">บทที่ 1 · ตรอกมืด</div>
       <div class="who">
-        <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="#3a2a1c"/><circle cx="23" cy="21" r="9" fill="#a8693f"/><g fill="#15100c"><circle cx="15" cy="15" r="4"/><circle cx="20" cy="11" r="4.5"/><circle cx="26" cy="11" r="4.5"/><circle cx="31" cy="15" r="4"/><circle cx="17" cy="12" r="3"/><circle cx="29" cy="12" r="3"/></g><path d="M9 46c2-9 8-13 14-13s12 4 14 13z" fill="#e6e1f2"/></svg>
-        <div><b>เต้</b> · อายุ 15 · ผิวแทน ผมหยิก สูง 166 ซม. ผอมลีน<br>อาวุธ: มีด และปืนพกจากลิ้นชักของพ่อ (กระสุน 14 นัด)</div>
+        <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="#3a2a1c"/><circle cx="23" cy="21" r="9" fill="#a8693f"/><g fill="#15100c"><circle cx="15" cy="15" r="4"/><circle cx="20" cy="11" r="4.5"/><circle cx="26" cy="11" r="4.5"/><circle cx="31" cy="15" r="4"/><circle cx="17" cy="12" r="3"/><circle cx="29" cy="12" r="3"/></g><path d="M9 46c2-9 8-13 14-13s12 4 14 13z" fill="#1d1d21" stroke="#4a4a52"/></svg>
+        <div><b>เต้</b> · อายุ 15 · ผิวแทน ผมหยิก สูง 166 ซม. ผอมลีน · เสื้อเชิ้ตดำ ยีนส์น้ำเงิน<br>อาวุธ: มีด และปืนพกจากลิ้นชักของพ่อ (กระสุน 14 นัด)</div>
       </div>
       <button class="main" id="bStart">เริ่มเล่น</button><button class="ghost" id="bQuick">ข้ามคัทซีน เล่นเลย</button><button class="ghost hide" id="bCont">เล่นต่อจากจุดเซฟ</button>
       <div class="ctr" id="ctrT">คอม: WASD เดิน · Shift วิ่ง · C ย่อ · คลิกซ้ายมีด · คลิกขวาปืน · F ไฟฉาย<br>มือถือ: ถือแนวนอน จอยซ้ายเดิน · ลากฝั่งขวาหมุนกล้อง</div>
@@ -167,8 +177,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 <div class="scr hide" id="pause"><div class="mid"><h2>หยุดเกม</h2><p>ซอมบี้ยังรออยู่ในความมืด</p><button class="main" id="bResume">เล่นต่อ</button><button class="ghost hide" id="bLoad">กลับจุดเซฟ</button><button class="ghost" id="bRestart">เริ่มบทใหม่</button></div></div>
 <div class="scr hide" id="dead"><div class="mid"><h2 style="color:var(--red)">เต้ไม่รอด…</h2><p id="deadT">พี่เตยยังรออยู่ ลองอีกครั้ง</p><button class="main" id="bRetry">ลองใหม่</button></div></div>
-<div class="scr hide" id="end"><div class="mid"><h2>บทที่ 1 · ยังไม่จบ</h2><p>เต้เจอพี่เตยกับพี่ผิง โกยเสบียงจากร้านขายของชำ แล้วช่วยกันเสริมรั้วรอบบ้านได้ทันก่อนซอมบี้มาถึง…</p><div class="stats" id="stats"></div><p style="opacity:.7;font-size:14px">โปรดติดตามตอนต่อไป</p><button class="main" id="bAgain">เล่นต่อจากจุดเซฟ</button><button class="ghost" id="bNew">เริ่มใหม่ตั้งแต่ต้น</button><button class="ghost" id="bReplay">ดูคัทซีนตั้งแต่ต้น</button></div></div>
+<div class="scr hide" id="end"><div class="mid"><h2>บทที่ 1 · ยังไม่จบ</h2><p>เต้พาพี่เตยกับพี่ผิงหนีออกทางหลังบ้าน ขับรถฝ่าซอมบี้ไปตามถนนใหญ่ เจอโจรดักปล้น แล้วได้จอนเพื่อนสนิทมาช่วยไว้… ตอนนี้ทุกคนกำลังมุ่งหน้าไปบางม่วง</p><div class="stats" id="stats"></div><p style="opacity:.7;font-size:14px">โปรดติดตามตอนต่อไป</p><button class="main" id="bAgain">เล่นต่อจากจุดเซฟ</button><button class="ghost" id="bNew">เริ่มใหม่ตั้งแต่ต้น</button><button class="ghost" id="bReplay">ดูคัทซีนตั้งแต่ต้น</button></div></div>
 <div id="cine" class="hide"><div id="card" class="hide"></div><div id="cineFade"></div><div id="cap"></div><button id="bSkip">ข้ามคัทซีน ▶▶</button></div>
+<div id="qte" class="hide"><div class="qb"><div id="qtT">แตะจอรัว ๆ !</div><div class="qbar"><i id="qtB"></i></div><small><span>◀ โจรแย่งได้</span><span>เต้แย่งคืน ▶</span></small></div></div>
 <div id="rot">หมุนโทรศัพท์เป็นแนวนอน<br>เพื่อเล่นเกม</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -217,6 +228,7 @@ const winLit=ctex(64,64,(g,w,h)=>{g.fillStyle='#ffcf7a';g.fillRect(0,0,w,h);g.fi
 const winDark=ctex(64,64,(g,w,h)=>{g.fillStyle='#14171d';g.fillRect(0,0,w,h);g.fillStyle='#2a2f38';g.fillRect(6,6,22,22);g.fillStyle='#555';g.fillRect(0,0,w,4);g.fillRect(0,h-4,w,4);g.fillRect(30,0,4,h);g.fillRect(0,30,w,4);for(let i=0;i<8;i++){g.fillStyle='#777';g.fillRect(i*8+2,0,2,h)}});
 const shutM=new THREE.MeshPhongMaterial({map:shutT,color:0xaaaaaa,shininess:20});
 const winLitM=new THREE.MeshBasicMaterial({map:winLit,color:0xcc9a55});
+const pingWinM=new THREE.MeshBasicMaterial({map:winLit,color:0xcc9a55});
 const winDarkM=new THREE.MeshPhongMaterial({map:winDark});
 const PG={};const pg=(w,h)=>PG[w+'_'+h]||(PG[w+'_'+h]=new THREE.PlaneGeometry(w,h));
 const WM={};const wallMat=c=>WM[c]||(WM[c]=new THREE.MeshPhongMaterial({map:grime,color:c,shininess:3}));
@@ -375,7 +387,7 @@ function makeHuman(o){
   add(bx(0.34,0.16,0.2),pants,0,0.02,0,hips);
   const torso=new THREE.Group();torso.position.y=0.06;hips.add(torso);
   add(bx(o.tw||0.36,0.56,0.2),shirt,0,0.3,0,torso);
-  if(o.collar)add(bx(0.24,0.06,0.22),mat('#d8d2e6'),0,0.58,0.01,torso);
+  if(o.collar)add(bx(0.24,0.06,0.22),mat(o.collarC||'#d8d2e6'),0,0.58,0.01,torso);
   add(bx(0.1,0.08,0.1),skin,0,0.62,0,torso);
   const head=new THREE.Group();head.position.y=0.7;torso.add(head);
   add(bx(0.21,0.25,0.22),skin,0,0.04,0,head);
@@ -406,12 +418,12 @@ function pose(h,o){
   h.head.rotation.set(0,0,0);
 }
 function makeTae(){
-  const t=makeHuman({skin:'#a0643c',shirt:'#e7e3f3',pants:'#1f2a44',shoe:'#e8e8e8',tw:0.34,scale:0.975,collar:true});
+  const t=makeHuman({skin:'#a0643c',shirt:'#1c1c20',pants:'#2e4f80',longPants:true,shoe:'#e8e8e8',tw:0.34,scale:0.975,collar:true,collarC:'#26262b'});
   const hm=mat('#16110d',{shininess:15});const hg=new THREE.SphereGeometry(0.055,6,5);
   for(let i=0;i<46;i++){const a=rnd()*2*PI,e=R(-0.15,1.25);const x=Math.cos(a)*Math.cos(e)*0.13,y=Math.sin(e)*0.12+0.1,z=Math.sin(a)*Math.cos(e)*0.13;if(z>0.07&&y<0.13)continue;add(hg,hm,x,y,z,t.head).scale.setScalar(R(0.8,1.25))}
   for(let i=0;i<7;i++)add(hg,hm,-0.1+i*0.034,0.15,0.1,t.head);
   const nk=add(new THREE.TorusGeometry(0.075,0.006,4,16),mat('#d8d8e0',{shininess:90}),0,0.6,0.02,t.torso);nk.rotation.x=PI/2.3;
-  add(bx(0.09,0.09,0.01),mat('#d4d0e2'),0.08,0.38,0.101,t.torso);
+  for(let i=0;i<4;i++)add(bx(0.018,0.018,0.012),mat('#6a6a70'),0,0.5-i*0.12,0.102,t.torso);add(bx(0.012,0.5,0.008),mat('#121214'),0,0.3,0.101,t.torso);
   const kn=new THREE.Group();add(bx(0.035,0.04,0.12),mat('#2a1a10'),0,0,0.02,kn);add(bx(0.012,0.05,0.24),mat('#d8dde2',{shininess:120}),0,0,0.2,kn);kn.position.set(0,-0.57,0.02);kn.rotation.x=PI/2;t.armR.add(kn);t.knife=kn;
   const gn=new THREE.Group();add(bx(0.05,0.08,0.22),mat('#1a1a1a',{shininess:60}),0,0.03,0.06,gn);add(bx(0.045,0.12,0.06),mat('#2a2018'),0,-0.04,-0.02,gn);gn.position.set(0,-0.6,0.02);gn.rotation.x=PI/2;t.armR.add(gn);gn.visible=false;t.gun=gn;
   return t}
@@ -423,7 +435,7 @@ scene.add(camera);
 const vm=new THREE.Group();camera.add(vm);vm.visible=false;
 const vmArm=new THREE.Group();vm.add(vmArm);
 const vPlank=new THREE.Group();vm.add(vPlank);add(bx(1.3,0.05,0.26),mat('#b08a5a'),0,0,0,vPlank);add(bx(0.09,0.09,0.11),mat('#a0643c'),-0.32,0.04,0.02,vPlank);add(bx(0.09,0.09,0.11),mat('#a0643c'),0.32,0.04,0.02,vPlank);vPlank.position.set(0,-0.3,-0.55);vPlank.rotation.set(0.1,0.12,0.06);vPlank.visible=false;
-add(bx(0.11,0.11,0.26),mat('#e7e3f3'),0,-0.02,0.28,vmArm);
+add(bx(0.11,0.11,0.26),mat('#1c1c20'),0,-0.02,0.28,vmArm);
 add(bx(0.075,0.075,0.34),mat('#a0643c'),0,0,0.02,vmArm);
 add(bx(0.09,0.1,0.11),mat('#a0643c'),0,0,-0.18,vmArm);
 const vKnife=new THREE.Group();vmArm.add(vKnife);vKnife.position.set(0,0.02,-0.2);
@@ -453,7 +465,7 @@ function spawnZ(x,z,rot,state,horde){
   const o={h,mk,x,z,rot,state,hx:x,hz:z,hp:100,sus:0,lx:x,lz:z,atk:0,atkA:0,stag:0,kx:0,kz:0,ph:R(0,6),los:false,losT:R(0,0.3),nolos:0,wt:R(1,4),tx:x,tz:z,horde:!!horde,dead:false,dt:0,groan:R(2,8),limp:R(0.5,1),spd:horde?R(2.4,2.9):R(2.1,2.6),eatPh:R(0,6),sc:h.body.scale.x};
   Z.push(o);return o}
 const SPAWNS=[[1.2,-15,PI,'idle'],[-1.6,-29.2,PI/2,'eat'],[1.5,-44,PI,'wander'],[-0.5,-58,0.6,'idle'],[13,-63.6,PI/2,'idle'],[24,-62,-PI/2,'wander'],[33.5,-64.5,PI/2+0.4,'eat'],[40,-76,PI,'idle'],[39,-89,0,'wander'],[41.5,-96,PI+0.5,'idle'],[41.5,-124.5,PI,'idle']];
-function spawnAll(p){for(const z of Z)scene.remove(z.h.root);Z.length=0;seed=p===2?321:99;if(p>=3)return;
+function spawnAll(p){for(const z of Z)scene.remove(z.h.root);Z.length=0;seed=p===2?321:99;if(p===5){for(const[x,z,r,st]of SPAWNS5)spawnZ(OX+x,OZ+z,r,st);return}if(p>=3)return;
   if(p===2){for(const[x,z,r,st]of SPAWNS2)spawnZ(OX+x,OZ+z,r,st);return}
   for(const s of SPAWNS)spawnZ(...s);
   for(let i=0;i<20;i++)spawnZ(R(16,70),R(-144,-131),R(-PI,PI),rnd()<0.6?'wander':'idle',true)}{const c1=makeHuman({skin:'#a07a5a',shirt:'#3a6a9a',pants:'#333'});c1.body.rotation.x=-PI/2;c1.root.position.set(-1.0,0.12,-29.4);c1.root.rotation.y=PI/2;scene.add(c1.root);
@@ -637,8 +649,8 @@ const PILE=[OX+36.5,OZ-22.2];for(let i=0;i<9;i++){const b=add(bx(2.3,0.07,0.22),
  V2(8,6,8,'#e8dcc0',36.5,3,-30);V2(8.3,0.2,8.3,'#c8bca0',36.5,3.1,-30);
  const rf=add(new THREE.ConeGeometry(6.7,2.6,4),mat('#8a2a1a'),OX+36.5,7.3,OZ-30);rf.rotation.y=PI/4;
  const fw=(w,h,x,y,m)=>{const q=add(pg(w,h),m,OX+x,y,OZ-34.02);q.rotation.y=PI;return q};
- fw(1.2,1.1,33.5,1.6,winLitM);fw(1.2,1.1,39.5,1.6,winLitM);fw(1.2,1.1,33.5,4.6,winLitM);fw(1.2,1.1,39.5,4.6,winLitM);
- fw(1.2,2.2,36.5,1.1,mat('#5b3b26'));fw(1.4,2.2,36.5,4.3,winLitM);
+ fw(1.2,1.1,33.5,1.6,pingWinM);fw(1.2,1.1,39.5,1.6,pingWinM);fw(1.2,1.1,33.5,4.6,pingWinM);fw(1.2,1.1,39.5,4.6,pingWinM);
+ fw(1.2,2.2,36.5,1.1,mat('#5b3b26'));fw(1.4,2.2,36.5,4.3,pingWinM);
  V2(4,0.15,1.4,'#c8bca0',36.5,3.2,-34.7);V2(4,0.08,0.08,mat('#3a3a3a'),36.5,4.2,-35.35);
  for(let i=0;i<11;i++)V2(0.05,1,0.05,mat('#3a3a3a'),34.6+i*0.38,3.7,-35.35);
  add(new THREE.SphereGeometry(0.13,8,6),basic('#ffe0a0'),OX+35.4,2.65,OZ-39)}
@@ -765,8 +777,8 @@ function initAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitA
   for(const fr of[49,52.3]){const o=AC.createOscillator();o.frequency.value=fr;const g2=AC.createGain();g2.gain.value=0.035;o.connect(g2).connect(master);o.start()}
   setInterval(()=>{if(state!=='play'||Math.random()<0.5)return;tone(560,880,3.5,0.025,'sine',0.6);setTimeout(()=>tone(880,560,3.5,0.025,'sine',0.6),3400)},14000);
  }catch(e){AC=null}}
-function burst(dur,freq,q,vol,type='bandpass',pan=0){if(!AC)return;const t=AC.currentTime,s=AC.createBufferSource();s.buffer=nbuf;const f=AC.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);let n=s.connect(f).connect(g);if(AC.createStereoPanner&&pan){const p=AC.createStereoPanner();p.pan.value=pan;n=n.connect(p)}n.connect(master);s.start(t,Math.random()*0.5);s.stop(t+dur+0.05)}
-function tone(f0,f1,dur,vol,type='sine',att=0.005,pan=0){if(!AC)return;const t=AC.currentTime,o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);const g=AC.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);let n=o.connect(g);if(AC.createStereoPanner&&pan){const p=AC.createStereoPanner();p.pan.value=pan;n=n.connect(p)}n.connect(master);o.start(t);o.stop(t+dur+0.05)}
+function burst(dur,freq,q,vol,type='bandpass',pan=0){if(!AC||AC.state!=='running')return;const t=AC.currentTime,s=AC.createBufferSource();s.buffer=nbuf;const f=AC.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);let n=s.connect(f).connect(g);if(AC.createStereoPanner&&pan){const p=AC.createStereoPanner();p.pan.value=pan;n=n.connect(p)}n.connect(master);s.start(t,Math.random()*0.5);s.stop(t+dur+0.05)}
+function tone(f0,f1,dur,vol,type='sine',att=0.005,pan=0){if(!AC||AC.state!=='running')return;const t=AC.currentTime,o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);const g=AC.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);let n=o.connect(g);if(AC.createStereoPanner&&pan){const p=AC.createStereoPanner();p.pan.value=pan;n=n.connect(p)}n.connect(master);o.start(t);o.stop(t+dur+0.05)}
 const sfx={
   gun(){burst(0.09,2600,0.5,1.6);burst(0.6,1100,0.4,1.5,'lowpass');tone(190,45,0.3,1,'sine');burst(1.4,700,0.5,0.35,'lowpass');setTimeout(()=>burst(0.5,900,0.6,0.25,'lowpass'),180)},
   knife(){burst(0.16,3200,1.5,0.35)},
@@ -795,7 +807,7 @@ const sfx={
 };
 
 /* ---------- environment presets ---------- */
-const ENV={night:[FOGC,0.042,0.62,0.28],press:[0x0e1420,0.012,1.2,0.5],dusk:[0x2c2636,0.03,0.85,0.4],morning:[0x9a7652,0.045,1.3,0.8],grave:[0x101418,0.045,0.6,0.55],room:[0x120f0c,0.02,0.75,0.3],horde:[FOGC,0.011,0.8,0.35],shop:[0x141412,0.018,0.55,0.08]};
+const ENV={night:[FOGC,0.042,0.62,0.28],press:[0x0e1420,0.012,1.2,0.5],dusk:[0x2c2636,0.03,0.85,0.4],morning:[0x9a7652,0.045,1.3,0.8],grave:[0x101418,0.045,0.6,0.55],room:[0x120f0c,0.02,0.75,0.3],horde:[FOGC,0.011,0.8,0.35],shop:[0x141412,0.018,0.55,0.08],drive:[0x181c26,0.016,0.95,0.45]};
 function setEnv(e){scene.fog.color.setHex(e[0]);scene.background.setHex(e[0]);scene.fog.density=e[1];hemi.intensity=e[2];moon.intensity=e[3]}
 function key(px,py,pz,tx,ty,tz,i,ang){flash.position.set(px,py,pz);flash.target.position.set(tx,ty,tz);flash.intensity=i;flash.angle=ang||0.7;flash.distance=30}
 
@@ -808,11 +820,13 @@ function resetGame(p=1,keep=false){
   Object.assign(P,{x:0,z:1.5,rot:PI,hp:hp0,st:st0,crouch:false,run:false,moving:false,atkT:0,atkCd:0,gunCd:0,ammo:am[0],res:am[1],reload:0,flash:true,hitPend:null,stepT:0,safe:0,dead:false,wep:'knife',aim:false,eye:1.55,ph:0,recoil:0,swap:0,mol:mol0,inv:inv0,carry:false,placeT:0,molCd:0,throwT:0,fireT:0});
   if(!keep)Object.assign(stats,{kills:0,stealth:0,shots:0,heads:0,mols:0,time:0,loot:0,fence:0});
   roll=0;wpI=0;pitch=-0.03;clearMols();
-  if(p===4){P.x=OX+32.4;P.z=OZ-36.2;yaw=-PI/2;WP=[PILE];setNav(PL2);fireHome.set(OX+30,2,OZ+8)}
+  if(p>=6){P.x=DX;P.z=0;yaw=0;WP=[];setNav([[DX,0],[DX,-10]]);fireHome.set(DX,-50,0)}
+  else if(p===5){P.x=OX+34.5;P.z=OZ-17.5;yaw=-PI/2;WP=WP5;setNav(PL5);fireHome.set(OX+30,2,OZ+8)}
+  else if(p===4){P.x=OX+32.4;P.z=OZ-36.2;yaw=-PI/2;WP=[PILE];setNav(PL2);fireHome.set(OX+30,2,OZ+8)}
   else if(p===3){P.x=S3X+8;P.z=S3Z-1.3;yaw=0;WP=[];setNav([[S3X+2,S3Z-2],[S3X+14,S3Z-2]]);fireHome.set(S3X+8,2,S3Z-120)}
   else if(p===2){P.x=OX+2.4;P.z=OZ-3;yaw=-PI/2;WP=WP2;setNav(PL2);fireHome.set(OX+30,2,OZ+8)}else{yaw=0;WP=WP1;setNav(PL1);fireHome.set(50,2,-136)}
   fireL.position.copy(fireHome);spawnAll(p);setupTriggers(p);
-  setObj(p===4?'เอาไม้แปรรูปหลังบ้านมาเสริมรั้วรอบบ้าน':p===3?'โกยของในร้านให้ได้มากที่สุด!':p===2?'ข้ามตึก ลงตรอก ไปบ้านเพื่อนพี่เตย':'ไปบ้านเพื่อนพี่เตย · ตามสี่เหลี่ยมนำทาง');resetShop(p);resetFort(p);closeBag();
+  setObj(p>=6?'ขับหนีออกจากซอย · หลบสิ่งกีดขวาง อย่าให้หมาซอมบี้ตามทัน':p===5?'หนีไปขึ้นรถหลังบ้าน · พาพี่เตยกับพี่ผิงไปด้วย':p===4?'เอาไม้แปรรูปหลังบ้านมาเสริมรั้วรอบบ้าน':p===3?'โกยของในร้านให้ได้มากที่สุด!':p===2?'ข้ามตึก ลงตรอก ไปบ้านเพื่อนพี่เตย':'ไปบ้านเพื่อนพี่เตย · ตามสี่เหลี่ยมนำทาง');resetShop(p);resetFort(p);resetEsc(p);resetDrive(p);closeBag();
   $('#fade').style.opacity=0;$('#bCrouch').classList.remove('on');$('#bRun').classList.remove('on');if(p===3)P.flash=false;$('#bFlash').classList.toggle('on',P.flash);$('#bAim').classList.remove('on');$('#bMol').classList.toggle('ghost',p!==2);runT=false;
   subQ=[];subT=0;$('#sub').style.opacity=0;
 }
@@ -826,6 +840,8 @@ function setupTriggers(p){if(p===2){const lx=()=>P.x-OX,lz=()=>P.z-OZ;TR=[
   {c:()=>lz()<-13,f:()=>say([['เต้','ข้างล่างซอมบี้เยอะเหมือนกัน… ใช้ระเบิดขวดดีกว่า'],['','ขว้างใส่กลุ่มซอมบี้ ไฟจะเผาพวกมันทั้งกลุ่ม · อย่าเดินเข้าไฟเอง']])},
   {c:()=>lx()<17&&lz()<-28,f:()=>say([['เต้','ตรงไปอีกนิด แล้วเลี้ยวขวา']])},
   {c:()=>lz()<-39&&lx()>34.5,f:()=>playCut(ARRIVE,()=>playCut(MEET,enterShop))}];return}
+  if(p===5){TR=[{c:()=>true,f:()=>say([['เต้','รถจอดอยู่ซอยหลังบ้านนี่แหละ… ไปทางขวาแล้วเลี้ยวซ้าย'],['','หนีไปขึ้นรถ · ยิ่งช้า ซอมบี้ยิ่งมาเพิ่ม · พี่เตยกับพี่ผิงจะเดินตามเต้'],['พี่เตย','เงียบ ๆ นะเต้ อย่าให้มันรู้ตัว']])}];return}
+  if(p>=6){TR=[{c:()=>true,f:()=>say([['พี่ผิง','หมาซอมบี้ตามมาข้างหลัง! ออกรถเร็วเต้!'],['',isTouch?'จอยซ้ายเลี้ยว · ค้างปุ่ม เร่ง · ปุ่ม เบรก (ค้างไว้เพื่อถอย) · ชนซอมบี้ได้ แต่อย่าชนรถพังหรือเสา':'W เร่ง · S เบรก/ถอย · A D เลี้ยว · ชนซอมบี้ได้ แต่อย่าชนรถพังหรือเสา']])}];return}
   if(p===4){TR=[{c:()=>true,f:()=>say([['พี่ผิง','ไม้อยู่หลังบ้าน แบกมาทีละแผ่นนะ'],['','ไปที่กองไม้หลังบ้านแล้วกดปุ่ม หยิบไม้ · เดินไปที่กรอบสีส้มบนรั้วแล้วกดปุ่ม กั้นรั้ว'],['พี่เตย','พี่กับผิงช่วยอีกแรง เร็วเข้า!']])}];return}
   if(p===3){TR=[{c:()=>true,f:()=>say([['พี่เตย','30 วินาทีนะ หยิบเท่าที่หยิบได้!'],['','หยิบของ: หันไปที่ของแล้วกด E (มือถือ: ปุ่ม หยิบ) · กินหรือใช้ของได้ในกระเป๋า'],['พี่ผิง','เอาของกินกับยาก่อนนะ']])}];return}
   TR=[
@@ -836,18 +852,18 @@ function setupTriggers(p){if(p===2){const lx=()=>P.x-OX,lz=()=>P.z-OZ;TR=[
   {c:()=>P.x>36&&P.z<-70,f:()=>say([['เต้','ข้างหน้าสว่าง ๆ… มีอะไรไหม้อยู่']])},
   {c:()=>P.x>34&&P.z<-100.5,f:()=>playCut(HORDE,()=>playCut(UP,()=>startPart(2,true)))},
 ]}
-function endChapter(){state='end';exitLock();closeBag();
+function endChapter(){state='end';exitLock();closeBag();engSet(false,0);qOverlay(false);
   const m=Math.floor(stats.time/60),s=Math.floor(stats.time%60);
-  $('#stats').innerHTML=[[stats.kills,'ซอมบี้ที่ฆ่า'],[stats.stealth,'ลอบฆ่า'],[stats.heads,'เฮดช็อต'],[stats.shots,'นัดที่ยิง'],[stats.mols,'ระเบิดขวด'],[stats.loot||0,'ของที่โกยได้'],[stats.fence||0,'รั้วที่เสริม'],[m+':'+String(s).padStart(2,'0'),'เวลา']].map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('');
+  $('#stats').innerHTML=[[stats.kills,'ซอมบี้ที่ฆ่า'],[stats.stealth,'ลอบฆ่า'],[stats.heads,'เฮดช็อต'],[stats.shots,'นัดที่ยิง'],[stats.mols,'ระเบิดขวด'],[stats.loot||0,'ของที่โกยได้'],[stats.fence||0,'รั้วที่เสริม'],[stats.zhit||0,'ซอมบี้ที่ชน'],[m+':'+String(s).padStart(2,'0'),'เวลา']].map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('');
   show('end')}
 function show(id){if(id)closeBag();for(const s of['title','pause','dead','end'])$('#'+s).classList.toggle('hide',s!==id);const play=!id&&state==='play';$('#hud').classList.toggle('hide',!play&&id!=='pause');$('#touch').classList.toggle('hide',!(play&&isTouch))}
 
 /* ---------- cutscenes ---------- */
 let cut=null;
 const capEl=$('#cap'),cardEl=$('#card');
-function playCut(shots,onEnd){closeBag();$('#cineFade').style.opacity=0;$('#cineFade').style.background='#000';cut={shots,i:-1,t:0,onEnd,li:-1};state='cut';exitLockSoft();show(null);$('#hud').classList.add('hide');$('#touch').classList.add('hide');$('#cine').classList.remove('hide');vm.visible=false;camera.fov=45;camera.updateProjectionMatrix();nextShot()}
+function playCut(shots,onEnd){closeBag();$('#cineFade').style.opacity=0;$('#cineFade').style.background='#000';cut={shots,i:-1,t:0,onEnd,li:-1};state='cut';exitLockSoft();show(null);$('#hud').classList.add('hide');$('#touch').classList.add('hide');$('#cine').classList.remove('hide');vm.visible=false;dash.visible=false;camera.fov=45;camera.updateProjectionMatrix();nextShot()}
 function nextShot(){const c=cut;c.i++;c.t=0;c.li=-1;capEl.textContent='';capEl.style.opacity=0;if(c.i>=c.shots.length)return endCut();const s=c.shots[c.i];setEnv(ENV[s.env||'night']);cardEl.textContent=s.card||'';cardEl.classList.toggle('hide',!s.card);s.enter&&s.enter()}
-function endCut(){const c=cut;if(!c)return;cut=null;$('#cine').classList.add('hide');cardEl.classList.add('hide');setEnv(part===3?ENV.shop:ENV.night);flashL.intensity=0;camFl.forEach(f=>f.visible=false);c.onEnd()}
+function endCut(){const c=cut;if(!c)return;cut=null;$('#cine').classList.add('hide');cardEl.classList.add('hide');setEnv(part===3?ENV.shop:part>=6?ENV.drive:ENV.night);flashL.intensity=0;camFl.forEach(f=>f.visible=false);c.onEnd()}
 function updCut(dt){const c=cut,s=c.shots[c.i];c.t+=dt;const k=Math.min(1,c.t/s.dur);s.upd&&s.upd(k,c.t,dt);
   if(s.cam){const a=s.cam(k,c.t);camera.position.set(a[0],a[1],a[2]);camera.rotation.z=0;camera.lookAt(a[3],a[4],a[5])}
   let li=-1;if(s.lines)for(let j=0;j<s.lines.length;j++)if(c.t>=s.lines[j][0])li=j;
@@ -1114,14 +1130,14 @@ function ringPath(ax,az,bx,bz){if(!hitsHouse(ax,az,bx,bz))return[[bx,bz]];
   const i=near(ax,az),j=near(bx,bz),n=RING.length,f=[],b=[];for(let k=i;;k=(k+1)%n){f.push(RING[k]);if(k===j)break}for(let k=i;;k=(k+n-1)%n){b.push(RING[k]);if(k===j)break}
   const len=q=>q.reduce((a,c,k)=>k?a+Math.hypot(c[0]-q[k-1][0],c[1]-q[k-1][1]):a,0);return[...(len(f)<=len(b)?f:b),[bx,bz]]}
 function resetFort(p){const on=p===4;for(const h of[tae,tey,tFr]){h.body.rotation.x=0;h.root.position.y=0}fortT=FORT_T;fortEnd=false;failS=null;
-  for(const sp of FS){sp.done=false;sp.claim=null;sp.ghost.visible=on;sp.pl.visible=false}fortLeft=FS.length;
+  for(const sp of FS){sp.done=p===5;sp.claim=null;sp.ghost.visible=on;sp.pl.visible=p===5;sp.pl.position.z=sp.z}fortLeft=FS.length;crackG.visible=p===5;pingWinM.color.setHex(p>=5?0x0d0c0b:0xcc9a55);
   tey.plank.visible=tFr.plank.visible=false;
   if(on){NPCS[0].x=OX+34.6;NPCS[0].z=OZ-35.4;NPCS[1].x=OX+35.2;NPCS[1].z=OZ-36.8;
     NPCS.forEach((n,i)=>{n.st='wait';n.t=1.2+i*1.6;n.path=[];n.carry=false;n.spot=null;n.ph=0;n.h.root.position.set(n.x,0,n.z);n.h.root.visible=true;n.lx=n.x;n.lz=n.z});
     shopZ.forEach((h,i)=>{h.root.visible=true;const sx=OX+47+i*1.7,sz=OZ-42.6+(i%2)*1.3;h.root.position.set(sx,0,sz);h.root.userData.a=[sx,sz];h.root.userData.b=[OX+35.2+i*0.9,OZ-40.15];h.root.userData.ph=Math.random()*6});
     $('#timer').classList.remove('hide');setObj('เสริมรั้วรอบบ้าน · เหลือ '+fortLeft+' จุด')}}
 function doneSpot(sp){if(sp.done)return;sp.done=true;sp.ghost.visible=false;sp.pl.visible=true;fortLeft--;stats.fence=(stats.fence||0)+1;setObj('เสริมรั้วรอบบ้าน · เหลือ '+fortLeft+' จุด');
-  if(fortLeft<=0&&!fortEnd){fortEnd=true;$('#timer').classList.add('hide');$('#pick').classList.add('hide');pop('เสริมรั้วครบแล้ว!','#9fe0a0');setTimeout(()=>{if(state==='play'&&part===4)playCut(FORT_OK,endChapter)},900)}}
+  if(fortLeft<=0&&!fortEnd){fortEnd=true;$('#timer').classList.add('hide');$('#pick').classList.add('hide');pop('เสริมรั้วครบแล้ว!','#9fe0a0');setTimeout(()=>{if(state==='play'&&part===4)playCut(FORT_OK,()=>playCut(NIGHT,()=>{startPart(5,true);writeSave(5);savedPop(5)}))},900)}}
 function fortTarget(){if(P.placeT>0)return null;if(!P.carry)return Math.hypot(P.x-PILE[0],P.z-PILE[1])<2.3?{pile:true}:null;
   let best=null,bd=1.8;for(const sp of FS){if(sp.done)continue;const d=Math.hypot(P.x-sp.ax,P.z-sp.az);if(d<bd){bd=d;best=sp}}return best?{spot:best}:null}
 function fortAct(){if(part!==4||fortEnd)return false;const a=fortTarget();if(!a)return false;
@@ -1167,15 +1183,450 @@ function updFort(dt){if(fortEnd)return;fortT-=dt;bumpCd-=dt;const left=Math.max(
   const lab=P.placeT>0?'ตอก…':a?(a.pile?'หยิบไม้':'กั้นรั้ว'):P.carry?'แบกไม้':P.wep==='gun'?'ยิง':'แทง';if($('#bAtk').textContent!==lab)$('#bAtk').textContent=lab;
   if(fortT<=0){fortEnd=true;$('#timer').classList.add('hide');pk.classList.add('hide');failS=FS.find(sp=>!sp.done);
     playCut(FORT_FAIL,()=>{state='dead';exitLock();$('#deadT').textContent='ไม่ทันเวลา ซอมบี้บุกเข้ามากัดทุกคน · ลองวิ่งแบกไม้ให้เร็วขึ้น';show('dead')})}}
-function retryPart(){goFull();if(part>=3&&SNAP){P.inv=null;resetGame(part,false);Object.assign(P,{hp:SNAP.hp,st:SNAP.st,ammo:SNAP.ammo,res:SNAP.res,mol:SNAP.mol,inv:{...SNAP.inv}});Object.assign(stats,SNAP.stats);const sn=SNAP;startPart(part,true);SNAP=sn}else startPart(part)}
+function retryPart(){goFull();if(part===7){initAudio();return ambRetry()}if(part>=3&&SNAP){P.inv=null;resetGame(part,false);Object.assign(P,{hp:SNAP.hp,st:SNAP.st,ammo:SNAP.ammo,res:SNAP.res,mol:SNAP.mol,inv:{...SNAP.inv}});Object.assign(stats,SNAP.stats);const sn=SNAP;startPart(part,true);SNAP=sn}else startPart(part)}
+/* ---------- shared: cars, sitting, extra characters ---------- */
+function makeCar(color){const g=new THREE.Group(),b=mat(color,{shininess:70}),dk=mat('#151515'),seatM=mat('#2a2622');
+  const gl=new THREE.MeshPhongMaterial({color:0x2a3a4a,shininess:120,transparent:true,opacity:0.42,depthWrite:false});
+  add(bx(1.8,0.62,4.3),b,0,0.62,0,g);add(bx(1.64,0.56,2.2),gl,0,1.21,-0.15,g);add(bx(1.66,0.07,2.04),b,0,1.52,-0.17,g);
+  for(const sx of[-0.8,0.8])for(const z of[0.93,-1.23])add(bx(0.06,0.56,0.08),b,sx,1.21,z,g);
+  add(bx(1.7,0.05,1.2),b,0,0.94,1.5,g);add(bx(1.7,0.05,0.8),b,0,0.94,-1.75,g);
+  add(bx(1.84,0.2,0.15),dk,0,0.42,2.18,g);add(bx(1.84,0.2,0.15),dk,0,0.42,-2.18,g);
+  for(const sx of[-1,1]){add(bx(0.36,0.15,0.04),basic('#fff4d6'),sx*0.6,0.74,2.16,g);add(bx(0.34,0.13,0.04),basic('#ff2a1a'),sx*0.62,0.76,-2.16,g)}
+  // interior: seats, dashboard, steering wheel (right-hand drive: driver sits on local -x), headliner
+  for(const sx of[-0.4,0.4]){add(bx(0.5,0.12,0.5),seatM,sx,0.5,0.2,g);add(bx(0.5,0.62,0.12),seatM,sx,0.82,-0.08,g)}
+  add(bx(1.5,0.12,0.5),seatM,0,0.5,-0.85,g);add(bx(1.5,0.62,0.12),seatM,0,0.82,-1.14,g);
+  add(bx(1.56,0.2,0.32),dk,0,1.0,0.78,g);const sw=add(new THREE.TorusGeometry(0.16,0.022,5,14),dk,-0.4,1.08,0.6,g);sw.rotation.x=-0.45;
+  const hl=add(pg(1.56,2.1),new THREE.MeshPhongMaterial({color:0x3a3632,side:THREE.DoubleSide}),0,1.475,-0.17,g);hl.rotation.x=PI/2;
+  g.wh=[];const wg=new THREE.CylinderGeometry(0.34,0.34,0.24,12);for(const sz of[1.35,-1.35])for(const sx of[-0.86,0.86]){const w=new THREE.Group();w.position.set(sx,0.34,sz);g.add(w);add(wg,mat('#111'),0,0,0,w).rotation.z=PI/2;add(bx(0.26,0.3,0.06),mat('#777'),sx>0?0.08:-0.08,0,0,w);g.wh.push(w)}
+  g.nail=add(bx(0.05,0.05,0.07),mat('#d8dde2',{shininess:120}),-0.1,0.27,-0.21,g.wh[2]);g.nail.visible=false;
+  g.door=new THREE.Group();g.door.position.set(-0.92,0.62,0.78);g.add(g.door);add(bx(0.05,0.6,1.1),b,0,0,-0.55,g.door);add(bx(0.04,0.42,1.0),gl,0,0.55,-0.5,g.door);
+  const bm=new THREE.MeshBasicMaterial({color:0xfff0c8,transparent:true,opacity:0.07,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+  g.beam=new THREE.Group();g.add(g.beam);for(const sx of[-0.6,0.6]){const c=add(new THREE.ConeGeometry(1.3,7,12,1,true),bm,sx,0.6,2.18+3.5,g.beam);c.rotation.x=-PI/2}
+  scene.add(g);return g}
+const carW=(c,x,y,z)=>{c.updateMatrixWorld();return new THREE.Vector3(x,y,z).applyMatrix4(c.matrixWorld)};
+function sitPose(h){pose(h,{});h.legL.rotation.x=h.legR.rotation.x=-1.5;h.kneeL.rotation.x=h.kneeR.rotation.x=1.5}
+function seatIn(h,c,lx,lz){const v=carW(c,lx,-0.27,lz);h.root.position.copy(v);h.root.rotation.y=c.rotation.y;h.root.visible=true;h.body.rotation.x=0;sitPose(h)}
+function makeJon(){const j=makeHuman({skin:'#e2bc9c',shirt:'#f0c419',pants:'#18181c',longPants:true,shoe:'#2a2a2a',tw:0.42,scale:0.97});
+  add(bx(0.44,0.47,0.25),mat('#f0c419'),0,0.31,0.005,j.torso);
+  for(const a of[j.armL,j.armR]){a.scale.set(1.45,1.02,1.45);a.position.x*=1.06}for(const l of[j.legL,j.legR])l.scale.set(1.15,1,1.15);
+  add(bx(0.222,0.04,0.232),mat('#141010'),0,0.175,0.002,j.head);add(bx(0.226,0.07,0.19),mat('#5a4c42'),0,0.125,-0.025,j.head);
+  scene.add(j.root);j.root.visible=false;pose(j,{});return j}
+const jon=makeJon();
+function makeRobber(sh,pa,skin){const h=makeHuman({skin,shirt:sh,pants:pa,longPants:true,shoe:'#1a1a1a',tw:0.38});
+  add(bx(0.25,0.24,0.08),mat(sh),0,0.1,-0.12,h.head);add(bx(0.245,0.07,0.25),mat(sh),0,0.185,-0.005,h.head);
+  h.bruise=add(bx(0.078,0.068,0.02),mat('#3b4634'),0.05,0.06,0.116,h.head);h.bruise.visible=false;scene.add(h.root);h.root.visible=false;return h}
+const rob1=makeRobber('#1f1f24','#2e3038','#8a5a3a'),rob2=makeRobber('#2f3a2a','#24242a','#9a6a48'),rob3=makeRobber('#4a2420','#2a2a30','#7a5236'),ROBS=[rob1,rob2,rob3];
+const gunP=new THREE.Group();add(bx(0.05,0.08,0.22),mat('#1a1a1a',{shininess:60}),0,0.03,0.06,gunP);add(bx(0.045,0.12,0.06),mat('#2a2018'),0,-0.04,-0.02,gunP);scene.add(gunP);gunP.visible=false;
+const crowdZ=[];for(let i=0;i<10;i++){const h=makeZombie();scene.add(h.root);h.root.visible=false;crowdZ.push(h)}
+Object.assign(sfx,{
+  punch(){burst(0.07,1000,1,1.2);burst(0.16,260,0.8,1,'lowpass');tone(130,55,0.14,0.9)},
+  crash(){burst(0.6,320,0.6,1.6,'lowpass');burst(0.35,2600,0.7,0.7);burst(0.9,5000,1.3,0.35);tone(85,38,0.45,0.9)},
+  thud(){burst(0.16,520,1,1,'lowpass');tone(120,60,0.14,0.7)},
+  scrape(){burst(0.3,1700,2.5,0.45);burst(0.25,600,1,0.4,'lowpass')},
+  bark(p){if(!AC)return;tone(560,330,0.09,0.32,'sawtooth',0.004,p);setTimeout(()=>tone(600,320,0.1,0.32,'sawtooth',0.004,p),130)},
+  tire(){burst(0.4,420,0.5,2,'lowpass');burst(0.18,1800,0.7,1.1);setTimeout(()=>burst(1.6,3800,0.6,0.45),120);tone(70,35,0.4,1)},
+  shot(){sfx.gun()}});
+// engine: one oscillator kept running, gain follows the drive
+let eng=null;function engSet(on,v){if(!AC)return;if(!eng){try{const o=AC.createOscillator();o.type='sawtooth';const o2=AC.createOscillator();o2.type='square';const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=520;const g=AC.createGain();g.gain.value=0;o.connect(f);o2.connect(f);f.connect(g).connect(master);o.start();o2.start();eng={o,o2,f,g}}catch(e){return}}
+  const t=AC.currentTime;eng.g.gain.setTargetAtTime(on?0.2:0,t,0.08);if(on){const fr=34+Math.abs(v)*3.6+Math.sin(t*9)*1.5;eng.o.frequency.setTargetAtTime(fr,t,0.05);eng.o2.frequency.setTargetAtTime(fr*0.5,t,0.05);eng.f.frequency.setTargetAtTime(380+Math.abs(v)*30,t,0.05)}}
+
+/* ---------- part 5: escape along the back lane to the abandoned car ---------- */
+// back lane behind Ping's house, a lane north to the car, an exit east
+F2(17.5,6,'#3e3e3a',40.25,0.015,-17.45);F2(7,17.5,'#3e3e3a',45.5,0.015,-5.75);F2(26,6,'#3a3a36',62,0.015,0);
+buildWall(OX+31.5,OX+37,OZ-14.5,OZ-13.5,'nz');buildWall(OX+39.5,OX+42,OZ-14.5,OZ-13.5,'nz');
+buildWall(OX+30.5,OX+31.5,OZ-17.5,OZ-13.5,'px');buildWall(OX+42.2,OX+49,OZ-21.5,OZ-20.4,'pz');
+buildWall(OX+49,OX+50,OZ-18,OZ-3,'nx');buildWall(OX+41,OX+42,OZ-13.5,OZ+3,'px');
+C2(41,50,3,4);V2(9,2.6,1,'#a8a090',45.5,1.3,3.5);C2(31,32,-13.5,3);V2(1,2.6,16.5,'#a8a090',31.5,1.3,-5.25);C2(32,41,3,4);V2(9,2.6,1,'#a8a090',36.5,1.3,3.5);
+F2(9,16.5,'#2e302a',36.5,0.012,-5.25);V2(0.3,1.8,0.3,mat('#4a3424'),35,0.9,-6);add(new THREE.SphereGeometry(1.4,7,6),mat('#263a22'),OX+35,2.6,OZ-6);
+buildWall(OX+50,OX+75,OZ-4,OZ-3,'pz');buildWall(OX+50,OX+75,OZ+3,OZ+4,'nz');
+bags(OX+47.8,OZ-12);jar(OX+42.8,OZ-8);bike(OX+48.2,OZ-6.5,1.4,true);bags(OX+33,OZ-15.2);blood(OX+44,OZ-4.6,1.2);blood(OX+47,OZ-2.8,0.9);
+car(OX+61,OZ-2.4,PI/2+0.15,'#333',true);
+const PL5=[[33,-17.5],[45.5,-17.5],[45.5,-2.2],[62,0]].map(([x,z])=>L2(x,z));
+const WP5=[[41,-17.5],[45.5,-12],[45.5,-4.5],[44.6,-2.3]].map(([x,z])=>L2(x,z));
+const SPAWNS5=[[44.8,-15.4,0,'idle'],[46.6,-9,PI,'wander'],[43.6,-4.3,-PI/2,'eat'],[56,0.8,-PI/2,'idle']];
+const ESC_SP=[[38.2,-9.5],[66,1.2],[67,-0.8]].map(([x,z])=>L2(x,z));
+const escCar=makeCar('#9aa4ae');const CARP=[OX+45.5,OZ+0];escCar.position.set(CARP[0],0,CARP[1]);escCar.rotation.y=PI/2;escCar.door.rotation.y=1.0;C2(43.3,47.7,-1,1,false);
+const ESC={t:0,spawnT:0,trail:[],done:false,side:0,eT:0,bT:0};
+function resetEsc(p){const on=p===5;ESC.t=0;ESC.spawnT=10;ESC.trail.length=0;ESC.done=false;ESC.eT=0;ESC.bT=3;
+  for(const h of crowdZ)h.root.visible=false;jon.root.visible=false;for(const r of ROBS){r.root.visible=false;r.bruise.visible=false;r.body.rotation.x=0;r.root.position.y=0}gunP.visible=false;
+  escCar.visible=p===5;escCar.position.set(CARP[0],0,CARP[1]);escCar.rotation.y=PI/2;escCar.door.rotation.y=1.0;escCar.beam.visible=true;for(const w of escCar.wh){w.scale.set(1,1,1);w.position.y=0.34}escCar.nail.visible=false;
+  if(p===5){NPCS[0].x=OX+33.3;NPCS[0].z=OZ-18.4;NPCS[1].x=OX+32.4;NPCS[1].z=OZ-16.9;
+    NPCS.forEach(n=>{n.path=[];n.ph=0;n.h.root.position.set(n.x,0,n.z);n.h.root.rotation.y=PI/2;n.h.root.visible=true;n.h.pack.visible=true;n.h.plank.visible=false;pose(n.h,{})})}
+  if(p>=6){tey.root.visible=tFr.root.visible=false}
+  shopL.color.setHex(on?0xfff0d0:0xe8f0ff);shopL.distance=on?16:20;if(on){shopL.intensity=1.4;shopL.position.set(CARP[0]+3.5,1,CARP[1])}else shopL.position.set(S3X+8,2.8,S3Z-6)}
+function updEsc(dt){ESC.t+=dt;bumpCd-=dt;
+  const tr=ESC.trail,lp=tr[tr.length-1];if(!lp||Math.hypot(P.x-lp[0],P.z-lp[1])>0.35){tr.push([P.x,P.z]);if(tr.length>90)tr.shift()}
+  NPCS.forEach((n,i)=>{const k=tr.length-1-(6+i*5),tg=k>=0?tr[k]:null;const h=n.h;let mv=false;
+    if(tg){const dx=tg[0]-n.x,dz=tg[1]-n.z,d=Math.hypot(dx,dz),dp=Math.hypot(P.x-n.x,P.z-n.z);if(d>0.25&&dp>1.3){const sp=d>3?5.2:3.2;n.x+=dx/d*Math.min(d,sp*dt);n.z+=dz/d*Math.min(d,sp*dt);h.root.rotation.y=Math.atan2(dx,dz);n.ph+=dt*sp*2.6;mv=true}}
+    if(mv)pose(h,{ph:n.ph,amp:0.7,lean:0.2});else{pose(h,{});h.root.rotation.y+=angDiff(h.root.rotation.y,Math.atan2(P.x-n.x,P.z-n.z))*Math.min(1,dt*3)}
+    npcYield(n,dt);npcSep(n)});
+  ESC.spawnT-=dt;if(ESC.spawnT<=0){ESC.spawnT=Math.max(3.2,7.5-ESC.t*0.09);const alive=Z.filter(z=>!z.dead).length;
+    if(alive<12){let sp=ESC_SP[ESC.side++%ESC_SP.length];if(Math.hypot(sp[0]-P.x,sp[1]-P.z)<9)sp=ESC_SP[ESC.side++%ESC_SP.length];const z=spawnZ(sp[0],sp[1],0,'chase');z.sus=1;z.lx=P.x;z.lz=P.z;z.nolos=0;z.spd=R(2.3,2.8);
+      if(ESC.t>8&&!ESC.warn){ESC.warn=true;say([['พี่ผิง','ซอมบี้มาเพิ่มอีกแล้ว! รีบไปที่รถเร็ว!']])}}}
+  // the car idles with its lights on; the gate out front keeps being hammered
+  const dc=Math.hypot(P.x-CARP[0],P.z-CARP[1]);ESC.eT-=dt;if(ESC.eT<=0&&AC){ESC.eT=0.11;if(dc<22){const v=clamp(1-dc/22,0,1);tone(48,44,0.12,0.12*v,'sawtooth');burst(0.1,180,0.8,0.16*v,'lowpass')}}
+  ESC.bT-=dt;if(ESC.bT<=0){ESC.bT=R(1.5,4);if(AC){const v=0.35;tone(330,300,0.2,0.05*v,'square');burst(0.25,900,3,0.2*v);if(Math.random()<0.4)burst(0.15,2400,2,0.12)}}
+  escCar.beam.children.forEach(b=>b.material.opacity=0.06+Math.sin(tNow*30)*0.004);
+  if(!ESC.done&&dc<3.3){ESC.done=true;playCut(BOARD,()=>{startPart(6,true);writeSave(6)})}}
+
+/* ---------- part 6: driving out through the alley onto the main road ---------- */
+const DX=700,D1=400,D2=2050,DRV={x:0,z:0,cy:0,v:0,hp:100,gap:26,hitCd:0,wallCd:0,phase:0,rowZ:0,bz:[0,0],lampZ:0,dashZ:0,end:false,steer:0,dogT:0,bark:0,warnT:0};
+const dRoadT=asph.clone();dRoadT.wrapS=dRoadT.wrapT=THREE.RepeatWrapping;dRoadT.repeat.set(4,40);dRoadT.needsUpdate=true;
+const dGrp=new THREE.Group();scene.add(dGrp);dGrp.visible=false;
+const dRoad=add(new THREE.PlaneGeometry(40,400),new THREE.MeshPhongMaterial({map:dRoadT,color:0x8a8680,shininess:8}),0,0.005,0,dGrp);dRoad.rotation.x=-PI/2;
+const dSide=[-1,1].map(s=>{const g=new THREE.Group();dGrp.add(g);add(bx(3.5,0.16,400),mat('#7a766c'),s*9.75,0.08,0,g);add(bx(0.35,0.55,400),mat('#a8a49a'),s*8.18,0.27,0,g);return g});
+const BP=[[],[]];for(const s of[0,1])for(let i=0;i<28;i++){const m=add(bx(1,1,1),wallMat(pick(PAL)),DX,-50,0,dGrp);const w=add(pg(1.1,1),rnd()<0.35?winLitM:winDarkM,0,0,0,dGrp);const w2=add(pg(1.1,1),rnd()<0.25?winLitM:winDarkM,0,0,0,dGrp);const sh=add(pg(3,2.4),shutM,0,0,0,dGrp);BP[s].push({m,w,w2,sh})}
+const BPi=[0,0];
+const LAMPS=[];for(let i=0;i<10;i++){const g=new THREE.Group();dGrp.add(g);add(new THREE.CylinderGeometry(0.1,0.14,7,6),mat('#8a8a86'),0,3.5,0,g);add(bx(1.6,0.1,0.12),mat('#8a8a86'),0.75,6.95,0,g);add(bx(0.5,0.12,0.3),basic(i%3?'#ffe0a0':'#4a4a40'),1.45,6.85,0,g);g.visible=false;LAMPS.push(g)}
+const DASH=[];for(let i=0;i<81;i++){const y=i%3===0;const m=add(pg(y?0.16:0.16,y?7.8:3),basic(y?'#c8a030':'#c8c4b8'),0,0.02,0,dGrp);m.rotation.x=-PI/2;m.visible=false;DASH.push(m)}
+let dashI=0,lampI=0;
+// obstacles: wrecked cars, trucks, fallen poles, barriers, rubbish heaps
+const OB=[];
+function obAdd(kind,g,hw,hd){g.visible=false;dGrp.add(g);OB.push({kind,g,hw,hd,on:false})}
+for(let i=0;i<12;i++){const g=new THREE.Group(),burnt=i>=9,c=burnt?'#1a1612':pick(['#6a6a70','#8a1a1a','#2a4a6a','#c8c8c0','#3a5a3a','#7a6a50']);add(bx(1.8,0.7,4.2),mat(c,{shininess:burnt?2:40}),0,0.6,0,g);add(bx(1.6,0.6,2.2),mat(burnt?'#0d0b09':'#151c24',{shininess:60}),0,1.2,-0.2,g);
+  const wg=new THREE.CylinderGeometry(0.34,0.34,0.25,10);for(const sx of[-0.85,0.85])for(const sz of[-1.3,1.3])add(wg,mat('#111'),sx,0.34,sz,g).rotation.z=PI/2;
+  if(!burnt){for(const sx of[-0.62,0.62]){add(bx(0.3,0.15,0.04),basic(i%3===0?'#ffeecc':'#8a8478'),sx,0.72,2.11,g);add(bx(0.14,0.1,0.05),basic('#ff9a20'),sx*1.3,0.72,2.1,g)}}
+  if(burnt)g.burn=true;obAdd('car',g,0.95,2.15)}
+for(let i=0;i<3;i++){const g=new THREE.Group();add(bx(2.3,1.4,2),mat('#3d4a5a'),0,1.3,2.4,g);add(bx(2.4,2.2,5),mat('#c8c4b8'),0,1.65,-1.1,g);const wg=new THREE.CylinderGeometry(0.45,0.45,0.3,10);for(const sx of[-1.1,1.1])for(const sz of[-2.6,-0.6,2.4])add(wg,mat('#111'),sx,0.45,sz,g).rotation.z=PI/2;for(const sx of[-0.85,0.85]){add(bx(0.3,0.18,0.04),basic('#ffeecc'),sx,1.0,3.42,g);add(bx(0.14,0.12,0.05),basic('#ff9a20'),sx*1.3,1.0,3.41,g)}obAdd('truck',g,1.25,3.6)}
+for(let i=0;i<6;i++){const g=new THREE.Group();const p=add(new THREE.CylinderGeometry(0.13,0.18,8.5,7),mat('#8a8a86'),0,0,0,g);p.rotation.z=1.25;p.position.set(0,1.6,0);
+  const w1=add(bx(0.03,0.03,7),mat('#111'),0,2.9,0,g);w1.rotation.y=0.5;add(bx(0.5,2.9,0.5),mat('#7a7a76'),-4,1.45,0,g);for(const x of[-1.5,0.5,2.5])add(bx(0.32,0.32,0.32),basic('#e8c020'),x,1.6-x*0.31,0,g);obAdd('pole',g,4,0.45)}
+for(let i=0;i<7;i++){const g=new THREE.Group();for(let j=0;j<2;j++){add(bx(1.15,0.8,0.55),mat(j?'#d8d4c8':'#c8c4b8'),-0.6+j*1.2,0.4,0,g);add(bx(1.17,0.14,0.57),basic(j?'#b02a1a':'#e8e4d8'),-0.6+j*1.2,0.6,0,g)}obAdd('bar',g,1.2,0.3)}
+for(let i=0;i<6;i++){const g=new THREE.Group();for(let j=0;j<5;j++){const s=add(new THREE.SphereGeometry(R(0.35,0.5),7,6),mat(j%2?'#2a2a30':'#3a4a3a',{shininess:40}),R(-0.6,0.6),0.3,R(-0.6,0.6),g);s.scale.y=0.75}add(bx(0.7,0.5,0.6),mat('#7a5a3a'),0.4,0.25,-0.5,g);add(bx(0.6,0.4,0.5),mat('#3a5a8a'),-0.5,0.2,0.6,g);obAdd('trash',g,0.95,0.95)}
+const dFires=[];for(let i=0;i<9;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:fireTex,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));s.visible=false;dGrp.add(s);dFires.push({s,ph:R(0,6)})}
+let dFireI=0;
+const RZ=[];for(let i=0;i<14;i++){const h=makeZombie();dGrp.add(h.root);h.root.visible=false;RZ.push({h,on:false,x:0,z:0,fly:null,dead:false,ph:R(0,6),sp:R(0.5,1.1)})}
+const dDogs=[];for(let i=0;i<3;i++){const b=makeBeast('dog');scene.remove(b.g);dGrp.add(b.g);b.d=i;dDogs.push(b)}
+const spikes=new THREE.Group();add(bx(3.4,0.05,0.3),mat('#2a2a2a'),0,0.03,0,spikes);for(let i=0;i<14;i++)add(new THREE.ConeGeometry(0.03,0.14,4),mat('#bbb',{shininess:90}),-1.6+i*0.25,0.12,R(-0.08,0.08),spikes);dGrp.add(spikes);spikes.visible=false;
+const barrel=new THREE.Group();add(new THREE.CylinderGeometry(0.3,0.3,0.9,10),mat('#5a3a2a'),0,0.45,0,barrel);dGrp.add(barrel);barrel.visible=false;
+// first-person dashboard for driving (attached to the camera)
+const dash=new THREE.Group();camera.add(dash);dash.visible=false;
+{const cb=mat('#9aa4ae',{shininess:70}),dk=mat('#141414');const hood=add(bx(1.75,0.05,1.5),cb,-0.38,-0.56,-2.0,dash);hood.rotation.x=0.04;add(bx(1.6,0.02,0.05),mat('#6a737c'),-0.38,-0.53,-2.72,dash);
+ add(bx(1.75,0.24,0.5),dk,-0.38,-0.48,-0.8,dash);add(bx(0.16,0.06,0.02),basic('#3a6a8a'),0.05,-0.37,-0.57,dash);
+ for(const x of[0.58,-1.3]){const p=add(bx(0.05,1.1,0.06),cb,x,0.08,-0.85,dash);p.rotation.x=-0.55}
+ add(bx(1.8,0.14,0.35),cb,-0.38,0.48,-0.6,dash);add(bx(0.24,0.08,0.03),dk,-0.38,0.33,-0.6,dash)}
+const dWheel=new THREE.Group();dash.add(dWheel);dWheel.position.set(0,-0.41,-0.52);dWheel.rotation.x=0.38;add(new THREE.TorusGeometry(0.17,0.024,6,18),mat('#1a1a1a'),0,0,0,dWheel);add(bx(0.32,0.03,0.02),mat('#1a1a1a'),0,0,0,dWheel);add(bx(0.03,0.15,0.02),mat('#1a1a1a'),0,-0.08,0,dWheel);
+const dHW=()=>-DRV.z<D1?3.4:8;
+function obPlace(kind,x,z,r){const o=OB.find(o=>!o.on&&o.kind===kind&&(kind!=='car'||!o.g.burn===!(r===9)));if(!o)return null;if(r===9)r=R(-0.4,0.4);
+  o.on=true;o.g.visible=true;o.g.position.set(DX+x,0,z);o.g.rotation.set(0,r,0);o.x=DX+x;o.z=z;const c=Math.abs(Math.cos(r)),s=Math.abs(Math.sin(r));o.ex=c*o.hw+s*o.hd;o.ez=s*o.hw+c*o.hd;
+  if(o.g.burn){o.fires=[];for(let i=0;i<3;i++){const f=dFires[dFireI++%dFires.length];f.s.visible=true;f.s.position.set(DX+x+R(-0.6,0.6),R(1,1.8),z+R(-1.2,1.2));f.b=f.s.position.y;o.fires.push(f)}}return o}
+function poleAt(side,z,reach){const o=obPlace('pole',0,z,0);if(!o)return;const W=-z<D1?3.4:8;o.g.rotation.y=side>0?PI:0;o.g.scale.set(reach/8,1,1);o.g.position.x=DX+side*(W-reach/2);o.x=o.g.position.x;o.ex=reach/2;o.ez=0.4}
+function rzPlace(x,z){const r=RZ.find(r=>!r.on);if(!r)return;r.on=true;r.dead=false;r.fly=null;r.x=DX+x;r.z=z;r.h.root.visible=true;r.h.body.rotation.x=0;r.h.root.position.set(r.x,0,r.z);r.h.root.rotation.set(0,R(-0.4,0.4),0)}
+function genRow(z){const d=-z;if(d<45||d>D2-70)return;
+  if(d<D1){const s=Math.random()<0.5?-1:1,k=Math.random();
+    if(k<0.42)obPlace('car',s*2.2,z,R(-0.25,0.25));else if(k<0.62)obPlace('trash',s*2.3,z,0);else if(k<0.8){const o=obPlace('bar',s*2.1,z,0);}else poleAt(s,z,3.4);
+    if(Math.random()<0.6){const n=1+(Math.random()*2|0);for(let i=0;i<n;i++)rzPlace(R(-2.6,2.6),z-R(8,14))}return}
+  const lanes=[-6,-2,2,6],free=Math.random()*4|0,nb=1+(Math.random()<0.55)+(Math.random()<0.25);let used=0;
+  for(const li of[0,1,2,3].sort(()=>Math.random()-0.5)){if(li===free||used>=nb)continue;used++;const x=lanes[li],k=Math.random();
+    if(k<0.38)obPlace('car',x+R(-0.4,0.4),z,Math.random()<0.3?PI/2+R(-0.3,0.3):(Math.random()<0.25?9:R(-0.35,0.35)));
+    else if(k<0.5&&(li===1||li===2))obPlace('truck',x,z,R(-0.2,0.2));
+    else if(k<0.66&&(li===0||li===3))poleAt(x>0?1:-1,z,5);
+    else if(k<0.84)obPlace('bar',x,z,R(-0.2,0.2));else obPlace('trash',x,z,0)}
+  if(Math.random()<0.75){const n=1+(Math.random()*4|0);const cx=lanes[Math.random()*4|0];for(let i=0;i<n;i++)rzPlace(clamp(cx+R(-2.5,2.5),-7.2,7.2),z-R(7,13))}}
+function genSide(s,cz){const S=s?1:-1;while(DRV.bz[s]>cz-185){let z0=DRV.bz[s],len=R(6,13);const d0=-z0;if(d0<D1&&d0+len>D1)len=D1-d0;const zc=z0-len/2,d=-zc,main=d>=D1;
+    const b=BP[s][BPi[s]++%BP[s].length];const inner=main?11.5:3.4,h=main?R(5,15):R(3.4,8),dep=7;
+    b.m.scale.set(dep,h,len-0.12);b.m.position.set(DX+S*(inner+dep/2),h/2,zc);
+    const fx=DX+S*(inner-0.02);for(const[w,y,o]of[[b.w,Math.min(h-1,3.6),-len*0.22],[b.w2,Math.min(h-1,h>9?7.2:3.6),len*0.22]]){w.visible=h>4.6&&len>4;w.position.set(fx,y,zc+o);w.rotation.y=-S*PI/2}
+    b.sh.visible=len>4&&Math.random()<0.45;b.sh.position.set(fx,1.2,zc);b.sh.rotation.y=-S*PI/2;
+    DRV.bz[s]=z0-len}}
+function genTread(cz){while(DRV.rowZ>cz-170){genRow(DRV.rowZ);const d=-DRV.rowZ;DRV.rowZ-=d<D1?R(22,30):R(19,27)}
+  genSide(0,cz);genSide(1,cz);
+  while(DRV.lampZ>cz-170){const d=-DRV.lampZ;if(d>D1+6){const g=LAMPS[lampI++%LAMPS.length],s=lampI%2?1:-1;g.visible=true;g.position.set(DX+s*8.7,0,DRV.lampZ);g.rotation.y=s>0?PI:0}DRV.lampZ-=30}
+  while(DRV.dashZ>cz-170){const d=-DRV.dashZ;if(d>D1+4){for(const x of[0,-4,4]){const m=DASH[dashI++%DASH.length];m.visible=true;m.position.set(DX+x,0.02,DRV.dashZ)}}DRV.dashZ-=8}}
+function resetDrive(p){const on=p===6;dGrp.visible=p>=6;engSet(false,0);
+  if(p!==6&&p!==7){dash.visible=false;return}
+  if(!on)return;
+  Object.assign(DRV,{x:DX-2,z:0,cy:0,v:0,hp:100,gap:26,hitCd:0,wallCd:0,phase:0,rowZ:-45,bz:[12,12],lampZ:-D1-10,dashZ:-D1-6,end:false,steer:0,dogT:0,bark:0,warnT:0,flat:false});
+  for(const o of OB){o.on=false;o.g.visible=false}for(const f of dFires)f.s.visible=false;for(const r of RZ){r.on=false;r.h.root.visible=false}
+  for(const l of LAMPS)l.visible=false;for(const m of DASH)m.visible=false;BPi[0]=BPi[1]=0;for(const s of BP)for(const b of s){b.m.position.y=-50;b.w.visible=b.w2.visible=b.sh.visible=false}
+  for(const d of dDogs)d.g.visible=false;spikes.visible=false;barrel.visible=false;
+  genTread(0);tae.root.visible=tey.root.visible=tFr.root.visible=false;escCar.visible=false}
+const cpts=[[0.88,2.1],[-0.88,2.1],[0,2.2],[0.95,0],[-0.95,0],[0.88,-2.1],[-0.88,-2.1]];
+let gasT=false,brkT=false;
+function updDrive(dt){const D=DRV;if(D.end)return;
+  const d=-D.z,main=d>=D1,W=main?8:3.4,vmax=main?27:19;
+  let st=jx;if(keys.KeyA||keys.ArrowLeft)st-=1;if(keys.KeyD||keys.ArrowRight)st+=1;st=clamp(st,-1,1);
+  const gas=gasT||keys.KeyW||keys.ArrowUp||jy>0.45,brk=brkT||keys.KeyS||keys.ArrowDown||keys.Space||jy<-0.55;
+  if(gas)D.v=Math.min(vmax,D.v+(D.v<0?14:8.5)*dt);else if(brk)D.v=D.v>0.3?Math.max(0,D.v-17*dt):Math.max(-5,D.v-5*dt);else D.v+=(0-D.v)*Math.min(1,dt*0.35);
+  if(D.v>vmax)D.v=Math.max(vmax,D.v-6*dt);
+  D.steer+=(st-D.steer)*Math.min(1,dt*7);const tr=1.55*clamp(Math.abs(D.v)/7,0,1)*(1-0.35*Math.abs(D.v)/27)*Math.sign(D.v||1);
+  D.cy-=D.steer*tr*dt;if(Math.abs(st)<0.1)D.cy*=1-Math.min(1,dt*1.1);D.cy=clamp(D.cy,-0.85,0.85);
+  const px=D.x,pz=D.z;D.x+=-Math.sin(D.cy)*D.v*dt;D.z+=-Math.cos(D.cy)*D.v*dt;
+  D.hitCd-=dt;D.wallCd-=dt;
+  // walls / kerbs
+  const ext=0.95+2.1*Math.abs(Math.sin(D.cy)),lx=D.x-DX;if(Math.abs(lx)>W-ext){D.x=DX+Math.sign(lx)*(W-ext);if(Math.abs(D.v)>3&&D.wallCd<=0){D.wallCd=0.45;const dm=3+Math.abs(D.v)*0.35;D.hp-=dm;shake=0.25;sfx.scrape();D.v*=0.84}D.cy*=0.5}
+  // obstacles
+  const fx=-Math.sin(D.cy),fz=-Math.cos(D.cy),rx=Math.cos(D.cy),rz=-Math.sin(D.cy);
+  for(const o of OB){if(!o.on)continue;if(o.z>D.z+30){o.on=false;o.g.visible=false;if(o.fires)o.fires.forEach(f=>f.s.visible=false);continue}
+    if(Math.abs(o.z-D.z)>o.ez+3||Math.abs(o.x-D.x)>o.ex+3)continue;
+    let hit=false;for(const[a,b]of cpts){const wx=D.x+rx*a+fx*b,wz=D.z+rz*a+fz*b;if(Math.abs(wx-o.x)<o.ex&&Math.abs(wz-o.z)<o.ez){hit=true;break}}
+    if(hit){D.x=px;D.z=pz;const imp=Math.abs(D.v);if(imp>2.5&&D.hitCd<=0){D.hitCd=0.6;const dm=8+imp*1.25;D.hp-=dm;shake=0.6;sfx.crash();pop(dm>25?'ชนแรง! รถพังไปเยอะ':'ชน!','#ff6a4a');o.g.rotation.y+=R(-0.08,0.08)}D.v=-Math.min(3,imp*0.25)}}
+  // zombies on the road
+  for(const r of RZ){if(!r.on)continue;if(r.z>D.z+30){r.on=false;r.h.root.visible=false;continue}const h=r.h;
+    if(r.fly){const f=r.fly;r.x+=f.vx*dt;r.z+=f.vz*dt;f.y+=f.vy*dt;f.vy-=15*dt;f.s+=f.w*dt;if(f.y<=0.1&&f.vy<0){f.y=0.1;f.vx*=0.4;f.vz*=0.4;f.vy=0;r.dead=true;if(!f.land){f.land=true;blood(r.x,r.z,0.9)}}
+      h.root.position.set(r.x,f.y,r.z);h.body.rotation.x=r.dead?-PI/2:f.s;h.root.rotation.y+=r.dead?0:f.w*0.3*dt;continue}
+    if(r.dead)continue;
+    const dx=D.x-r.x,dz=D.z-r.z,dd=Math.hypot(dx,dz);if(dd<40){r.x+=dx/dd*r.sp*dt*0.6;r.ph+=dt*4;h.root.rotation.y=Math.atan2(dx,dz)}
+    pose(h,{ph:r.ph,amp:dd<40?0.45:0.05,af:1,lean:0.35});h.root.position.set(r.x,0,r.z);
+    const qx=r.x-D.x,qz=r.z-D.z,lf=qx*fx+qz*fz,lr=qx*rx+qz*rz;
+    if(Math.abs(lr)<1.2&&lf>-2.3&&lf<2.5){if(Math.abs(D.v)>2.5){const sd=Math.sign(lr)||1;r.fly={vx:fx*D.v*0.75+rx*sd*R(2,4),vz:fz*D.v*0.75+rz*sd*R(2,4),vy:4+Math.abs(D.v)*0.22,y:0,s:0,w:R(6,11)*sd};
+        stats.zhit=(stats.zhit||0)+1;D.hp-=1.2;D.v*=0.95;bleed(r.x,1.2,r.z,16);sfx.thud();shake=Math.max(shake,0.18);if(AC&&Math.random()<0.5)sfx.groan(0.3,0)}
+      else{D.hp-=4*dt;h.armL.rotation.x=h.armR.rotation.x=-1.9+Math.sin(tNow*12)*0.3;if(Math.random()<dt*2&&AC)sfx.hit()}}}
+  // zombie dogs give chase
+  const dogV=main?15.5:10.5;D.gap=Math.min(40,D.gap+(D.v-dogV)*dt);if(D.gap<0)D.gap=0;
+  D.bark-=dt;if(D.gap<16&&D.bark<=0){D.bark=R(0.5,1.4);sfx.bark(R(-0.5,0.5))}
+  dDogs.forEach((b,i)=>{b.g.visible=D.gap<34;if(!b.g.visible)return;const t=tNow+i;animBeast(b,t);
+    if(D.gap<=0.5){const s=i%2?1:-1;const lf2=0.7+i*0.9;b.g.position.set(D.x+rx*s*1.2+fx*lf2,Math.abs(Math.sin(t*9))*0.45,D.z+rz*s*1.35+fz*lf2);b.g.rotation.y=Math.atan2(fx,fz)+s*0.6}
+    else{const back=D.gap+2+i*1.4;b.g.position.set(D.x-fx*back+rx*(i-1)*1.1,Math.abs(Math.sin(t*8))*0.2,D.z-fz*back+rz*(i-1)*1.1);b.g.rotation.y=Math.atan2(fx,fz)}});
+  if(D.gap<=0.5){D.hp-=7*dt;D.dogT-=dt;if(D.dogT<=0){D.dogT=0.7;shake=Math.max(shake,0.12);if(AC)burst(0.12,900,1.2,0.5)}}
+  D.warnT-=dt;if(D.gap<10&&D.warnT<=0){D.warnT=9;say([[pick(['พี่เตย','พี่ผิง']),D.gap<=0.5?'มันกัดรถแล้ว! เร่งเลยเต้!':'หมาซอมบี้ใกล้แล้ว! เร็วเข้า!']])}
+  // phases
+  if(D.phase===0&&d>=D1){D.phase=1;pop('ออกถนนใหญ่แล้ว!','#9fe0a0');setObj('ขับหนีไปตามถนนใหญ่ · หลบรถพังกับเสาที่ล้มขวาง');say([['พี่ผิง','ถนนใหญ่แล้ว! ระวังรถที่พังขวางถนนนะเต้']])}
+  genTread(D.z);
+  // follow the car with the road strip, burning wrecks light the street
+  dRoad.position.set(DX,0.005,Math.round(D.z/10)*10-150);for(const g of dSide)g.position.z=Math.round(D.z/10)*10-150;
+  let fb=null,fd=1e9;for(const o of OB)if(o.on&&o.fires){const q=D.z-o.z;if(q>-6&&q<fd){fd=q;fb=o}}if(fb){fireL.position.set(fb.x,2.2,fb.z)}else fireL.position.set(DX,-50,D.z);
+  for(const f of dFires)if(f.s.visible){f.ph+=dt*3;const s=1.2+Math.sin(f.ph)*0.35;f.s.scale.set(s,s*1.5,1);f.s.position.y=f.b+Math.sin(f.ph*1.3)*0.15}
+  if(D.hp<=0){D.hp=0;D.end=true;engSet(false,0);playCut(CAR_FAIL,()=>{state='dead';exitLock();$('#deadT').textContent='รถพังกลางทาง ซอมบี้รุมเข้ามา · หลบรถพังกับเสาให้ดีกว่านี้ อย่าขับช้าจนหมาตามทัน';show('dead')});return}
+  if(d>=D2){D.end=true;engSet(false,0);playCut(TIRE,()=>{part=7;qStage=1;qte1()})}}
+function updDriveCam(dt){const D=DRV,fx=-Math.sin(D.cy),fz=-Math.cos(D.cy),rx=Math.cos(D.cy),rz=-Math.sin(D.cy);shake=Math.max(0,shake-dt);const sh=shake*0.06;
+  const vib=Math.sin(tNow*40)*0.004*Math.min(1,Math.abs(D.v)/10);
+  camera.position.set(D.x+rx*0.4+fx*0.05+R(-sh,sh),1.22+vib+R(-sh,sh),D.z+rz*0.4+fz*0.05);camera.rotation.set(-0.035,D.cy,-D.steer*0.04,'YXZ');
+  if(Math.abs(camera.fov-74)>0.1){camera.fov=74;camera.updateProjectionMatrix()}
+  dWheel.rotation.z=-D.steer*1.6;
+  flash.position.set(D.x+fx*2.3,0.8,D.z+fz*2.3);flash.target.position.set(D.x+fx*30,0,D.z+fz*30);flash.angle=0.6;flash.distance=80;flash.intensity=4.6;flash.penumbra=0.5;
+  engSet(state==='play',D.v)}
+function updDriveHUD(){const D=DRV;$('#hpb i').style.width=Math.max(0,D.hp)+'%';
+  const kmh=Math.round(Math.abs(D.v)*3.6)+' กม./ชม.';if($('#ammo').textContent!==kmh)$('#ammo').textContent=kmh;
+  const w='ระยะทาง '+Math.min(100,Math.round(-D.z/D2*100))+'%';if($('#wep').textContent!==w)$('#wep').textContent=w;
+  if($('#molH').textContent!=='')$('#molH').textContent='';
+  const el=$('#stealth'),g=D.gap,txt=g<=0.5?'หมาซอมบี้กัดรถ!':g<10?'หมาซอมบี้ใกล้แล้ว!':'หมาซอมบี้ห่าง '+Math.round(g)+' ม.';if(el.textContent!==txt){el.textContent=txt;el.style.background=g<=0.5?'#a0201a':g<10?'#8a5a10':'#000a'}
+  $('#mark').classList.add('hide')}
+
+/* ---------- part 7: ambush on the main road (cutscenes and tug-of-war taps) ---------- */
+let ambX=DX-2,ambZ=-D2,qStage=1,qte=null;
+const A=(x,z)=>[ambX+x,ambZ+z];
+function at3(h,x,z,ry){h.root.position.set(ambX+x,0,ambZ+z);h.root.rotation.y=ry;h.root.visible=true;h.body.rotation.x=0}
+function lookY(h,x,z){h.root.rotation.y=Math.atan2(ambX+x-h.root.position.x,ambZ+z-h.root.position.z)}
+function walkTo(h,x0,z0,x1,z1,f,t,sp){h.root.position.set(ambX+L(x0,x1,f),0,ambZ+L(z0,z1,f));if(f<1){h.root.rotation.y=Math.atan2(x1-x0,z1-z0);pose(h,{ph:t*(sp||9),amp:sp>10?0.9:0.55,lean:sp>10?0.25:0.08})}else pose(h,{})}
+function tug(a,b,t,p,ax,az,bx,bz){const sh=(p-0.5)*0.5,w=Math.sin(t*9)*0.06,ux=Math.sign(bx-ax)||1,o=(p-0.5)*0.35*ux+w;
+  a.root.position.set(ambX+ax+o,0,ambZ+az);b.root.position.set(ambX+bx+o,0,ambZ+bz);a.body.rotation.x=b.body.rotation.x=0;a.root.position.y=b.root.position.y=0;lookY(a,bx,bz);lookY(b,ax,az);
+  pose(a,{lean:-0.25+Math.sin(t*7)*0.08});pose(b,{lean:-0.25-Math.sin(t*7)*0.08});for(const h of[a,b]){h.armL.rotation.x=h.armR.rotation.x=-1.35+Math.sin(t*11)*0.12;h.armL.rotation.z=0.3;h.armR.rotation.z=-0.3}
+  const mx=(a.root.position.x+b.root.position.x)/2+(b.root.position.x-a.root.position.x)*sh*0.5,mz=(a.root.position.z+b.root.position.z)/2+(b.root.position.z-a.root.position.z)*sh*0.5;
+  gunP.visible=true;gunP.position.set(mx,1.22+Math.sin(t*13)*0.05,mz);gunP.rotation.set(Math.sin(t*8)*0.4,a.root.rotation.y+PI/2+Math.sin(t*6)*0.5,0)}
+function arc(o,x0,y0,z0,x1,z1,f,hgt){o.position.set(ambX+L(x0,x1,f),L(y0,0.06,f)+Math.sin(f*PI)*hgt,ambZ+L(z0,z1,f));o.rotation.x=f*12;o.rotation.z=f*5}
+function punchArm(h,k){h.armR.rotation.x=-1.55*Math.sin(clamp(k,0,1)*PI);h.torso.rotation.y=-0.4*Math.sin(clamp(k,0,1)*PI)}
+function fallBack(h,k){h.body.rotation.x=-1.45*ease(clamp(k,0,1));h.root.position.y=0.1*clamp(k,0,1)}
+function ambSetup(){ambX=DX-2;dGrp.visible=true;escCar.visible=true;escCar.position.set(ambX,0,ambZ);escCar.rotation.y=PI;escCar.door.rotation.y=0;escCar.beam.visible=true;
+  escCar.wh[2].scale.set(1,0.72,1);escCar.wh[2].position.y=0.25;escCar.nail.visible=true;
+  for(const r of RZ){r.on=false;r.h.root.visible=false}for(const d of dDogs)d.g.visible=false;
+  for(const o of OB)if(o.on&&Math.abs(o.z-ambZ)<45){o.on=false;o.g.visible=false;if(o.fires)o.fires.forEach(f=>f.s.visible=false)}
+  spikes.visible=true;spikes.position.set(ambX,0,ambZ+16);barrel.visible=true;barrel.position.set(ambX+9.6,0,ambZ-3);fireL.position.set(ambX+9.6,1.6,ambZ-3);
+  const f=dFires[0];f.s.visible=true;f.s.position.set(ambX+9.6,1.25,ambZ-3);f.b=1.25;
+  jonCar.visible=true;jonCar.position.set(ambX+6,0,ambZ-13);jonCar.rotation.y=PI+0.15;jonCar.door.rotation.y=0;tae.gun.visible=false;tae.knife.visible=false;tae.root.position.y=0}
+const jonCar=makeCar('#2a3550');jonCar.visible=false;
+function qOverlay(on){$('#qte').classList.toggle('hide',!on);$('#bSkip').classList.toggle('hide',on)}
+function startQte(o){state='qte';show(null);qte=Object.assign({p:0.5,t:0,step:0.075,rate:0.3,ramp:0.025},o);state='qte';$('#cine').classList.remove('hide');$('#hud').classList.add('hide');$('#touch').classList.add('hide');capEl.style.opacity=0;cardEl.classList.add('hide');$('#cineFade').style.opacity=0;
+  $('#qtT').textContent=isTouch?'แตะจอรัว ๆ !':'กด Space หรือคลิกรัว ๆ !';qOverlay(true);setEnv(ENV.drive);camera.fov=45;camera.updateProjectionMatrix()}
+function qTap(){if(state!=='qte'||!qte)return;qte.p=Math.min(1,qte.p+qte.step);qte.hit=0.12;if(AC)burst(0.05,R(500,800),1,0.35);if(qte.p>=1)endQte(true)}
+function updQte(dt){const q=qte;if(!q)return;q.t+=dt;q.hit=Math.max(0,(q.hit||0)-dt);if(q.t>1)q.p-=dt*(q.rate+(q.t-1)*q.ramp);$('#qtB').style.width=clamp(q.p,0,1)*100+'%';
+  q.upd(q.t,q.p);const a=q.cam(q.t,q.p);camera.position.set(a[0]+R(-1,1)*q.hit*0.05,a[1],a[2]);camera.lookAt(a[3],a[4],a[5]);
+  if(q.p<=0)endQte(false)}
+function endQte(win){const q=qte;if(!q)return;qte=null;qOverlay(false);$('#cine').classList.add('hide');(win?q.win:q.lose)()}
+function qDead(msg){state='dead';exitLock();$('#deadT').textContent=msg;show('dead')}
+function qte1(){part=7;qStage=1;posQ1();startQte({rate:0.3,
+  upd(t,p){tug(tae,rob1,t,p,1.9,2.4,2.65,2.4);pose(tey,{});pose(tFr,{});tey.armL.rotation.x=tey.armR.rotation.x=-1;tFr.armR.rotation.x=-0.8},
+  cam:(t,p)=>[...A(2.3,5.2).flatMap((v,i)=>i?[1.55,v]:[v]),...A(2.3,2.4).flatMap((v,i)=>i?[1.25,v]:[v])],
+  win:()=>playCut(AMB2,qte2),lose:()=>playCut(LOSE1,()=>qDead('โดนโจรแย่งปืนไปยิง… ลองแตะให้รัวกว่านี้'))})}
+function qte2(){part=7;qStage=2;posQ2();startQte({rate:0.36,ramp:0.035,p:0.45,
+  upd(t,p){tug(tae,rob1,t,p,1.1,5.6,1.85,5.6);ROBS.slice(1).forEach((h,i)=>{pose(h,{});h.body.rotation.x=0});pose(jon,{c:0.2});jon.armL.rotation.x=jon.armR.rotation.x=-0.9},
+  cam:(t,p)=>[...A(1.5,8.4).flatMap((v,i)=>i?[1.5,v]:[v]),...A(1.5,5.6).flatMap((v,i)=>i?[1.25,v]:[v])],
+  win:()=>playCut(WIN2,()=>playCut(TALK,()=>playCut(LEAVE,endChapter))),lose:()=>playCut(LOSE2,()=>qDead('ปืนลั่นใส่เต้… ลองแตะให้รัวกว่านี้'))})}
+function ambRetry(){ambSetup();if(qStage===2)qte2();else qte1()}
+function posQ1(){at3(tae,1.9,2.4,PI/2);at3(rob1,2.65,2.4,-PI/2);at3(tey,0.6,1.2,PI/2);at3(tFr,0.7,3.3,PI/2);rob2.root.visible=rob3.root.visible=jon.root.visible=false;rob1.bruise.visible=false}
+function posQ2(){at3(tae,1.1,5.6,PI/2);at3(rob1,1.85,5.6,-PI/2);rob1.bruise.visible=true;at3(rob2,1.4,1.2,0.5);at3(rob3,1.6,3.6,2.5);at3(jon,3.6,5.0,-1.9);at3(tey,0.2,2.6,0.6);at3(tFr,0.1,4.2,1.6);gunP.visible=true}
+const TIRE=[
+  {dur:4.6,env:'drive',enter(){ambZ=Math.round(DRV.z)-34;ambSetup();escCar.wh[2].scale.set(1,1,1);escCar.wh[2].position.y=0.34;escCar.nail.visible=false;$('#cineFade').style.opacity=0;key(...A(5,-3).flatMap((v,i)=>i?[4,v]:[v]),...A(0,8).flatMap((v,i)=>i?[0.6,v]:[v]),1.2,0.9);this.b=false},
+    upd(k,t){const f=t<1.1?t/4.2:Math.min(1,0.26+ease((t-1.1)/2.6)*0.74);escCar.position.set(ambX+L(DRV.x-ambX,0,ease(Math.min(1,t/2.2))),0,ambZ+L(34,0,f));escCar.rotation.y=PI+(t>1.1&&t<3.4?Math.sin(t*9)*0.12*(3.4-t):0);
+      for(const w of escCar.wh)w.children[0].rotation.x-=0.3;if(t>1.1&&!this.b){this.b=true;sfx.tire();escCar.wh[2].scale.set(1,0.72,1);escCar.wh[2].position.y=0.25;bleed(escCar.position.x-0.86,0.3,escCar.position.z+1.35,10)}
+      if(t>1.1&&t<3.2&&Math.random()<0.5)sfx.scrape()},
+    cam:k=>[...A(5.5,-5).flatMap((v,i)=>i?[1.3,v]:[v]),...A(0,L(20,2,k)).flatMap((v,i)=>i?[0.9,v]:[v])],
+    lines:[]},
+  {dur:4.4,env:'drive',enter(){escCar.position.set(ambX,0,ambZ);escCar.rotation.y=PI;escCar.door.rotation.y=1.0;at3(tae,-1.4,0.4,PI);at3(tey,1.4,1.4,PI);at3(tFr,1.4,0.5,PI);tae.root.position.x=ambX+1.3;tae.root.position.z=ambZ-0.4;
+      key(...A(3.4,-3).flatMap((v,i)=>i?[3.2,v]:[v]),...A(1,1).flatMap((v,i)=>i?[1,v]:[v]),1.8,0.8)},
+    upd(k,t){walkTo(tae,1.3,-0.4,1.55,1.6,ease(clamp(t/2.2,0,1)),t,7);walkTo(tey,1.4,1.4,2.9,1.0,ease(clamp((t-0.6)/2,0,1)),t,7);walkTo(tFr,1.4,0.5,2.8,2.9,ease(clamp((t-1)/2,0,1)),t,7);if(t>2.2){lookY(tae,0.86,1.35);tae.head.rotation.x=0.4}if(t>2.8){lookY(tey,0.9,1.4);lookY(tFr,0.9,1.4)}},
+    cam:k=>sh2(L(4.6,4.4,k),L(-1.8,-1.5,k),1.6,1.4,1.4,1.0),
+    lines:[[0.5,'เต้','วันนี้วันซวยอะไรเนี่ย']]},
+  {dur:4.8,env:'drive',enter(){escCar.nail.visible=true;at3(tae,1.6,1.35,-PI/2);at3(tey,2.9,1.0,-1.2);at3(tFr,2.8,2.9,-2.0);key(...A(2.2,3.4).flatMap((v,i)=>i?[2.4,v]:[v]),...A(0.86,1.35).flatMap((v,i)=>i?[0.2,v]:[v]),1.6,0.6)},
+    upd(k,t){pose(tae,{c:0.85});tae.armR.rotation.x=-1.2;tae.head.rotation.x=0.45;pose(tey,{});pose(tFr,{});tey.head.rotation.x=tFr.head.rotation.x=0.4;tae.root.rotation.y=-PI/2;
+      if(t>2.4){pose(tae,{c:0.3});tae.root.rotation.y=-PI/2+L(0,2.2,ease(clamp((t-2.4)/0.8,0,1)));tae.armR.rotation.x=-1.5;tae.head.rotation.x=0.15}},
+    cam:k=>k<0.5?sh2(1.75,2.45,0.75,0.86,1.35,0.3):sh2(L(1.9,2.3,(k-0.5)*2),L(0.4,0.1,(k-0.5)*2),1.3,L(1.4,0.2,(k-0.5)*2),L(3,16,(k-0.5)*2),0.4),
+    lines:[[0.3,'เต้','มันแตกเพราะหมุดนี้หว่า!'],[2.3,'เต้','มีคนจ้องจะเล่นเรา!']]},
+  {dur:3,env:'drive',enter(){at3(tae,1.9,2.4,PI/2);tae.gun.visible=true;at3(rob1,9.5,-1,-PI/2);rob1.bruise.visible=false;at3(tey,0.6,1.2,PI/2);at3(tFr,0.7,3.3,PI/2);key(...A(5,6).flatMap((v,i)=>i?[3.4,v]:[v]),...A(4,1.5).flatMap((v,i)=>i?[1,v]:[v]),1.8,0.8)},
+    upd(k,t){const f=ease(clamp(t/1.9,0,1));walkTo(rob1,9.5,-1,2.65,2.4,f,t,13);pose(tae,{});tae.armR.rotation.x=t<1.7?-1.3:-0.6;pose(tey,{});pose(tFr,{});if(t>1.9){tug(tae,rob1,t,0.5,1.9,2.4,2.65,2.4);tae.gun.visible=false}},
+    cam:k=>[...A(L(0.2,0.6,k),5.6).flatMap((v,i)=>i?[1.6,v]:[v]),...A(L(5,2.3,k),2).flatMap((v,i)=>i?[1.3,v]:[v])],
+    lines:[[0.2,'','ทันใดนั้น มีคนพุ่งออกมาจากเงามืด!'],[1.8,'โจร','เอาปืนมา!']]}];
+TIRE.forEach(s=>s.env='drive');
+const LOSE1=[{dur:3.6,env:'drive',enter(){this.s=false;gunP.visible=false;rob1.root.position.set(ambX+3.4,0,ambZ+2.4);key(...A(2.5,5).flatMap((v,i)=>i?[3,v]:[v]),...A(2.5,2.4).flatMap((v,i)=>i?[1,v]:[v]),2,0.8)},
+  upd(k,t){pose(rob1,{});lookY(rob1,1.9,2.4);rob1.armR.rotation.x=-1.5;gunP.visible=true;const hp=carW(rob1.armR,0,-0.62,0.12);gunP.position.copy(hp);gunP.rotation.set(0,rob1.root.rotation.y,0);
+    pose(tae,{});tae.armL.rotation.x=tae.armR.rotation.x=-1.1;if(t>1.4&&!this.s){this.s=true;sfx.gun();flashL.position.copy(hp);flashL.intensity=5;bleed(tae.root.position.x,1.3,tae.root.position.z,20)}fallBack(tae,(t-1.5)/0.8);
+    $('#cineFade').style.background='#3a0000';$('#cineFade').style.opacity=k>0.75?1:0},
+  cam:k=>[...A(1.2,5.4).flatMap((v,i)=>i?[1.5,v]:[v]),...A(2.6,2.4).flatMap((v,i)=>i?[1.2,v]:[v])],lines:[[0.3,'โจร','ปืนกูแล้ว!']]}];
+const AMB2=[
+  {dur:2,env:'drive',enter(){rob1.bruise.visible=false;key(...A(2.3,5).flatMap((v,i)=>i?[3.4,v]:[v]),...A(2.3,2.4).flatMap((v,i)=>i?[1,v]:[v]),2,0.8);sfx.punch()},
+    upd(k,t){const f=clamp(t/1.2,0,1);arc(gunP,2.3,1.25,2.4,4.6,4.4,f,1.6);pose(tae,{lean:-0.3});pose(rob1,{lean:-0.3});tae.armL.rotation.x=tae.armR.rotation.x=rob1.armL.rotation.x=rob1.armR.rotation.x=-0.6},
+    cam:k=>[...A(2.6,6.2).flatMap((v,i)=>i?[1.5,v]:[v]),...A(3.2,3).flatMap((v,i)=>i?[1.1,v]:[v])],lines:[[0.2,'','ปืนกระเด็นหลุดมือ!']]},
+  {dur:3.4,env:'drive',enter(){at3(rob2,9.5,0.5,-PI/2);at3(rob3,9,5.5,-PI/2);key(...A(0,6).flatMap((v,i)=>i?[3.6,v]:[v]),...A(4,2).flatMap((v,i)=>i?[1,v]:[v]),2,0.9);this.p=false},
+    upd(k,t){punchArm(tae,(t-0.2)/0.5);if(t>0.35&&!this.p){this.p=true;sfx.punch();bleed(rob1.root.position.x,1.6,rob1.root.position.z,8)}
+      if(t>0.35){pose(rob1,{});fallBack(rob1,(t-0.35)/0.7);rob1.root.position.x=ambX+L(2.65,3.6,ease(clamp((t-0.35)/0.7,0,1)))}
+      walkTo(rob2,9.5,0.5,2.2,1.8,ease(clamp((t-0.6)/2.4,0,1)),t,13);walkTo(rob3,9,5.5,2.4,3.1,ease(clamp((t-0.8)/2.4,0,1)),t,13);pose(tey,{});pose(tFr,{});tey.armL.rotation.x=-1.2},
+    cam:k=>[...A(L(-0.5,-0.8,k),6.4).flatMap((v,i)=>i?[1.7,v]:[v]),...A(3.4,2.2).flatMap((v,i)=>i?[1,v]:[v])],lines:[[0.4,'','เต้ซัดโจรคนแรกล้มลง แต่เพื่อนมันอีกสองคนวิ่งเข้ามา!']]},
+  {dur:4.2,env:'drive',enter(){at3(tae,2.6,2.4,PI/2);at3(rob2,2.15,1.75,0.6);at3(rob3,2.25,3.1,2.4);at3(tey,1.0,1.1,1);at3(tFr,1.1,3.9,2.2);key(...A(0.5,6.5).flatMap((v,i)=>i?[3.4,v]:[v]),...A(2.2,2.4).flatMap((v,i)=>i?[1,v]:[v]),2.2,0.8)},
+    upd(k,t){const w=Math.sin(t*6)*0.12;pose(tae,{lean:-0.2});tae.armL.rotation.x=-1.2+w*3;tae.armR.rotation.x=-0.9-w*3;tae.root.position.x=ambX+2.6+w;
+      for(const[h,s]of[[rob2,1],[rob3,-1]]){pose(h,{lean:0.3});h.armL.rotation.x=h.armR.rotation.x=-1.4+Math.sin(t*9+s)*0.2;h.root.position.x=ambX+(s>0?2.15:2.25)+w*0.8}
+      for(const[h,o]of[[tey,rob2],[tFr,rob3]]){pose(h,{lean:-0.3});h.armL.rotation.x=h.armR.rotation.x=-1.5+Math.sin(t*10)*0.15;h.root.rotation.y=Math.atan2(o.root.position.x-h.root.position.x,o.root.position.z-h.root.position.z)}
+      pose(rob1,{});fallBack(rob1,1);rob1.root.position.set(ambX+3.6,0.1,ambZ+2.4)},
+    cam:k=>sh2(L(6.4,6.1,k),L(1.0,1.3,k),1.75,1.8,2.6,1.1),
+    lines:[[0.3,'','สองคนรุมล็อกตัวเต้ไว้ พี่เตยกับพี่ผิงพยายามดึงออก'],[2.2,'พี่เตย','ปล่อยน้องฉันนะ!']]},
+  {dur:3.8,env:'drive',enter(){key(...A(6,5.5).flatMap((v,i)=>i?[3.6,v]:[v]),...A(4.4,4).flatMap((v,i)=>i?[0.6,v]:[v]),2,0.8);rob1.root.position.y=0},
+    upd(k,t){const up=ease(clamp(t/0.8,0,1));pose(rob1,{});rob1.body.rotation.x=-1.45*(1-up);
+      const f=ease(clamp((t-0.8)/1.2,0,1));rob1.root.position.set(ambX+L(3.6,4.6,f),0,ambZ+L(2.4,4.6,f));if(f<1&&t>0.8){rob1.root.rotation.y=Math.atan2(1,2.2);pose(rob1,{ph:t*9,amp:0.5})}
+      if(t>2&&t<2.5){pose(rob1,{c:0.8});gunP.visible=false}
+      if(t>=2.5){lookY(rob1,2.6,2.4);pose(rob1,{});rob1.armR.rotation.x=-1.5;gunP.visible=true;const hp=carW(rob1.armR,0,-0.62,0.12);gunP.position.copy(hp);gunP.rotation.set(0,rob1.root.rotation.y,0)}
+      const w=Math.sin(t*6)*0.1;pose(tae,{lean:-0.2});tae.armL.rotation.x=-1.2+w*3;tae.root.position.x=ambX+2.6+w;for(const h of[rob2,rob3]){pose(h,{lean:0.3});h.armL.rotation.x=h.armR.rotation.x=-1.4}for(const h of[tey,tFr]){pose(h,{lean:-0.3});h.armL.rotation.x=h.armR.rotation.x=-1.5}},
+    cam:k=>t3cam(k),lines:[[0.3,'','โจรคนแรกลุกขึ้น เดินไปหยิบปืน…'],[2.6,'โจร','ดิ้นนักใช่ไหม…']]},
+  {dur:3.6,env:'drive',enter(){at3(jon,7.5,8.5,-2.4);key(...A(3,3.2).flatMap((v,i)=>i?[3,v]:[v]),...A(4.6,4.6).flatMap((v,i)=>i?[1.5,v]:[v]),2.2,0.7);this.p=false},
+    upd(k,t){const f=ease(clamp(t/1.3,0,1));walkTo(jon,7.5,8.5,5.15,5.25,f,t,13);lookY(rob1,2.6,2.4);pose(rob1,{});rob1.armR.rotation.x=-1.5;
+      if(t>1.3){lookY(jon,4.6,4.6);pose(jon,{});punchArm(jon,(t-1.3)/0.45);jon.armL.rotation.x=-0.8}
+      if(t>1.5&&!this.p){this.p=true;sfx.punch();sfx.punch();shakeC=0.5;rob1.bruise.visible=true;bleed(rob1.root.position.x,1.6,rob1.root.position.z,10)}
+      if(t>1.5){rob1.head.rotation.y=0.7;rob1.head.rotation.x=-0.3;rob1.torso.rotation.z=0.3;arc(gunP,4.3,1.3,4.1,1.5,5.6,clamp((t-1.5)/1.2,0,1),1.3)}else{const hp=carW(rob1.armR,0,-0.62,0.12);gunP.position.copy(hp)}},
+    cam:k=>{const s=(typeof shakeC!=='undefined'?shakeC:0);return[...A(3.75+R(-s,s)*0.05,3.55).flatMap((v,i)=>i?[1.62,v]:[v]),...A(4.6,4.6).flatMap((v,i)=>i?[1.52,v]:[v])]},
+    lines:[[0.4,'','ทันใดนั้น มีคนพุ่งมาจากด้านหลังโจร…'],[1.6,'','ตุ้บ!! หมัดเต็ม ๆ จนเบ้าตาเขียวเกือบปิด ปืนกระเด็น!']]},
+  {dur:3,env:'drive',enter(){shakeC=0;at3(tae,2.4,2.4,PI/2);at3(rob2,1.4,1.2,0.5);at3(rob3,1.6,3.6,2.5);at3(tey,0.6,0.6,0.9);at3(tFr,0.8,4.3,2.3);key(...A(4,1.6).flatMap((v,i)=>i?[3,v]:[v]),...A(2.4,2.4).flatMap((v,i)=>i?[1.4,v]:[v]),2,0.7)},
+    upd(k,t){pose(tae,{});lookY(tae,5.15,5.25);tae.armR.rotation.x=t>0.6?-1.6:-0.3;tae.armR.rotation.z=0.2;for(const h of[rob2,rob3]){pose(h,{lean:-0.4});h.body.rotation.x=-0.25}pose(tey,{});pose(tFr,{});pose(rob1,{c:0.3,lean:0.5});rob1.bruise.visible=true;rob1.head.rotation.y=0.5;rob1.root.position.set(ambX+5.7,0,ambZ+3.1);rob1.root.rotation.y=-2.4},
+    cam:k=>[...A(3.4,3.2).flatMap((v,i)=>i?[1.55,v]:[v]),...A(2.4,2.4).flatMap((v,i)=>i?[1.5,v]:[v])],lines:[[0.2,'เต้','เห้ยย! นั่นมันไอ้จอนนี่หว่า!']]},
+  {dur:2.6,env:'drive',enter(){at3(jon,5.15,5.25,-2.4);key(...A(3.5,3.5).flatMap((v,i)=>i?[2.6,v]:[v]),...A(5.15,5.25).flatMap((v,i)=>i?[1.3,v]:[v]),1.2,0.7)},
+    upd(k,t){pose(jon,{});lookY(jon,2.4,2.4);jon.armR.rotation.x=-0.5-Math.sin(t*3)*0.1;jon.armL.rotation.x=-0.3;jon.head.rotation.x=-0.05;pose(rob1,{c:0.3,lean:0.5});rob1.root.position.set(ambX+5.7,0,ambZ+3.1)},
+    cam:k=>[...A(L(3.6,3.5,k),L(3.7,3.9,k)).flatMap((v,i)=>i?[0.95,v]:[v]),...A(5.15,5.25).flatMap((v,i)=>i?[1.5,v]:[v])],lines:[[0.2,'จอน','มาช่วยแล้วเต้!']]},
+  {dur:2.4,env:'drive',enter(){key(...A(-0.5,8).flatMap((v,i)=>i?[3.4,v]:[v]),...A(1.5,5.6).flatMap((v,i)=>i?[0.6,v]:[v]),2,0.8)},
+    upd(k,t){const f=ease(clamp(t/1.3,0,1));walkTo(tae,2.4,2.4,1.1,5.6,f,t,13);walkTo(rob1,5.7,3.1,1.85,5.6,ease(clamp((t-0.3)/1.4,0,1)),t,11);gunP.visible=true;gunP.position.set(ambX+1.5,0.06,ambZ+5.6);
+      if(t>1.8)tug(tae,rob1,t,0.5,1.1,5.6,1.85,5.6)},
+    cam:k=>[...A(L(0.2,1.5,k),8.6).flatMap((v,i)=>i?[1.55,v]:[v]),...A(L(2.4,1.5,k),5).flatMap((v,i)=>i?[1.2,v]:[v])],lines:[[0.2,'','เต้พุ่งไปแย่งปืนคืน!']]}];
+let shakeC=0;
+function t3cam(k){return sh2(L(6.8,6.6,k),L(5.4,5.2,k),2.0,2.6,2.4,1.2)}
+const LOSE2=[{dur:3.2,env:'drive',enter(){this.s=false;key(...A(1.5,8).flatMap((v,i)=>i?[3,v]:[v]),...A(1.5,5.6).flatMap((v,i)=>i?[1,v]:[v]),2,0.8)},
+  upd(k,t){if(t<1)tug(tae,rob1,t,0.3,1.1,5.6,1.85,5.6);if(t>=1&&!this.s){this.s=true;sfx.gun();flashL.position.copy(gunP.position);flashL.intensity=5;bleed(tae.root.position.x,1.2,tae.root.position.z,22)}
+    if(t>=1){pose(tae,{});tae.armL.rotation.x=-0.9;fallBack(tae,(t-1.1)/0.8);pose(rob1,{lean:-0.3})}$('#cineFade').style.background='#3a0000';$('#cineFade').style.opacity=k>0.72?1:0},
+  cam:k=>[...A(1.5,8.4).flatMap((v,i)=>i?[1.5,v]:[v]),...A(1.5,5.6).flatMap((v,i)=>i?[1.1,v]:[v])],lines:[[1.1,'','ปัง!!']]}];
+const WIN2=[
+  {dur:3.2,env:'drive',enter(){at3(jon,3.6,5.0,-1.9);key(...A(0.5,9).flatMap((v,i)=>i?[3.6,v]:[v]),...A(2.5,5.6).flatMap((v,i)=>i?[1,v]:[v]),2.2,0.9);this.p=false},
+    upd(k,t){const f=ease(clamp(t/0.7,0,1));walkTo(jon,3.6,5.0,2.5,5.7,f,t,14);if(t>0.7){lookY(jon,1.85,5.6);pose(jon,{});punchArm(jon,(t-0.7)/0.4)}
+      if(t<0.9){tug(tae,rob1,t,0.8,1.1,5.6,1.85,5.6)}else{if(!this.p){this.p=true;sfx.punch();sfx.punch();bleed(rob1.root.position.x,1.6,rob1.root.position.z,12)}
+        const g=ease(clamp((t-0.9)/0.6,0,1));rob1.root.position.set(ambX+L(1.85,5.2,g),0,ambZ+L(5.6,5.2,g));pose(rob1,{});fallBack(rob1,(t-1.1)/0.4);
+        pose(tae,{});lookY(tae,5.2,5.2);tae.armR.rotation.x=-1.45;tae.gun.visible=true;gunP.visible=false}},
+    cam:k=>[...A(L(0,0.4,k),9.4).flatMap((v,i)=>i?[1.65,v]:[v]),...A(3,5.4).flatMap((v,i)=>i?[1,v]:[v])],lines:[[0.4,'','จอนพุ่งเข้ามาต่อยโจรปลิว!'],[1.6,'','เต้ได้ปืนคืนมาแล้ว']]},
+  {dur:3.4,env:'drive',enter(){rob2.body.rotation.x=rob3.body.rotation.x=0;key(...A(0,4).flatMap((v,i)=>i?[3.4,v]:[v]),...A(6,4).flatMap((v,i)=>i?[1,v]:[v]),2,0.9)},
+    upd(k,t){pose(tae,{});lookY(tae,6,4.5);tae.armR.rotation.x=-1.5;tae.armL.rotation.x=-1.3;tae.gun.visible=true;
+      const f=ease(clamp((t-0.5)/0.8,0,1));pose(rob1,{});rob1.body.rotation.x=-1.45*(1-f);rob1.root.position.y=0;
+      for(const[h,x0,z0,dl]of[[rob1,5.2,5.2,0.9],[rob2,1.4,1.2,0],[rob3,1.6,3.6,0.3]]){const g=clamp((t-dl-(h===rob1?0.4:0))/2.6,0,1);if(t>dl+(h===rob1?0.9:0))walkTo(h,x0,z0,x0+12,z0-3,g,t,13)}
+      pose(jon,{});lookY(jon,9,4);jon.armR.rotation.x=-0.4},
+    cam:k=>[...A(L(-0.2,0.2,k),1.6).flatMap((v,i)=>i?[1.65,v]:[v]),...A(6,4.4).flatMap((v,i)=>i?[1.2,v]:[v])],lines:[[0.4,'โจร','ถอย! หนีเร็ว!']]}];
+const TALK_POS=()=>{at3(tae,2.2,4.0,PI/2);at3(jon,3.6,4.0,-PI/2);at3(tey,1.4,5.0,2.16);at3(tFr,2.4,5.4,2.8);for(const r of ROBS)r.root.visible=false;tae.gun.visible=true;gunP.visible=false};
+const talkIdle=(t,who)=>{for(const h of[tae,jon,tey,tFr])pose(h,{});tae.armR.rotation.x=-0.25;if(who){const h=who;h.armR.rotation.x=-0.5-Math.max(0,Math.sin(t*3))*0.35;h.head.rotation.x=Math.sin(t*6)*0.04}};
+const sh2=(cx,cz,cy,tx,tz,ty)=>[...A(cx,cz).flatMap((v,i)=>i?[cy,v]:[v]),...A(tx,tz).flatMap((v,i)=>i?[ty,v]:[v])];
+const TALK=[
+  {dur:3,env:'drive',enter(){TALK_POS();key(...A(2.6,1.4).flatMap((v,i)=>i?[3.6,v]:[v]),...A(2.6,4.2).flatMap((v,i)=>i?[1.2,v]:[v]),1.5,0.9)},upd(k,t){talkIdle(t,jon)},
+    cam:k=>sh2(L(0.9,1.0,k),L(2.9,2.95,k),1.68,3.6,4.0,1.45),lines:[[0.2,'จอน','เต้มาถึงนี่ได้ไงเนี่ย']]},
+  {dur:5.8,env:'drive',upd(k,t){talkIdle(t,tae);if(t>2.8){tae.armL.rotation.x=-1.2;tae.armL.rotation.z=-0.6;tae.head.rotation.y=0.6}},
+    cam:k=>sh2(L(4.0,3.9,k),L(2.2,2.3,k),1.6,2.0,4.6,1.4),lines:[[0.2,'เต้','ตั้งใจจะเดินทางหนีไปต่างจังหวัดน่ะ'],[2.8,'เต้','จอน นี่พี่เตยกับพี่ผิง']]},
+  {dur:4.4,env:'drive',upd(k,t){talkIdle(t,null);jon.armL.rotation.x=jon.armR.rotation.x=-1.25;jon.armL.rotation.z=0.5;jon.armR.rotation.z=-0.5;jon.head.rotation.x=0.25*Math.min(1,t);jon.head.rotation.y=0.3},
+    cam:k=>sh2(L(2.9,2.8,k),L(1.6,1.7,k),1.5,2.6,4.6,1.4),lines:[[0.2,'จอน','หวัดดีครับพี่ เคยเห็นอยู่ผ่าน ๆ ที่โรงเรียน จำหน้าได้อยู่']]},
+  {dur:8.2,env:'drive',upd(k,t){talkIdle(t,t<2.6?tey:tae);if(t>=2.6)tae.head.rotation.y=t<5?0.9:0},
+    cam:k=>sh2(L(2.4,2.45,k),L(2.2,2.3,k),1.55,1.9,4.6,1.45),lines:[[0.2,'พี่เตย','แต่พี่ไม่เห็นคุ้นหน้าน้องเลยนะ'],[2.6,'เต้','มันเป็นบุคคลกลุ่มแปลก ๆ น่ะพี่'],[5,'เต้','เออจอน แล้วมึงมาทำอะไรนอกบ้านป่านนี้วะเพื่อน']]},
+  {dur:6.4,env:'drive',upd(k,t){talkIdle(t,t<3?jon:tae);if(t<3){jon.armL.rotation.x=-1.3;jon.armL.rotation.z=-0.3;jon.head.rotation.y=t>0.8&&t<2.2?0.8:0}},
+    cam:k=>sh2(L(0.95,1.05,k),L(2.85,2.95,k),1.66,3.6,4.0,1.42),lines:[[0.2,'จอน','มาหาของกิน แล้วก็เติมน้ำมันรถคันใหม่กูอะดิ'],[3.1,'เต้','อย่างงี้ขอติดรถไปด้วยได้ไหมล่ะเพื่อน']]},
+  {dur:9.4,env:'drive',upd(k,t){talkIdle(t,jon);if(t>3.6&&t<6.6){jon.armL.rotation.x=-1.4;jon.armL.rotation.z=-0.7}},
+    cam:k=>sh2(L(2.5,2.55,k),L(2.7,2.8,k),1.55,3.6,4.0,1.45),lines:[[0.2,'จอน','ได้สิ แต่กูไม่ได้ไปต่างจังหวัดนะ กูว่าจะเข้าไปดูในบางม่วง'],[3.6,'จอน','กูชำนาญทางเป็นพิเศษแถวนั้น คนไม่เยอะเท่าแถวนี้'],[6.5,'จอน','แถมในซอยยังมีสวน มีไร่ มีป่าด้วย']]},
+  {dur:4,env:'drive',upd(k,t){talkIdle(t,tae);tae.head.rotation.x=0.1},
+    cam:k=>sh2(L(3.0,2.95,k),L(2.8,2.9,k),1.55,2.2,4.0,1.45),lines:[[0.2,'เต้','เออ กูตามมึงไปดูก่อนก็ได้ จะรุ่งหรือรอด']]}];
+const LEAVE=[
+  {dur:5.5,env:'drive',enter(){$('#cineFade').style.opacity=0;for(const h of[tae,jon,tey,tFr])h.root.visible=false;jonCar.position.set(ambX+6,0,ambZ-13);jonCar.rotation.y=PI+0.15;
+      tae.gun.visible=false;
+      key(...A(2.5,-6).flatMap((v,i)=>i?[3.4,v]:[v]),...A(6,-14).flatMap((v,i)=>i?[1,v]:[v]),1.6,0.9)},
+    upd(k,t){const f=Math.max(0,t-1.4),dz=-(f*f*2.4),dx=-f*f*0.25;jonCar.position.set(ambX+6+dx,0,ambZ-13+dz);jonCar.rotation.y=PI+0.15*Math.max(0,1-f*0.6);
+      for(const[h,lx,lz]of[[jon,-0.4,0.2],[tae,0.4,0.2],[tey,-0.4,-0.82],[tFr,0.4,-0.82]])seatIn(h,jonCar,lx,lz);
+      for(const w of jonCar.wh)w.children[0].rotation.x-=f*0.4;engSet(true,f*6);$('#cineFade').style.opacity=k>0.85?1:0},
+    cam:k=>sh2(L(1.5,2.5,k),L(-3,-5,k),1.5,6,L(-15,-30,k),1),lines:[[0.4,'','ทุกคนขึ้นรถของจอน แล้วรถก็มุ่งหน้าไปบางม่วง…']]}];
+const CAR_FAIL=[{dur:5.4,env:'drive',enter(){const D=DRV;escCar.visible=true;escCar.position.set(D.x,0,D.z);escCar.rotation.y=D.cy+PI;escCar.door.rotation.y=0;escCar.beam.visible=false;dash.visible=false;
+    const fx=-Math.sin(D.cy),fz=-Math.cos(D.cy);this.c=[D.x-fx*7+Math.cos(D.cy)*4,D.z-fz*7-Math.sin(D.cy)*4];
+    const ring=[];for(let i=0;i<9;i++){const a=i/9*PI*2;ring.push([D.x+Math.cos(a)*R(1.5,2),D.z+Math.sin(a)*R(2.2,2.8),D.x+Math.cos(a)*9,D.z+Math.sin(a)*11])}
+    RZ.forEach((r,i)=>{if(i>=ring.length){r.h.root.visible=false;return}const[x1,z1,x0,z0]=ring[i];r.on=true;r.dead=false;r.fly=null;r.h.root.visible=true;r.h.body.rotation.x=0;r.h.root.userData.q=[x0,z0,x1,z1]});
+    key(D.x+3,5,D.z+3,D.x,0.5,D.z,2,0.9)},
+  upd(k,t){RZ.forEach((r,i)=>{const q=r.h.root.userData.q;if(!q||!r.h.root.visible)return;const f=ease(clamp((t-i*0.12)/2,0,1));r.h.root.position.set(L(q[0],q[2],f),0,L(q[1],q[3],f));r.h.root.rotation.y=Math.atan2(DRV.x-r.h.root.position.x,DRV.z-r.h.root.position.z);
+      pose(r.h,f<1?{ph:t*10+i,amp:0.8,af:1,lean:0.4}:{af:1,lean:0.6});if(f>=1){r.h.armL.rotation.x=-1.6+Math.sin(t*12+i)*0.4;r.h.armR.rotation.x=-1.6+Math.cos(t*11+i)*0.4}});
+    if(t>2.4&&t<2.45&&AC)sfx.glass();if(t>2.8&&Math.random()<0.06&&AC)sfx.groan(0.4,R(-0.5,0.5));if(t>3.1&&t<3.15&&AC){sfx.ugh()}
+    $('#cineFade').style.background='#3a0000';$('#cineFade').style.opacity=k>0.75?1:0},
+  cam:k=>{const D=DRV;return[D.x+Math.cos(k*1.2)*7,L(3.2,4.4,k),D.z+Math.sin(k*1.2)*7,D.x,0.8,D.z]},lines:[[0.3,'พี่ผิง','รถไปต่อไม่ไหวแล้ว!'],[2.4,'พี่เตย','ซอมบี้มากันเต็มเลย!']]}];
+// night: the house goes dark, the horde grows, Tae spots the abandoned car
+const crackG=new THREE.Group();FS[0].pl.add(crackG);for(let i=0;i<7;i++){const c=add(bx(0.025,R(0.35,0.6),0.012),basic('#1a120a'),-1.0+i*0.33+R(-0.05,0.05),R(1.1,2.4),0.035,crackG);c.rotation.z=R(-0.6,0.6)}crackG.visible=false;
+const backDoor=add(pg(1.1,2.1),mat('#5b3b26'),OX+36.5,1.05,OZ-25.98);
+function crowdAt(t,arr){crowdZ.forEach((h,i)=>{const q=arr[i];if(!q){h.root.visible=false;return}h.root.visible=true;const[x0,z0,x1,z1,dl]=q;const f=ease(clamp((t-dl)/4,0,1));h.root.position.set(OX+L(x0,x1,f),0,OZ+L(z0,z1,f));
+  if(f<1){h.root.rotation.y=Math.atan2(x1-x0,z1-z0);pose(h,{ph:t*5+i,amp:0.4,af:1,lean:0.35})}else{h.root.rotation.y=0;pose(h,{af:1,lean:0.3});h.armL.rotation.x=-1.6+Math.abs(Math.sin(t*6+i))*0.6;h.armR.rotation.x=-1.6+Math.abs(Math.cos(t*6+i))*0.6}})}
+const CROWD=[[33,-40.3,33,-40.3,0],[34.3,-40.5,34.3,-40.5,0],[38.8,-40.3,38.8,-40.3,0],[40.1,-40.6,40.1,-40.6,0],[32.4,-41.8,32.4,-41.8,0],[39.4,-42,39.4,-42,0],[48,-42,35.6,-41.3,0.5],[49,-42.6,37.4,-41.4,1.2],[48.5,-43,36.4,-42.6,2],[49,-41.6,41,-40.6,2.8]];
+const NIGHT=[
+  {dur:2.6,card:'ดึกคืนนั้น',env:'night',enter(){$('#cineFade').style.opacity=0;for(const h of shopZ)h.root.visible=false;crowdAt(0,CROWD)}},
+  {dur:6,env:'night',enter(){pingWinM.color.setHex(0xcc9a55);tae.root.visible=false;tey.root.visible=tFr.root.visible=true;tey.root.position.set(OX+35.6,3.275,OZ-34.9);tey.root.rotation.y=0;tFr.root.position.set(OX+37.3,3.275,OZ-34.95);tFr.root.rotation.y=0.2;
+      key(OX+36.5,6,OZ-39,OX+36.5,3,OZ-34,1.2,0.8)},
+    upd(k,t){const off=[1.6,2.6,3.4,4.2];pingWinM.color.setHex(t>off[3]?0x0d0c0b:t>off[1]?0x3a2c1a:0xcc9a55);
+      for(const[h,x]of[[tey,35.6],[tFr,37.3]]){const f=ease(clamp((t-2.8)/1.6,0,1));h.root.position.z=OZ-L(34.9,33.6,f);h.root.position.y=3.275;h.root.position.x=OX+x;h.root.rotation.y=f>0?PI:0;pose(h,f>0&&f<1?{ph:t*8,amp:0.5}:{});if(t<2.6){h.armR.rotation.x=-2.6;h.armR.rotation.z=0.3}}
+      crowdAt(t+4,CROWD)},
+    cam:k=>[OX+L(35.2,35.6,k),1.4,OZ-L(38.0,37.8,k),OX+36.5,L(4.7,5.0,k),OZ-34],
+    lines:[[0.3,'พี่ผิง','ปิดไฟให้หมดนะ อย่าให้ซอมบี้เห็นแสง'],[3,'พี่เตย','พี่กับผิงไปเตรียมนอนก่อนนะ เต้ก็พักบ้าง']]},
+  {dur:7,env:'night',enter(){tey.root.visible=tFr.root.visible=false;tae.root.visible=true;tae.knife.visible=tae.gun.visible=false;tae.root.position.set(OX+36.5,3.275,OZ-34.95);tae.root.rotation.y=PI;key(OX+36.5,6,OZ-35,OX+36.5,0.5,OZ-41,2,0.8)},
+    upd(k,t){pose(tae,{});tae.head.rotation.x=0.45;tae.armL.rotation.x=tae.armR.rotation.x=-0.5;crowdAt(t+1,CROWD);if(Math.random()<0.04&&AC)gateBang();if(Math.random()<0.02&&AC)sfx.groan(0.2,R(-0.5,0.5))},
+    cam:k=>[OX+L(37.8,37.6,k),6.1,OZ-34.2,OX+L(35.8,36.4,k),0.4,OZ-41.8],
+    lines:[[0.3,'เต้','ซอมบี้มาเพิ่มขึ้นเรื่อย ๆ…'],[2.8,'เต้','มันคงฉลาดกว่าที่เราคิด… มันอาจจะจำเราได้ แล้วก็สื่อสารกันได้']]},
+  {dur:4.6,env:'night',enter(){crackG.visible=true;key(OX+36.5,3.2,OZ-35,OX+36.5,1.6,OZ-38.3,2,0.6)},
+    upd(k,t){crowdAt(9,CROWD);FS[0].pl.position.z=OZ-38.3+Math.sin(t*31)*0.03*(Math.sin(t*3)>0?1:0.2);crackG.children.forEach((c,i)=>c.visible=t>0.6+i*0.4);
+      if(Math.random()<0.08&&AC)gateBang();if(Math.random()<0.03&&AC){sfx.wood();burst(0.08,2600,2,0.5)}},
+    cam:k=>[OX+36.5,1.55,OZ-L(35.6,36.3,k),OX+36.5,1.6,OZ-38.3],lines:[[0.6,'เต้','ไม้เริ่มร้าวแล้ว… ต้องหาอะไรมาเสริมอีก']]},
+  {dur:3.6,env:'night',enter(){FS[0].pl.position.z=OZ-38.3;escCar.visible=true;escCar.position.set(CARP[0],0,CARP[1]);escCar.rotation.y=PI/2;escCar.door.rotation.y=1.0;escCar.beam.visible=true;shopL.color.setHex(0xfff0d0);shopL.distance=16;shopL.intensity=1.4;shopL.position.set(CARP[0]+3.5,1,CARP[1]);setEnv([FOGC,0.026,0.62,0.28]);key(OX+44,6,OZ-6,CARP[0],0.5,CARP[1],1.4,0.5)},
+    upd(k,t){},cam:k=>[OX+40.2,4.5,OZ-L(25.8,25.6,k),CARP[0],0.9,CARP[1]],lines:[[0.4,'เต้','นั่นมัน… รถ!']]},
+  {dur:4.6,env:'night',enter(){setEnv([FOGC,0.03,0.62,0.28]);key(OX+44,3,OZ-6,CARP[0],0.8,CARP[1],1.6,0.6)},
+    upd(k,t){if(Math.random()<0.15&&AC)tone(48,44,0.12,0.08,'sawtooth')},cam:k=>[OX+L(44.6,44.9,k),1.45,OZ-L(6.4,5.6,k),CARP[0]+0.3,0.85,CARP[1]],
+    lines:[[0.2,'เต้','ยังติดเครื่องเปิดไฟทิ้งไว้อยู่เลย… คนขับคงรีบวิ่งหนีไป']]},
+  {dur:7.6,env:'night',enter(){shopL.intensity=0;escCar.visible=false;tae.root.visible=tey.root.visible=tFr.root.visible=true;tae.root.position.set(OX+37.2,0,OZ-23.4);tae.root.rotation.y=PI;tey.root.position.set(OX+36.2,0,OZ-25.2);tey.root.rotation.y=0.3;tFr.root.position.set(OX+37.4,0,OZ-25.4);tFr.root.rotation.y=-0.2;tey.pack.visible=tFr.pack.visible=true;
+      key(OX+39,3,OZ-21.5,OX+36.8,1.2,OZ-24.5,1.6,0.8)},
+    upd(k,t){pose(tae,{});pose(tey,{});pose(tFr,{});tae.armR.rotation.x=t>3.4&&t<6?-1.5:-0.3;tae.armR.rotation.z=t>3.4&&t<6?-0.8:0;if(t>6.2){tey.armR.rotation.x=-1.6}},
+    cam:k=>[OX+L(39,38.8,k),1.6,OZ-L(22.2,22.4,k),OX+36.8,1.3,OZ-24.6],
+    lines:[[0.2,'เต้','พี่เตย พี่ผิง! รั้วหน้าบ้านจะไม่ไหวแล้ว'],[3.2,'เต้','หลังบ้านมีรถติดเครื่องทิ้งไว้ หนีทางหลังบ้านกันเถอะ!'],[6.2,'พี่เตย','ไปกัน!']]},
+  {dur:5.8,env:'night',enter(){key(OX+36.5,4,OZ-17,OX+36.5,1,OZ-20.5,1.8,0.8)},
+    upd(k,t){climbOver(tFr,t,OX+35.6,OZ-21.6,OX+35.6,OZ-19.4,2.05);climbOver(tey,t-0.9,OX+36.6,OZ-21.6,OX+36.6,OZ-19.4,2.05);climbOver(tae,t-1.8,OX+37.6,OZ-21.6,OX+37.6,OZ-19.4,2.05);$('#cineFade').style.opacity=k>0.9?1:0},
+    cam:k=>[OX+L(39.4,39.1,k),2.3,OZ-L(16.4,16.6,k),OX+36.6,1.8,OZ-20.4],lines:[[0.3,'','ทั้งสามปีนรั้วหลังบ้านออกไปเงียบ ๆ']]}];
+const BOARD=[
+  {dur:11.2,env:'night',enter(){$('#cineFade').style.opacity=0;for(const z of Z)z.h.root.visible=false;escCar.visible=true;escCar.position.set(CARP[0],0,CARP[1]);escCar.rotation.y=PI/2;escCar.door.rotation.y=0;
+      seatIn(tae,escCar,-0.4,0.2);seatIn(tey,escCar,-0.4,-0.82);seatIn(tFr,escCar,0.4,-0.82);tey.pack.visible=tFr.pack.visible=false;tae.knife.visible=tae.gun.visible=false;
+      const kp=carW(escCar,0.3,1.45,0.9),kt=carW(escCar,-0.2,0.9,-0.6);key(kp.x,kp.y,kp.z,kt.x,kt.y,kt.z,0.4,1)},
+    upd(k,t){for(const h of[tae,tey,tFr])sitPose(h);tae.armL.rotation.x=tae.armR.rotation.x=-1.25;tae.armL.rotation.z=0.25;tae.armR.rotation.z=-0.25;tae.head.rotation.y=t>2.4&&t<5.4||t>8?-0.9:0;
+      tFr.head.rotation.y=-0.3;tey.head.rotation.y=0.2;if(t<2.4){tFr.armL.rotation.x=-0.9}if(t>5.4&&t<8){tey.armR.rotation.x=-0.9}if(Math.random()<0.1&&AC)tone(48,44,0.12,0.06,'sawtooth')},
+    cam:k=>{const a=carW(escCar,L(0.62,0.56,k),1.3,0.8),b=carW(escCar,-0.42,1.12,-0.5);return[a.x,a.y,a.z,b.x,b.y,b.z]},
+    lines:[[0.4,'พี่ผิง','เต้จะขับไปที่ไหน?'],[2.4,'เต้','คงเป็นที่ที่คนน้อย ๆ เช่นต่างจังหวัดแหละครับ'],[5.6,'พี่เตย','แล้วเต้ขับรถเป็นด้วยหรอ?'],[8.2,'เต้','ทุกอย่างมีครั้งแรกเสมอครับพี่']]},
+  {dur:3.8,env:'night',enter(){key(OX+48,4,OZ-6,CARP[0],0.5,CARP[1],1.5,0.8);shopZ.forEach((h,i)=>{h.root.visible=true;h.root.position.set(OX+45.5+(i-1.5)*1.2,0,OZ-12-i*0.8);h.root.rotation.y=0});this.s=false},
+    upd(k,t){const f=Math.max(0,t-0.8),dx=f*f*3.2;escCar.position.x=CARP[0]+dx;for(const w of escCar.wh)w.children[0].rotation.x-=0.4+f*0.3;
+      const p=carW(escCar,0,0,0);for(const[h,lx,lz]of[[tae,-0.4,0.2],[tey,-0.4,-0.82],[tFr,0.4,-0.82]]){const v=carW(escCar,lx,-0.27,lz);h.root.position.copy(v);sitPose(h)}
+      if(t>0.8&&!this.s){this.s=true;if(AC){burst(0.8,3200,2,0.5);tone(60,140,1.4,0.4,'sawtooth')}}
+      shopZ.forEach((h,i)=>{h.root.position.z=OZ-12-i*0.8+t*2.2;pose(h,{ph:t*7+i,amp:0.6,af:1,lean:0.35})});$('#cineFade').style.opacity=k>0.85?1:0},
+    cam:k=>[OX+L(44.2,44.6,k),1.3,OZ-L(5.2,5.6,k),CARP[0]+L(0.5,6,k),0.9,CARP[1]],
+    lines:[[0.9,'','เต้เหยียบคันเร่งสุดแรง รถพุ่งออกไป!']]}];
+
 // save point (after meeting Tey): kept in memory, and in localStorage when the page allows it
 let SAVE=null;try{SAVE=JSON.parse(localStorage.getItem('undeadNon_save')||'null')}catch(e){}
-function writeSave(){SAVE={part:3,hp:P.hp,st:P.st,ammo:P.ammo,res:P.res,mol:P.mol,inv:{...P.inv},stats:{...stats}};try{localStorage.setItem('undeadNon_save',JSON.stringify(SAVE))}catch(e){}updSaveBtns()}
+function writeSave(p=3){SAVE={part:p,hp:P.hp,st:P.st,ammo:P.ammo,res:P.res,mol:P.mol,inv:{...P.inv},stats:{...stats}};try{localStorage.setItem('undeadNon_save',JSON.stringify(SAVE))}catch(e){}updSaveBtns()}
 function updSaveBtns(){$('#bCont').classList.toggle('hide',!SAVE);$('#bLoad').classList.toggle('hide',!SAVE);$('#bAgain').classList.toggle('hide',!SAVE)}
-function enterShop(){startPart(3,true);writeSave();setTimeout(()=>{if(part===3)pop('บันทึกจุดเซฟแล้ว','#9fe0a0')},200)}
+function savedPop(p){setTimeout(()=>{if(part===p&&state==='play')pop('บันทึกจุดเซฟแล้ว','#9fe0a0')},200)}
+function enterShop(){startPart(3,true);writeSave(3);savedPop(3)}
 function loadSave(){if(!SAVE)return start(false);goFull();initAudio();if(AC&&AC.state==='suspended')AC.resume();
-  P.inv=null;resetGame(3,false);Object.assign(P,{hp:SAVE.hp,st:SAVE.st,ammo:SAVE.ammo,res:SAVE.res,mol:SAVE.mol,inv:{...SAVE.inv}});Object.assign(stats,SAVE.stats);
-  startPart(3,true);pop('เล่นต่อจากจุดเซฟ','#9fe0a0')}
+  const sp=SAVE.part||3;P.inv=null;resetGame(sp,false);Object.assign(P,{hp:SAVE.hp,st:SAVE.st,ammo:SAVE.ammo,res:SAVE.res,mol:SAVE.mol,inv:{...SAVE.inv}});Object.assign(stats,SAVE.stats);
+  startPart(sp,true);pop('เล่นต่อจากจุดเซฟ','#9fe0a0')}
 // bag (does not pause the game)
 let bagOpen=false;
 function renderBag(){const n=Object.keys(P.inv||{}).reduce((a,k)=>a+P.inv[k],0);$('#bagN').textContent=n?String(n):'';if(!bagOpen)return;
@@ -1197,8 +1648,10 @@ $('#bagX').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagati
 /* ---------- input ---------- */
 const keys={};const isTouch=matchMedia('(pointer:coarse)').matches||('ontouchstart' in window);
 if(isTouch){$('#hint').classList.add('hide');document.body.classList.add('tch')}
-let runT=false;
+let runT=false;const HINT0=$('#hint').textContent;
 addEventListener('keydown',e=>{keys[e.code]=true;
+  if(state==='qte'){if(!e.repeat&&['Space','Enter','KeyJ','KeyE','KeyK'].includes(e.code))qTap();e.preventDefault();return}
+  if(state==='play'&&part===6){if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault();if(e.code==='Escape'||e.code==='KeyP')pauseGame();return}
   if(state==='cut'){if(e.code==='Enter'||e.code==='Escape'||e.code==='Space')endCut();return}
   if(state!=='play'){if(e.code==='Escape'&&state==='pause')resume();return}
   if(e.code==='KeyI'||e.code==='Tab'){toggleBag();e.preventDefault();return}
@@ -1244,13 +1697,21 @@ const tb=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.s
 tb('#bAtk',()=>attack());tb('#bSwap',()=>setWep(P.wep==='gun'?'knife':'gun'));tb('#bAim',()=>{if(P.aim){P.aim=false}else{setWep('gun');P.aim=true}$('#bAim').classList.toggle('on',P.aim)});
 tb('#bCrouch',()=>toggleCrouch());tb('#bReload',()=>startReload());tb('#bMol',()=>throwMol());tb('#bFlash',()=>toggleFlash());tb('#bRun',()=>{runT=!runT;$('#bRun').classList.toggle('on',runT);if(runT&&P.crouch)toggleCrouch()});tb('#bPause',()=>pauseGame());tb('#bBag',()=>toggleBag());
 $('#bSkip').addEventListener('click',e=>{e.stopPropagation();endCut()});
+$('#qte').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();qTap()});
+for(const[id,set]of[['#bGas',v=>gasT=v],['#bBrake',v=>brkT=v]]){const b=$(id);const on=e=>{e.preventDefault();e.stopPropagation();set(true);b.classList.add('on')},off=e=>{set(false);b.classList.remove('on')};
+  b.addEventListener('pointerdown',on);for(const ev of['pointerup','pointercancel','pointerleave','lostpointercapture'])b.addEventListener(ev,off)}
+// leaving the page (other tab or app): pause and go quiet
+function goAway(){gasT=brkT=false;for(const k in keys)keys[k]=false;if(state==='play')pauseGame();if(AC&&AC.state==='running')AC.suspend().catch(()=>{})}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)goAway();else if(AC&&AC.state==='suspended'&&state!=='title')AC.resume().catch(()=>{})});
+addEventListener('pagehide',goAway);addEventListener('blur',()=>{if(state==='play')pauseGame()});
 
 function setWep(w){if(P.wep===w||P.dead)return;P.wep=w;P.swap=0.25;if(w==='knife'){P.aim=false;$('#bAim').classList.remove('on')}$('#bAtk').textContent=w==='gun'?'ยิง':'แทง';sfx.click()}
 function toggleCrouch(){P.crouch=!P.crouch;$('#bCrouch').classList.toggle('on',P.crouch);if(P.crouch){runT=false;$('#bRun').classList.remove('on')}}
 function toggleFlash(){P.flash=!P.flash;$('#bFlash').classList.toggle('on',P.flash);sfx.click()}
-function pauseGame(){if(state!=='play')return;closeBag();state='pause';exitLock();show('pause')}
+function pauseGame(){if(state!=='play')return;closeBag();gasT=brkT=false;$('#bGas').classList.remove('on');$('#bBrake').classList.remove('on');engSet(false,0);state='pause';exitLock();show('pause')}
 function resume(){goFull();state='play';show(null);last=performance.now()}
-function startPart(p=1,keep=false){resetGame(p,keep);if(p>=3)SNAP={hp:P.hp,st:P.st,ammo:P.ammo,res:P.res,mol:P.mol,inv:{...P.inv},stats:{...stats}};state='play';tae.root.position.y=0;tae.bottle.visible=false;tae.root.visible=false;vm.visible=true;camera.fov=72;camera.updateProjectionMatrix();setEnv(p===3?ENV.shop:ENV.night);show(null);last=performance.now();$('#bAtk').textContent='แทง';renderBag()}
+function startPart(p=1,keep=false){resetGame(p,keep);if(p>=3)SNAP={hp:P.hp,st:P.st,ammo:P.ammo,res:P.res,mol:P.mol,inv:{...P.inv},stats:{...stats}};state='play';tae.root.position.y=0;tae.bottle.visible=false;tae.root.visible=false;const drv=p===6;vm.visible=!drv;dash.visible=drv;camera.fov=drv?74:72;camera.updateProjectionMatrix();setEnv(p===3?ENV.shop:drv?ENV.drive:ENV.night);
+  $('#btns').classList.toggle('hide',drv);$('#dbtns').classList.toggle('hide',!drv);$('#bBag').classList.toggle('hide',drv);$('#xh').classList.toggle('hide',drv);$('#tlN').textContent=drv?'สภาพรถ':'เต้';$('#loc').textContent='นนทบุรี · ม.ค. 2567 · '+(p>=5?'02:10 น.':'23:47 น.');$('#stb').classList.toggle('hide',drv);$('#hint').textContent=drv?'W เร่ง · S เบรก/ถอย · A D เลี้ยว · Esc หยุด':HINT0;gasT=brkT=false;show(null);last=performance.now();$('#bAtk').textContent='แทง';renderBag()}
 function goFull(){if(!isTouch||document.fullscreenElement||document.webkitFullscreenElement)return;try{const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){const r=f.call(el);r&&r.catch&&r.catch(()=>{})}}catch(e){}}
 function start(cine){initAudio();if(AC&&AC.state==='suspended')AC.resume();
   goFull();
@@ -1269,7 +1730,7 @@ function rayZ(){camera.getWorldDirection(camDir);const o=camera.position,dx=camD
 function findTarget(range,ang){let best=null,bd=1e9;const fx=Math.sin(P.rot),fz=Math.cos(P.rot);
   for(const z of Z){if(z.dead)continue;const dx=z.x-P.x,dz=z.z-P.z,d=Math.hypot(dx,dz);if(d>range)continue;const dot=(dx*fx+dz*fz)/(d||1);
     if((dot>Math.cos(ang)||d<0.9)&&d<bd){bd=d;best=z}}return best}
-function attack(){if(part===3&&pickT)return takeItem(pickT);if(part===4){if(fortAct()||P.carry)return}if(P.wep==='gun')shoot();else knifeAtk()}
+function attack(){if(part>=6)return;if(part===3&&pickT)return takeItem(pickT);if(part===4){if(fortAct()||P.carry)return}if(P.wep==='gun')shoot();else knifeAtk()}
 function knifeAtk(){if(P.atkCd>0||P.dead)return;P.atkCd=0.5;P.atkT=0.32;sfx.knife();
   const z=findTarget(1.9,0.8);if(z)P.hitPend={z,t:0.1}}
 function applyKnife(z){if(z.dead)return;const dx=P.x-z.x,dz=P.z-z.z,d=Math.hypot(dx,dz);if(d>2.3)return;
@@ -1400,7 +1861,7 @@ function updCamera(dt){
   camera.rotation.set(pitch,yaw,roll,'YXZ');
   const fovT=P.wep==='gun'&&P.aim?44:72;if(Math.abs(camera.fov-fovT)>0.1){camera.fov+=(fovT-camera.fov)*Math.min(1,dt*12);camera.updateProjectionMatrix()}
 }
-function updHUD(){
+function updHUD(){if(part===6)return updDriveHUD();
   $('#hpb i').style.width=P.hp+'%';$('#stb i').style.width=P.st+'%';
   const gunOn=P.wep==='gun';
   const a=gunOn?(P.reload>0?'รีโหลด…':`${P.ammo} / ${P.res}`):'มีด';if($('#ammo').textContent!==a)$('#ammo').textContent=a;
@@ -1437,10 +1898,12 @@ function updAudio(dt){if(!AC||state!=='play')return;
 const unlockA=()=>{if(AC&&AC.state==='suspended')AC.resume()};addEventListener('pointerdown',unlockA);addEventListener('touchend',unlockA);addEventListener('keydown',unlockA);
 let last=performance.now();
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(0.05,(now-last)/1000);last=now;tNow+=dt;
-  if(state==='play'||state==='dying'){
-    if(state==='play'){stats.time+=dt;updPlayer(dt);for(const t of TR)if(!t.done&&t.c()){t.done=true;t.f();if(state!=='play')break}if(part===3&&state==='play')updShop(dt);if(part===4&&state==='play')updFort(dt)}else updPlayer(dt);
+  if(part===6&&(state==='play'||state==='dying')){if(state==='play'){stats.time+=dt;for(const t of TR)if(!t.done&&t.c()){t.done=true;t.f()}updDrive(dt)}if(part===6&&state!=='cut'){updDriveCam(dt);updHUD();updSub(dt);updAudio(dt)}}
+  else if(state==='play'||state==='dying'){
+    if(state==='play'){stats.time+=dt;updPlayer(dt);for(const t of TR)if(!t.done&&t.c()){t.done=true;t.f();if(state!=='play')break}if(part===3&&state==='play')updShop(dt);if(part===4&&state==='play')updFort(dt);if(part===5&&state==='play')updEsc(dt)}else updPlayer(dt);
     if(state==='play'||state==='dying'){updMols(dt);updZombies(dt);updCamera(dt);updHUD();updSub(dt);updAudio(dt)}}
-  else if(state==='cut'){updCut(dt)}
+  else if(state==='cut'){if(cut)updCut(dt)}
+  else if(state==='qte'){updQte(dt)}
   else if(state==='title'){const t=tNow*0.12;camera.position.set(Math.sin(t)*1.4,2.2+Math.sin(t*0.7)*0.2,3.2);camera.lookAt(0,1.3,-14);updZombies(0);key(0.3,1.6,1.2,0,0.3,-6,2.3,0.45)}
   if(camera.position.x>100&&camera.position.x<230)updCity(dt);updEnv(dt);renderer.render(scene,camera)}
 resetGame();tae.root.visible=true;pose(tae,{});tae.root.position.set(0,0,1.5);tae.root.rotation.y=PI;camera.fov=62;camera.updateProjectionMatrix();state='title';show('title');
