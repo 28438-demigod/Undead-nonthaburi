@@ -100,6 +100,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (orientation:portrait) and (pointer:coarse){#rot{display:grid}}
 @media (pointer:coarse){#sub{bottom:auto;top:26%;font-size:16px}#pop{top:18%}}
 @media (max-width:760px),(max-height:480px){.panel{grid-template-columns:1fr}.story{max-height:none}.scr{place-items:start center}#hint{display:none}#obj{font-size:13px}}
+@media (pointer:coarse) and (max-height:340px){.tb{width:46px;height:46px;font-size:12px}.tb.big{width:62px;height:62px;font-size:14px}#btns{gap:6px;bottom:8px}#tl{width:min(200px,30vw)}#tl small{font-size:11px}#tr{font-size:12px}#ammo{font-size:17px}#stealth{font-size:12px;margin-top:2px}#bBag{top:74px;width:44px;height:44px}#bPause{width:36px;height:36px;top:4px}body.tch #obj{top:44px;font-size:12px}#timer{top:62px;font-size:17px}#sub{font-size:14px;top:22%}#joy{width:96px;height:96px;margin:-48px}}
 #load{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:18px;opacity:.8}
 </style>
 </head>
@@ -844,7 +845,7 @@ function show(id){if(id)closeBag();for(const s of['title','pause','dead','end'])
 /* ---------- cutscenes ---------- */
 let cut=null;
 const capEl=$('#cap'),cardEl=$('#card');
-function playCut(shots,onEnd){closeBag();$('#cineFade').style.opacity=0;cut={shots,i:-1,t:0,onEnd,li:-1};state='cut';exitLockSoft();show(null);$('#hud').classList.add('hide');$('#touch').classList.add('hide');$('#cine').classList.remove('hide');vm.visible=false;camera.fov=45;camera.updateProjectionMatrix();nextShot()}
+function playCut(shots,onEnd){closeBag();$('#cineFade').style.opacity=0;$('#cineFade').style.background='#000';cut={shots,i:-1,t:0,onEnd,li:-1};state='cut';exitLockSoft();show(null);$('#hud').classList.add('hide');$('#touch').classList.add('hide');$('#cine').classList.remove('hide');vm.visible=false;camera.fov=45;camera.updateProjectionMatrix();nextShot()}
 function nextShot(){const c=cut;c.i++;c.t=0;c.li=-1;capEl.textContent='';capEl.style.opacity=0;if(c.i>=c.shots.length)return endCut();const s=c.shots[c.i];setEnv(ENV[s.env||'night']);cardEl.textContent=s.card||'';cardEl.classList.toggle('hide',!s.card);s.enter&&s.enter()}
 function endCut(){const c=cut;if(!c)return;cut=null;$('#cine').classList.add('hide');cardEl.classList.add('hide');setEnv(part===3?ENV.shop:ENV.night);flashL.intensity=0;camFl.forEach(f=>f.visible=false);c.onEnd()}
 function updCut(dt){const c=cut,s=c.shots[c.i];c.t+=dt;const k=Math.min(1,c.t/s.dur);s.upd&&s.upd(k,c.t,dt);
@@ -1037,9 +1038,24 @@ function failCam(sp){if(Math.abs(sp.ax-sp.x)>0.1)return[sp.ax+(sp.ax-sp.x)*0.2,1
 const FORT_FAIL=[
   {dur:4.4,env:'night',enter(){const sp=failS;tae.root.visible=false;const z=shopZ[0];z.root.visible=true;for(let i=1;i<shopZ.length;i++)shopZ[i].root.visible=false;
       const c=failCam(sp);key(c[0],3.2,c[2],sp.x,1.2,sp.z,1.8,0.7)},
-    upd(k,t){const sp=failS,ox=sp.x+(sp.x-sp.ax)*1.1,oz=sp.z+(sp.z-sp.az)*1.1;climbOver(shopZ[0],t-0.3,ox,oz,sp.ax,sp.az,2.05,true);if(t>2.3){const h=shopZ[0];h.armL.rotation.x=h.armR.rotation.x=-1.4}$('#cineFade').style.opacity=k>0.85?1:0},
+    upd(k,t){const sp=failS,ox=sp.x+(sp.x-sp.ax)*1.1,oz=sp.z+(sp.z-sp.az)*1.1;climbOver(shopZ[0],t-0.3,ox,oz,sp.ax,sp.az,2.05,true);if(t>2.3){const h=shopZ[0];h.armL.rotation.x=h.armR.rotation.x=-1.4}},
     cam:k=>failCam(failS),
-    lines:[[0.4,'พี่เตย','มันข้ามรั้วเข้ามาแล้ว!'],[2.6,'เต้','ไม่ทันแล้ว…']]}];
+    lines:[[0.4,'พี่เตย','มันข้ามรั้วเข้ามาแล้ว!']]},
+  {dur:6.4,env:'night',enter(){$('#cineFade').style.opacity=0;tae.root.visible=tey.root.visible=tFr.root.visible=true;tey.plank.visible=tFr.plank.visible=false;tae.knife.visible=true;tae.gun.visible=false;
+      const V=[[tae,35.4,-36.3,-PI/2+0.3],[tey,36.5,-35.4,-PI/2-0.2],[tFr,37.6,-36.4,-PI/2]];for(const[h,x,z,r]of V){h.root.position.set(OX+x,0,OZ+z);h.root.rotation.y=r;h.body.rotation.x=0;h.root.userData.v=[x,z]}
+      const Zs=[[32.2,-37.6,tae],[32.4,-35.2,tey],[31.9,-36.4,tFr],[32.6,-38.2,tae]];shopZ.forEach((h,i)=>{const[x,z,v]=Zs[i];h.root.visible=true;h.root.position.set(OX+x,0,OZ+z);h.root.userData.z=[x,z,v,i===3?0.6:0];h.root.userData.bit=false});
+      key(OX+36.5,3.6,OZ-38.2,OX+35.5,1,OZ-36.2,2,0.8)},
+    upd(k,t){const vs=[tae,tey,tFr];
+      shopZ.forEach((h,i)=>{const[x0,z0,v,dl]=h.root.userData.z;const[vx,vz]=v.root.userData.v;const side=i===3?0.55:-0.55;const tx=vx+side*0.3,tz=vz-0.55+(i===3?-0.25:0);const f=ease(clamp((t-0.2-dl)/1.4,0,1));
+        h.root.position.set(OX+L(x0,tx,f),0,OZ+L(z0,tz,f));h.root.rotation.y=Math.atan2(vx-tx,vz-tz+0.001)+(f<1?0:0);
+        if(f<1)pose(h,{ph:t*12+i,amp:0.9,af:1,lean:0.45});else{pose(h,{af:1,lean:0.75,c:0.15});h.head.rotation.x=0.5+Math.sin(t*14+i)*0.12;h.armL.rotation.x=h.armR.rotation.x=-1.3+Math.sin(t*10+i)*0.2}
+        if(f>=1&&!h.root.userData.bit){h.root.userData.bit=true;bleed(OX+vx,1.35,OZ+vz,12);if(AC){burst(0.18,600,1,0.8);sfx.groan(0.4,0)}}});
+      vs.forEach((h,i)=>{const fall=ease(clamp((t-2.6-i*0.35)/0.9,0,1));pose(h,{});h.armL.rotation.x=-2.2+Math.sin(t*9+i)*0.4;h.armR.rotation.x=-1.9+Math.cos(t*8+i)*0.4;h.head.rotation.x=-0.3;
+        h.body.rotation.x=-fall*1.45;h.root.position.y=fall*0.12;if(t>1.7&&Math.random()<0.05)bleed(h.root.position.x,1.2-fall,h.root.position.z,4)});
+      if(t>1.65&&t<1.7&&AC)sfx.ugh();if(t>2.0&&t<2.05&&AC){sfx.ugh();sfx.hurt()}
+      $('#cineFade').style.background=k>0.7?'#3a0000':'#000';$('#cineFade').style.opacity=k>0.72?1:0},
+    cam:k=>[OX+L(38.4,38.0,k),L(1.7,2.6,k),OZ-L(38.3,38.0,k),OX+36,L(1.2,0.6,k),OZ-36.2],
+    lines:[[0.3,'พี่ผิง','กรี๊ด! มันมากันเยอะเลย!'],[1.9,'พี่เตย','เต้!!'],[3.6,'เต้','อ๊าก…']]}];
 
 
 /* ---------- shop phase: timer, NPC looting, pickups, save point ---------- */
@@ -1083,10 +1099,13 @@ function updShop(dt){shopT-=dt;bumpCd-=dt;for(const n of NPCS)updNPC(n,dt);
   const lab=pickT?'หยิบ':P.wep==='gun'?'ยิง':'แทง';if($('#bAtk').textContent!==lab)$('#bAtk').textContent=lab;
   if(shopT<=0){closeBag();$('#pick').classList.add('hide');$('#timer').classList.add('hide');playCut(OUT,()=>playCut(BACK,()=>startPart(4,true)))}}
 /* ---------- part 4: reinforce the fence around Ping's house with planks ---------- */
-const FORT_T=50;let fortT=0,fortEnd=false,fortLeft=0,SNAP=null;
+const FORT_T=60;let fortT=0,fortEnd=false,fortLeft=0,SNAP=null;
 const FS=[[36.5,-38.3,'x',0,1],[31.35,-37,'z',1,0],[31.35,-33,'z',1,0],[31.35,-28.8,'z',1,0],[41.75,-37,'z',-1,0],[41.75,-33,'z',-1,0],[41.75,-28.8,'z',-1,0],[34.2,-20.85,'x',0,-1],[39.2,-20.85,'x',0,-1]].map(([x,z,ax,nx,nz])=>{
-  const sx=OX+x,sz=OZ+z,ghost=add(bx(ax==='x'?1.9:0.06,1.4,ax==='x'?0.06:1.9),new THREE.MeshBasicMaterial({color:0xe8a33a,transparent:true,opacity:0.35,depthWrite:false}),sx,1.0,sz);ghost.visible=false;
-  const pl=new THREE.Group();pl.position.set(sx,0,sz);scene.add(pl);for(const[y,r]of[[0.45,0],[1.45,0],[0.95,0.55]]){const b=add(bx(2,0.18,0.06),mat('#b08a5a'),0,y,0,pl);b.rotation.z=r}if(ax==='z')pl.rotation.y=PI/2;pl.visible=false;
+  const sx=OX+x,sz=OZ+z,ghost=add(bx(ax==='x'?2.6:0.06,3.1,ax==='x'?0.06:2.6),new THREE.MeshBasicMaterial({color:0xe8a33a,transparent:true,opacity:0.35,depthWrite:false}),sx,1.55,sz);ghost.visible=false;
+  const pl=new THREE.Group();pl.position.set(sx,0,sz);scene.add(pl);const wm=mat('#b08a5a'),wm2=mat('#9a7448');
+  for(let i=0;i<6;i++){const h=R(3.0,3.3);add(bx(0.36,h,0.05),i%2?wm:wm2,-1.1+i*0.44,h/2,0,pl);add(new THREE.ConeGeometry(0.18,0.25,4),i%2?wm:wm2,-1.1+i*0.44,h+0.1,0,pl).rotation.y=PI/4}
+  for(const y of[0.7,2.6])add(bx(2.7,0.16,0.07),wm2,0,y,-0.05*Math.sign(nx+nz||1),pl);{const d=add(bx(2.9,0.14,0.07),wm2,0,1.65,-0.05,pl);d.rotation.z=0.62}
+  if(ax==='z')pl.rotation.y=PI/2;pl.visible=false;
   return{x:sx,z:sz,ax:sx+nx*0.8,az:sz+nz*0.8,ghost,pl,done:false,claim:null}});
 const RING=[[32.05,-36.2],[32.05,-23.3],[41.2,-23.3],[41.2,-36.2]].map(([x,z])=>[OX+x,OZ+z]);
 function hitsHouse(ax,az,bx,bz){for(let i=0;i<=24;i++){const t=i/24,x=ax+(bx-ax)*t,z=az+(bz-az)*t;if(x>OX+32.15&&x<OX+40.85&&z>OZ-34.35&&z<OZ-25.65)return true}return false}
@@ -1094,7 +1113,7 @@ function ringPath(ax,az,bx,bz){if(!hitsHouse(ax,az,bx,bz))return[[bx,bz]];
   const near=(x,z)=>{let bi=0,bd=1e9;RING.forEach(([rx,rz],i)=>{const d=Math.hypot(rx-x,rz-z)+(hitsHouse(x,z,rx,rz)?100:0);if(d<bd){bd=d;bi=i}});return bi};
   const i=near(ax,az),j=near(bx,bz),n=RING.length,f=[],b=[];for(let k=i;;k=(k+1)%n){f.push(RING[k]);if(k===j)break}for(let k=i;;k=(k+n-1)%n){b.push(RING[k]);if(k===j)break}
   const len=q=>q.reduce((a,c,k)=>k?a+Math.hypot(c[0]-q[k-1][0],c[1]-q[k-1][1]):a,0);return[...(len(f)<=len(b)?f:b),[bx,bz]]}
-function resetFort(p){const on=p===4;fortT=FORT_T;fortEnd=false;failS=null;
+function resetFort(p){const on=p===4;for(const h of[tae,tey,tFr]){h.body.rotation.x=0;h.root.position.y=0}fortT=FORT_T;fortEnd=false;failS=null;
   for(const sp of FS){sp.done=false;sp.claim=null;sp.ghost.visible=on;sp.pl.visible=false}fortLeft=FS.length;
   tey.plank.visible=tFr.plank.visible=false;
   if(on){NPCS[0].x=OX+34.6;NPCS[0].z=OZ-35.4;NPCS[1].x=OX+35.2;NPCS[1].z=OZ-36.8;
@@ -1136,25 +1155,25 @@ function updFort(dt){if(fortEnd)return;fortT-=dt;bumpCd-=dt;const left=Math.max(
   if(P.placeT>0){P.placeT-=dt;P.hamT-=dt;if(P.hamT<=0){P.hamT=0.36;hammer(0)}
     if(P.placeS.done){P.placeT=0}else if(P.placeT<=0){doneSpot(P.placeS);P.carry=false;P.placeS=null}}
   // zombies come down the alley toward the gate
-  const el2=FORT_T-fortT;shopZ.forEach((h,i)=>{const[a,b]=[h.root.userData.a,h.root.userData.b];const f=clamp((el2-8-i*2)/30,0,1);h.root.position.set(L(a[0],b[0],f),0,L(a[1],b[1],f));
+  const el2=FORT_T-fortT;shopZ.forEach((h,i)=>{const[a,b]=[h.root.userData.a,h.root.userData.b];const f=clamp((el2-10-i*2)/38,0,1);h.root.position.set(L(a[0],b[0],f),0,L(a[1],b[1],f));
     if(f<1){h.root.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1]);h.root.userData.ph+=dt*4;pose(h,{ph:h.root.userData.ph,amp:f>0?0.5:0.05,af:1,lean:0.35})}else{h.root.rotation.y=0;pose(h,{af:1,lean:0.3});h.armL.rotation.x=-1.5+Math.abs(Math.sin(tNow*6+i))*0.6;h.armR.rotation.x=-1.5+Math.abs(Math.cos(tNow*6+i))*0.6}
     if(f>0&&Math.random()<dt*0.25&&AC){const d=Math.hypot(h.root.position.x-P.x,h.root.position.z-P.z);sfx.groan(clamp(0.3-d*0.012,0.04,0.3),0)}});
-  if(el2>40&&Math.random()<dt*1.2)gateBang();
-  if(el2>30&&!TR.find(t=>t.id==='z')){TR.push({id:'z',c:()=>true,f:()=>say([['พี่เตย','ซอมบี้มาถึงหน้าบ้านแล้ว! เร็วเข้า!']])})}
+  if(el2>50&&Math.random()<dt*1.2)gateBang();
+  if(el2>40&&!TR.find(t=>t.id==='z')){TR.push({id:'z',c:()=>true,f:()=>say([['พี่เตย','ซอมบี้มาถึงหน้าบ้านแล้ว! เร็วเข้า!']])})}
   // marker + prompt + action button
   let tx=PILE[0],tz=PILE[1];if(P.carry){let bd=1e9;for(const sp of FS){if(sp.done)continue;const d=Math.hypot(sp.ax-P.x,sp.az-P.z)+(sp.claim?6:0);if(d<bd){bd=d;tx=sp.ax;tz=sp.az}}}
   WP=[[tx,tz]];wpI=0;
   const a=fortTarget(),pk=$('#pick');if(a){pk.innerHTML='';const b=document.createElement('b');b.textContent=a.pile?'กองไม้แปรรูป':'รั้วตรงนี้ยังไม่ได้เสริม';pk.append(b);if(!isTouch)pk.append(' · กด E');pk.classList.remove('hide')}else pk.classList.add('hide');
   const lab=P.placeT>0?'ตอก…':a?(a.pile?'หยิบไม้':'กั้นรั้ว'):P.carry?'แบกไม้':P.wep==='gun'?'ยิง':'แทง';if($('#bAtk').textContent!==lab)$('#bAtk').textContent=lab;
   if(fortT<=0){fortEnd=true;$('#timer').classList.add('hide');pk.classList.add('hide');failS=FS.find(sp=>!sp.done);
-    playCut(FORT_FAIL,()=>{state='dead';exitLock();$('#deadT').textContent='ไม่ทันเวลา ซอมบี้ข้ามรั้วเข้ามาได้ · ลองวิ่งแบกไม้ให้เร็วขึ้น';show('dead')})}}
-function retryPart(){if(part>=3&&SNAP){P.inv=null;resetGame(part,false);Object.assign(P,{hp:SNAP.hp,st:SNAP.st,ammo:SNAP.ammo,res:SNAP.res,mol:SNAP.mol,inv:{...SNAP.inv}});Object.assign(stats,SNAP.stats);const sn=SNAP;startPart(part,true);SNAP=sn}else startPart(part)}
+    playCut(FORT_FAIL,()=>{state='dead';exitLock();$('#deadT').textContent='ไม่ทันเวลา ซอมบี้บุกเข้ามากัดทุกคน · ลองวิ่งแบกไม้ให้เร็วขึ้น';show('dead')})}}
+function retryPart(){goFull();if(part>=3&&SNAP){P.inv=null;resetGame(part,false);Object.assign(P,{hp:SNAP.hp,st:SNAP.st,ammo:SNAP.ammo,res:SNAP.res,mol:SNAP.mol,inv:{...SNAP.inv}});Object.assign(stats,SNAP.stats);const sn=SNAP;startPart(part,true);SNAP=sn}else startPart(part)}
 // save point (after meeting Tey): kept in memory, and in localStorage when the page allows it
 let SAVE=null;try{SAVE=JSON.parse(localStorage.getItem('undeadNon_save')||'null')}catch(e){}
 function writeSave(){SAVE={part:3,hp:P.hp,st:P.st,ammo:P.ammo,res:P.res,mol:P.mol,inv:{...P.inv},stats:{...stats}};try{localStorage.setItem('undeadNon_save',JSON.stringify(SAVE))}catch(e){}updSaveBtns()}
 function updSaveBtns(){$('#bCont').classList.toggle('hide',!SAVE);$('#bLoad').classList.toggle('hide',!SAVE);$('#bAgain').classList.toggle('hide',!SAVE)}
 function enterShop(){startPart(3,true);writeSave();setTimeout(()=>{if(part===3)pop('บันทึกจุดเซฟแล้ว','#9fe0a0')},200)}
-function loadSave(){if(!SAVE)return start(false);initAudio();if(AC&&AC.state==='suspended')AC.resume();
+function loadSave(){if(!SAVE)return start(false);goFull();initAudio();if(AC&&AC.state==='suspended')AC.resume();
   P.inv=null;resetGame(3,false);Object.assign(P,{hp:SAVE.hp,st:SAVE.st,ammo:SAVE.ammo,res:SAVE.res,mol:SAVE.mol,inv:{...SAVE.inv}});Object.assign(stats,SAVE.stats);
   startPart(3,true);pop('เล่นต่อจากจุดเซฟ','#9fe0a0')}
 // bag (does not pause the game)
@@ -1230,10 +1249,11 @@ function setWep(w){if(P.wep===w||P.dead)return;P.wep=w;P.swap=0.25;if(w==='knife
 function toggleCrouch(){P.crouch=!P.crouch;$('#bCrouch').classList.toggle('on',P.crouch);if(P.crouch){runT=false;$('#bRun').classList.remove('on')}}
 function toggleFlash(){P.flash=!P.flash;$('#bFlash').classList.toggle('on',P.flash);sfx.click()}
 function pauseGame(){if(state!=='play')return;closeBag();state='pause';exitLock();show('pause')}
-function resume(){state='play';show(null);last=performance.now()}
+function resume(){goFull();state='play';show(null);last=performance.now()}
 function startPart(p=1,keep=false){resetGame(p,keep);if(p>=3)SNAP={hp:P.hp,st:P.st,ammo:P.ammo,res:P.res,mol:P.mol,inv:{...P.inv},stats:{...stats}};state='play';tae.root.position.y=0;tae.bottle.visible=false;tae.root.visible=false;vm.visible=true;camera.fov=72;camera.updateProjectionMatrix();setEnv(p===3?ENV.shop:ENV.night);show(null);last=performance.now();$('#bAtk').textContent='แทง';renderBag()}
+function goFull(){if(!isTouch||document.fullscreenElement||document.webkitFullscreenElement)return;try{const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){const r=f.call(el);r&&r.catch&&r.catch(()=>{})}}catch(e){}}
 function start(cine){initAudio();if(AC&&AC.state==='suspended')AC.resume();
-  if(isTouch){try{const el=document.documentElement;el.requestFullscreen&&el.requestFullscreen().catch(()=>{})}catch(e){}}
+  goFull();
   if(cine){resetGame(1);playCut(INTRO,()=>startPart(1))}else startPart(1)}
 $('#bStart').onclick=()=>start(true);$('#bQuick').onclick=()=>start(false);$('#bResume').onclick=resume;$('#bRestart').onclick=()=>start(false);$('#bRetry').onclick=()=>retryPart();$('#bAgain').onclick=()=>loadSave();$('#bNew').onclick=()=>start(false);$('#bCont').onclick=()=>loadSave();$('#bLoad').onclick=()=>loadSave();$('#bReplay').onclick=()=>start(true);
 if(isTouch)$('#ctrT').innerHTML='ถือแนวนอน · จอยซ้ายเดิน · ลากจอฝั่งขวาเพื่อหัน<br>ปุ่ม แทง/ยิง · สลับอาวุธ · เล็ง · รีโหลด · ย่อ · วิ่ง · ไฟฉาย · กระเป๋า';
