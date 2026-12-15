@@ -1381,7 +1381,7 @@ function updDrive(dt){const D=DRV;if(D.end)return;
   D.cy+=D.yr*dt;D.yr*=Math.exp(-5*dt);D.cy=clamp(D.cy,-0.85,0.85);D.x+=-Math.sin(D.cy)*D.v*dt+D.kx*dt;D.z+=-Math.cos(D.cy)*D.v*dt+D.kz*dt;const kd=Math.exp(-4.5*dt);D.kx*=kd;D.kz*=kd;
   D.hitCd-=dt;D.wallCd-=dt;
   // walls / kerbs
-  const ext=CW*Math.cos(D.cy)+CL*Math.abs(Math.sin(D.cy)),lx=D.x-DX;if(Math.abs(lx)>W-ext){const sg=Math.sign(lx),vin=Math.max(0,(-Math.sin(D.cy)*D.v+D.kx)*sg);D.x=DX+sg*(W-ext);D.kx=-sg*(1.4+vin*0.75);D.yr=sg*(0.5+vin*0.18);D.cy*=0.8;if(Math.abs(D.v)>3&&D.wallCd<=0){D.wallCd=0.4;const dm=2+Math.abs(D.v)*0.22+vin*0.9;D.hp-=dm;shake=0.3;sfx.scrape();D.v*=0.88;pop('เฉี่ยวกำแพง!','#ffb04a')}}
+  const ext=CW*Math.cos(D.cy)+CL*Math.abs(Math.sin(D.cy)),lx=D.x-DX;if(Math.abs(lx)>W-ext){const sg=Math.sign(lx),vin=Math.max(0,(-Math.sin(D.cy)*D.v+D.kx)*sg);D.x=DX+sg*(W-ext);D.kx=-sg*(0.6+vin*0.35);D.yr=sg*(0.25+vin*0.08);D.cy*=0.85;if(Math.abs(D.v)>3&&D.wallCd<=0){D.wallCd=0.4;const dm=2+Math.abs(D.v)*0.22+vin*0.9;D.hp-=dm;shake=0.3;sfx.scrape();D.v*=0.88;pop('เฉี่ยวกำแพง!','#ffb04a')}}
   // obstacles
   const fx=-Math.sin(D.cy),fz=-Math.cos(D.cy),rx=Math.cos(D.cy),rz=-Math.sin(D.cy);
   for(const o of OB){if(!o.on)continue;if(o.z>D.z+30){o.on=false;o.g.visible=false;if(o.fires)o.fires.forEach(f=>f.s.visible=false);continue}
