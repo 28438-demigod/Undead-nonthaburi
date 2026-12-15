@@ -129,7 +129,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     </div>
     <div class="story">
       <p><em>ต้นปี 2567 · หมู่บ้านรัตนา นนทบุรี</em></p>
-      <p>แผนกำจัดฝุ่น PM2.5 ราคาถูกของนายกหนู ทำให้คนตายกลายเป็นซอมบี้ คืนนี้เมืองแตก — เต้ต้องย่องผ่านตรอกมืดไปรับพี่สาว</p>
+      <p>แผนกำจัดฝุ่น PM2.5 ราคาถูกของนายกหนู นายกรัฐมนตรีของประเทศไทย ทำให้คนตายกลายเป็นซอมบี้ไปทั่วประเทศ คืนนี้ทุกอย่างแตก — เต้ต้องย่องผ่านตรอกมืดไปรับพี่สาว</p>
       <p><em>วิธีรอด</em></p>
       <p>ตามสี่เหลี่ยมสีส้มที่นำทางทีละจุด · ย่อตัวแล้วเข้าข้างหลังซอมบี้ แทงทีเดียวตาย · ปืนยิงหัวทีเดียวตาย ยิงตัวสองนัด แต่เสียงดังจนซอมบี้ทั้งซอยได้ยิน · ไฟฉายทำให้ถูกเห็นได้ไกลขึ้น</p>
     </div>
@@ -442,7 +442,7 @@ const pm=at2(makePM(),SX,-2.3,0);
 const aide=at2(makeHuman({skin:'#c8a080',shirt:'#2c2c30',pants:'#2c2c30',longPants:true,tw:0.34,sleeves:true}),SX+1.7,-2.6,-0.4);add(bx(0.16,0.03,0.02),mat('#111'),0,0.07,0.122,aide.head);
 add(bx(0.18,0.24,0.04),mat('#e8e0c8'),0,-0.6,0.08,aide.armL);
 floor(26,22,'#28324d',SX,0);
-add(bx(18,7,0.4),mat('#1a2e58'),SX,3.5,-4.5);
+add(bx(18,7,0.4),mat('#1a2e58'),SX,3.5,-4.5);sign('ประเทศไทยไร้ฝุ่น PM2.5\nแถลงข่าวนายกรัฐมนตรี',6,1.7,'#123a7a','#fff',SX,3.3,-4.28,0,20);
 const flagT=ctex(96,64,g=>{const c=['#a51931','#f4f5f8','#2d2a4a','#f4f5f8','#a51931'],h=[1,1,2,1,1];let y=0;c.forEach((cc,i)=>{g.fillStyle=cc;g.fillRect(0,y,96,h[i]*64/6);y+=h[i]*64/6})});
 for(const sx of[-4.5,4.5]){add(new THREE.CylinderGeometry(0.04,0.04,3.4,6),mat('#c9a84a'),SX+sx,1.7,-3.8);const f=add(pg(1.2,0.8),new THREE.MeshPhongMaterial({map:flagT,side:THREE.DoubleSide}),SX+sx+0.62,2.9,-3.8)}
 add(bx(1.3,1.15,0.7),mat('#5a3a22'),SX,0.575,-1.4);add(new THREE.CircleGeometry(0.22,16),basic('#d9b44a'),SX,0.75,-1.04);
@@ -473,6 +473,26 @@ const soldiers=[];for(let i=0;i<4;i++){const s=at2(makeHuman({skin:pick(['#a0643
   add(bx(0.25,0.1,0.27),mat('#3d4a2a'),0,0.17,0,s.head);const rf=add(bx(0.05,0.08,0.7),mat('#1a1a1a'),0,-0.55,0.2,s.armR);soldiers.push(s);s.root.visible=false}
 const crazy=at2(makeHuman({skin:'#b07a52',shirt:'#e8e4d8',pants:'#2a2a30',longPants:true}),SX-2,-99,0.6);crazy.root.visible=false;
 for(let i=0;i<4;i++)add(bx(R(0.08,0.16),R(0.08,0.16),0.01),basic('#7a0a06'),R(-0.14,0.14),R(0.1,0.5),0.105,crazy.torso);
+// frenzied zombies + zombie animals for the soldiers shot
+const chasers=[];for(let i=0;i<6;i++){const h=makeZombie();scene.add(h.root);h.root.visible=false;chasers.push({h,x:R(-2.4,2.4),d:R(0,1.4),v:R(5.6,6.4)})}
+function makeBeast(type){const g=new THREE.Group(),legs=[];const eye=basic('#ff3a1a');
+  const T={dog:{c:pick(['#6a5a48','#4a4038','#8a7a62']),w:0.3,h:0.3,l:0.75,leg:0.4,head:0.24},cat:{c:pick(['#5a5a5a','#8a6a40','#2a2a2a']),w:0.18,h:0.18,l:0.45,leg:0.24,head:0.16},
+    buff:{c:'#3a3836',w:0.8,h:0.8,l:1.9,leg:0.75,head:0.5},hen:{c:'#c8b8a0',w:0.24,h:0.26,l:0.32,leg:0.18,head:0.12}}[type];
+  add(bx(T.w,T.h,T.l),mat(T.c),0,T.leg+T.h/2,0,g);
+  const hd=new THREE.Group();hd.position.set(0,T.leg+T.h*(type==='hen'?1.1:0.8),T.l/2+T.head*0.35);g.add(hd);
+  add(bx(T.head,T.head,T.head*1.1),mat(T.c),0,0,0,hd);
+  for(const sx of[-1,1])add(bx(T.head*0.18,T.head*0.12,0.02),eye,sx*T.head*0.24,T.head*0.15,T.head*0.56,hd);
+  if(type==='dog'||type==='buff')add(bx(T.head*0.6,T.head*0.5,T.head*0.6),mat(T.c),0,-T.head*0.2,T.head*0.75,hd);
+  if(type==='dog'||type==='cat')for(const sx of[-1,1])add(new THREE.ConeGeometry(T.head*0.18,T.head*0.4,4),mat(T.c),sx*T.head*0.3,T.head*0.6,0,hd);
+  if(type==='buff')for(const sx of[-1,1]){const h=add(new THREE.ConeGeometry(0.08,0.7,6),mat('#d8d0b8'),sx*0.45,0.2,0,hd);h.rotation.z=-sx*1.9}
+  if(type==='hen'){add(bx(0.03,0.08,0.1),basic('#c0201a'),0,0.1,0,hd);add(new THREE.ConeGeometry(0.03,0.08,4),mat('#e0a020'),0,0,0.1,hd).rotation.x=PI/2}
+  if(type!=='hen'){const tl=add(bx(0.05,0.05,T.l*0.5),mat(T.c),0,T.leg+T.h*0.8,-T.l*0.7,g);tl.rotation.x=0.6}
+  for(let i=0;i<3;i++)add(bx(0.02,T.h*0.3,T.w*0.4),basic('#4a0a06'),(rnd()<0.5?-1:1)*(T.w/2+0.01),T.leg+T.h*R(0.3,0.7),T.l*R(-0.3,0.3),g);
+  const pos=type==='hen'?[[-0.06,0],[0.06,0]]:[[-1,1],[1,1],[-1,-1],[1,-1]].map(([a,b])=>[a*T.w*0.35,b*T.l*0.38]);
+  for(const[lx,lz]of pos){const p=new THREE.Group();p.position.set(lx,T.leg,lz);g.add(p);add(bx(type==='hen'?0.025:T.w*0.25,T.leg,type==='hen'?0.025:T.w*0.25),mat(type==='hen'?'#e0a020':T.c),0,-T.leg/2,0,p);legs.push(p)}
+  scene.add(g);g.visible=false;return{g,legs,hd,type}}
+function animBeast(a,t){const f=a.type==='buff'?8:16;a.legs.forEach((l,i)=>l.rotation.x=Math.sin(t*f+(i%2?PI:0)+(i>1?PI/2:0))*0.8);a.hd.rotation.x=Math.sin(t*f*0.5)*0.15;a.g.rotation.y=Math.sin(t*4+a.d)*0.08}
+const beasts=[];for(const[type,x,d,v]of[['dog',-1.8,0.6,7.2],['dog',1.2,1.1,7.6],['dog',-0.2,2.2,7],['cat',2.4,1.6,6.6],['hen',-2.6,0.9,5.2],['hen',-2.2,1.3,5.4],['buff',0.4,2.4,7]]){const b=makeBeast(type);b.x=x;b.d=d;b.v=v;b.hop=type==='hen';beasts.push(b)}
 add(bx(0.03,0.08,0.55),mat('#c8ccd0',{shininess:100}),0,-0.6,0.28,crazy.armR);
 // graveyard
 floor(34,30,'#2e261d',SX,-200);
@@ -570,16 +590,16 @@ function updCut(dt){const c=cut,s=c.shots[c.i];c.t+=dt;const k=Math.min(1,c.t/s.
 const flashPulse=(dt,x,z)=>{if(rnd()<dt*5){const f=pick(camFl);f.visible=true;setTimeout(()=>f.visible=false,70);flashL.position.set(x+R(-3,3),2,z);flashL.intensity=5;sfx.cam()}};
 function pmTalk(t){pose(pm,{});pm.armR.rotation.x=-0.5-Math.max(0,Math.sin(t*2.6))*0.7;pm.armR.rotation.z=-0.2;pm.armL.rotation.x=-0.3;pm.head.rotation.y=Math.sin(t*0.7)*0.35;pm.head.rotation.x=Math.sin(t*5)*0.04}
 const INTRO=[
-  {dur:3.6,card:'ต้นปี 2567 · นนทบุรี',env:'press',cam:()=>[SX,2,8,SX,1.6,-2]},
+  {dur:3.6,card:'ต้นปี 2567 · ประเทศไทย',env:'press',cam:()=>[SX,2,8,SX,1.6,-2]},
   {dur:7.5,env:'press',enter(){key(SX,4.5,3,SX,1.4,-2.3,2.2)},upd(k,t,dt){pmTalk(t);flashPulse(dt,SX,3)},cam:k=>[SX+L(-1.2,0.4,k),L(2.3,1.9,k),L(8.5,4.2,k),SX,1.55,-2.3],
-    lines:[[0.3,'นายกหนู','พี่น้องชาวนนทบุรีครับ! ฝุ่น PM2.5 จะหมดไปภายใน 7 วัน'],[3.9,'นายกหนู','รัฐบาลจะฉีดพ่นละอองกำจัดฝุ่น… ทั่วทุกซอย!']]},
+    lines:[[0.3,'นายกหนู','พี่น้องชาวไทยครับ! ฝุ่น PM2.5 จะหมดไปจากประเทศไทยภายใน 7 วัน'],[3.9,'นายกหนู','รัฐบาลจะฉีดพ่นละอองกำจัดฝุ่น… ทั่วทุกจังหวัด!']]},
   {dur:8,env:'press',enter(){key(SX+3,3.5,0,SX+0.8,1.5,-2.4,2)},upd(k,t){pose(pm,{});pose(aide,{});aide.armL.rotation.x=-0.9;const r=ease(k*3);pm.root.rotation.y=L(0,1.15,r);aide.root.rotation.y=-1.3;
       if(t>3.8){pm.armR.rotation.x=-0.9-Math.sin(t*4)*0.25;pm.armR.rotation.z=-0.5;pm.head.rotation.x=-0.05}else{aide.head.rotation.x=Math.sin(t*5)*0.05}},
     cam:k=>[SX+L(3.6,3.1,k),1.72,L(-0.5,-1,k),SX+0.85,1.55,-2.45],
     lines:[[0.3,'ผู้ช่วย','ท่านครับ… งบไม่พอ สารกำจัดฝุ่นของแท้ราคาแพงมาก'],[3.9,'นายกหนู','งั้นก็ใส่สารที่ถูกกว่าลงไปสิ ใครจะไปรู้!']]},
   {dur:6.5,env:'dusk',enter(){sprayT.visible=true;key(SX-3,5,-92,SX+1,0.5,-98,1.6,0.9)},upd(k,t,dt){sprayT.position.set(SX+1,0,L(-86,-112,k));if(rnd()<dt*30)emitMist(SX+1+R(-0.3,0.3),2.2,sprayT.position.z+2.9);updMist(dt)},
-    cam:k=>[SX-3.2,0.7,-98,SX+1,1.6,L(-90,-108,k)],lines:[[0.3,'','คืนนั้น รถพ่นละอองวิ่งไปทั่วทุกซอยในนนทบุรี…']]},
-  {dur:8.5,env:'morning',enter(){sprayT.visible=false;mist.forEach(m=>{m.t=m.life;m.s.material.opacity=0});citizen.root.visible=true;zc.root.visible=false;mtruck.visible=false;key(SX-2,4,-100,SX+0.8,0.8,-104,1.2,0.8)},
+    cam:k=>[SX-3.2,0.7,-98,SX+1,1.6,L(-90,-108,k)],lines:[[0.3,'','คืนนั้น รถพ่นละอองวิ่งไปทั่วทุกซอย ทั่วประเทศ…']]},
+  {dur:8.5,env:'morning',enter(){sprayT.visible=false;mist.forEach(m=>{m.t=m.life;m.s.material.opacity=0});citizen.root.visible=true;zc.root.visible=false;mtruck.visible=false;for(const c of chasers)c.h.root.visible=false;for(const b of beasts)b.g.visible=false;key(SX-2,4,-100,SX+0.8,0.8,-104,1.2,0.8)},
     upd(k,t){for(const p of peds){pose(p,{});p.armL.rotation.x=-1.6+Math.abs(Math.sin(t*7))*0.2}
       if(t<3.2){pose(citizen,{});citizen.armL.rotation.x=-2.1;citizen.armL.rotation.z=0.5;citizen.torso.rotation.x=0.25+Math.max(0,Math.sin(t*9))*0.3;citizen.body.rotation.x=0;citizen.root.position.y=0}
       else if(t<4.4){const f=ease((t-3.2)/0.9);citizen.body.rotation.x=-PI/2*f;citizen.root.position.y=0.1*f}
@@ -589,11 +609,13 @@ const INTRO=[
     lines:[[0.2,'นายกหนู','สถานการณ์ทุกอย่าง… อยู่ในการควบคุมครับ'],[3,'','รัฐบาลปิดข่าวไว้ จนกระทั่งตกกลางคืน']]},
   {dur:7.5,env:'grave',enter(){key(SX,9,-192,SX,0,-200,1.6,0.9)},upd(k,t){for(const r of risers){const e=ease((t-r.t0)/1.7);r.h.root.position.y=L(r.y0,0,e);pose(r.h,{af:1,lean:0.3,ph:t*2});r.h.head.rotation.z=Math.sin(t*4+r.t0)*0.25;r.h.torso.rotation.z=Math.sin(t*3+r.t0)*0.1}},
     cam:k=>[SX+L(-1,1,k),L(2.6,1.6,k),L(-187,-192,k),SX,1,-201],lines:[[0.3,'','ศพทั้งหลายตั้งแต่บรรพกาล สิ่งมีชีวิตทุกอย่าง…'],[3.6,'','…ฟื้นขึ้นมาพร้อมกัน โดยไม่มีใครตั้งตัว']]},
-  {dur:7.5,env:'grave',enter(){sprayT.visible=false;citizen.root.visible=zc.root.visible=false;mtruck.visible=true;soldiers.forEach(s=>s.root.visible=true);crazy.root.visible=true;for(const p of peds)p.root.visible=false;key(SX,6,-96,SX,0.5,-108,1.8,0.9)},
-    upd(k,t){soldiers.forEach((s,i)=>{const z=L(-112,-86,clamp((t-i*0.45)/5,0,1));s.root.position.set(SX+(i-1.5)*1.1,0,z);s.root.rotation.y=0;pose(s,{ph:t*12+i,amp:0.9,lean:0.25});s.armR.rotation.x=-0.6});
+  {dur:10,env:'grave',enter(){sprayT.visible=false;citizen.root.visible=zc.root.visible=false;mtruck.visible=true;soldiers.forEach(s=>s.root.visible=true);crazy.root.visible=true;for(const p of peds)p.root.visible=false;for(const c of chasers)c.h.root.visible=true;for(const a of beasts)a.g.visible=true;key(SX,7,-94,SX,0.5,-106,2,1)},
+    upd(k,t){soldiers.forEach((s,i)=>{const z=-112+Math.max(0,t-i*0.3)*5.4;s.root.position.set(SX+(i-1.5)*1.1,0,z);s.root.rotation.y=Math.sin(t*3+i)*0.15;pose(s,{ph:t*13+i,amp:0.95,lean:0.3});s.armR.rotation.x=-0.6;if(i%2)s.head.rotation.y=Math.sin(t*4)*0.9});
+      for(const c of chasers){const z=-121+Math.max(0,t-c.d)*c.v;c.h.root.position.set(SX+c.x+Math.sin(t*5+c.d)*0.2,0,z);c.h.root.rotation.y=0;pose(c.h,{ph:t*14+c.d,amp:1,af:1,lean:0.5});c.h.armL.rotation.x=-1.6+Math.sin(t*14)*0.4;c.h.armR.rotation.x=-1.6-Math.sin(t*14)*0.4;c.h.head.rotation.z=Math.sin(t*9+c.d)*0.35}
+      for(const a of beasts){const z=-124+Math.max(0,t-a.d)*a.v;a.g.position.set(SX+a.x,a.hop?Math.abs(Math.sin(t*12+a.d))*0.12:0,z);animBeast(a,t)}
       pose(crazy,{});crazy.armR.rotation.x=-2.6+Math.sin(t*6)*0.9;crazy.armL.rotation.x=-1.8;crazy.armL.rotation.z=-0.6;crazy.head.rotation.x=-0.3;crazy.root.rotation.y=0.6+Math.sin(t*1.3)*0.4},
-    cam:k=>[SX+1.8,1.5,-90,L(SX,SX-2,ease((k-0.45)*3)),1.2,L(-112,-99.5,ease((k-0.45)*3))],
-    lines:[[0.2,'','รัฐบาลแตก ทหารทิ้งหน้าที่ หนีกลับไปปกป้องครอบครัวตัวเอง'],[3.8,'ชายเสียสติ','วันล้างบาปมาถึงแล้ว!! ฮ่า ๆ ๆ']]},
+    cam:(k,t)=>t<6.8?[SX+3.7,1.3,L(-86,-88,k),SX,1.1,L(-108,-96,ease(t/6.8))]:[SX+3.7,1.4,-88,SX-2,1.2,-99.5],
+    lines:[[0.2,'','รัฐบาลแตก ทหารทิ้งหน้าที่ หนีกลับไปปกป้องครอบครัวตัวเอง'],[3.2,'','ข้างหลังพวกเขา ซอมบี้คลั่ง… และสัตว์ทุกตัวที่เคยตาย ก็ฟื้นขึ้นมาด้วย'],[6.9,'ชายเสียสติ','วันล้างบาปมาถึงแล้ว!! ฮ่า ๆ ๆ']]},
   {dur:10.5,env:'room',enter(){key(SX,2.6,-299.2,SX+1.8,0.6,-302.4,0.9,0.6);dGun.visible=true;tae2.gun.visible=false;tae2.knife.visible=false;phone.visible=true;drawer.position.z=-302.4},
     upd(k,t){pose(tae2,{});
       if(t<3.4){tae2.armL.rotation.x=-2.5;tae2.armL.rotation.z=-0.55;tae2.head.rotation.x=0.2}
