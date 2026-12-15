@@ -58,7 +58,25 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 .tb.ghost{visibility:hidden}
 .tb.on{background:var(--acc);color:#140f08;border-color:var(--acc)}
 .tb.big{width:80px;height:80px;font-size:17px;background:#7a1a12cc;border-color:#ff8a70}
-#bPause{position:absolute;right:14px;top:96px;pointer-events:auto;width:44px;height:44px;font-size:16px}
+#bPause{position:absolute;left:50%;top:6px;transform:translateX(-50%);pointer-events:auto;width:42px;height:42px;font-size:15px}
+#bBag{position:absolute;right:14px;top:96px;pointer-events:auto;width:52px;height:52px}
+#bBag svg{width:28px;height:28px;display:block}
+#bBag i{position:absolute;right:-4px;top:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--acc);color:#140f08;font:700 12px/20px Kanit,sans-serif;font-style:normal;text-align:center;padding:0 5px}
+#bBag i:empty{display:none}
+body.tch #obj{top:54px;padding:4px 14px}body.tch #obj small{display:none}
+#timer{position:absolute;top:76px;left:14px;font-weight:800;font-size:22px;background:#000b;padding:2px 16px;border-radius:6px;color:var(--ink);text-shadow:0 2px 6px #000}
+#timer.low{color:#ff5a45;animation:tpl .5s ease-in-out infinite alternate}@keyframes tpl{to{transform:scale(1.08)}}
+#pick{position:absolute;left:50%;top:calc(50% + 34px);transform:translateX(-50%);background:#000c;border:1px solid var(--acc);padding:4px 14px;border-radius:6px;font-size:16px;white-space:nowrap}
+#pick b{color:var(--acc)}
+#bag{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,62vw);max-height:78vh;overflow:auto;background:#14110ef2;border:1px solid #e8a33a88;border-radius:10px;padding:12px 14px;pointer-events:auto;box-shadow:0 10px 40px #000c;z-index:5}
+.bagH{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.bagH b{font-size:20px;color:var(--acc)}
+#bagX{font:600 15px Kanit,sans-serif;color:#fff;background:#0008;border:1px solid #fff5;border-radius:6px;padding:6px 14px;min-height:40px}
+.bi{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #ffffff14}
+.bi .sw{width:18px;height:18px;border-radius:4px}
+.bi small{display:block;font-size:12.5px;opacity:.7;line-height:1.3}
+.bi button{font:600 15px Kanit,sans-serif;background:var(--acc);color:#140f08;border:0;border-radius:6px;padding:6px 14px;min-height:40px;min-width:62px}
+.bi button:disabled{background:#4a4238;color:#bbb}
+.bagE{opacity:.6;font-size:14px;padding:8px 0}
 /* screens */
 .scr{position:fixed;inset:0;display:grid;place-items:center;padding:16px;overflow:auto;background:linear-gradient(90deg,#0d0a08f2 0%,#0d0a08d9 55%,#0d0a0899 100%)}
 .panel{width:min(1100px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,4vw,56px);align-items:center}
@@ -99,15 +117,18 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <div id="xh" class="knife"><i class="t"></i><i class="b"></i><i class="l"></i><i class="r"></i><b></b></div>
   <div id="mark"><span id="markD"></span></div>
   <div id="sub"></div>
+  <div id="timer" class="hide"></div>
+  <div id="pick" class="hide"></div>
   <div id="pop"></div>
-  <div id="hint">คลิกจอเพื่อล็อกเมาส์ · WASD เดิน · Shift วิ่ง · C ย่อ · 1 มีด / 2 ปืน / Q สลับ · คลิกซ้าย โจมตี/ยิง · คลิกขวาค้าง เล็ง · R รีโหลด · F ไฟฉาย · Esc หยุด</div>
+  <div id="hint">คลิกจอเพื่อล็อกเมาส์ · WASD เดิน · Shift วิ่ง · C ย่อ · 1 มีด / 2 ปืน / Q สลับ · คลิกซ้าย โจมตี/ยิง · คลิกขวาค้าง เล็ง · R รีโหลด · F ไฟฉาย · E หยิบของ · I กระเป๋า · Esc หยุด</div>
   <div id="hurt"></div>
   <div id="fade"></div>
 </div>
 
 <div id="touch" class="hide">
   <div id="joy"><div id="knob"></div></div>
-  <button class="tb" id="bPause">II</button>
+  <button class="tb" id="bPause" aria-label="หยุดเกม">II</button>
+  <button class="tb" id="bBag" aria-label="กระเป๋า"><svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M10 8V6a4 4 0 0 1 8 0v2"/><rect x="5" y="8" width="18" height="17" rx="4"/><path d="M9 16h10v5H9z"/></svg><i id="bagN"></i></button>
   <div id="btns">
     <button class="tb ghost" id="bMol">ขวด</button>
     <button class="tb" id="bFlash">ไฟฉาย</button>
@@ -120,6 +141,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   </div>
 </div>
 
+<div id="bag" class="hide"><div class="bagH"><b>กระเป๋า</b><button id="bagX">ปิด ✕</button></div><div id="bagL"></div></div>
+
 <div class="scr hide" id="title">
   <div class="panel">
     <div>
@@ -129,7 +152,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="#3a2a1c"/><circle cx="23" cy="21" r="9" fill="#a8693f"/><g fill="#15100c"><circle cx="15" cy="15" r="4"/><circle cx="20" cy="11" r="4.5"/><circle cx="26" cy="11" r="4.5"/><circle cx="31" cy="15" r="4"/><circle cx="17" cy="12" r="3"/><circle cx="29" cy="12" r="3"/></g><path d="M9 46c2-9 8-13 14-13s12 4 14 13z" fill="#e6e1f2"/></svg>
         <div><b>เต้</b> · อายุ 15 · ผิวแทน ผมหยิก สูง 166 ซม. ผอมลีน<br>อาวุธ: มีด และปืนพกจากลิ้นชักของพ่อ (กระสุน 14 นัด)</div>
       </div>
-      <button class="main" id="bStart">เริ่มเล่น</button><button class="ghost" id="bQuick">ข้ามคัทซีน เล่นเลย</button>
+      <button class="main" id="bStart">เริ่มเล่น</button><button class="ghost" id="bQuick">ข้ามคัทซีน เล่นเลย</button><button class="ghost hide" id="bCont">เล่นต่อจากจุดเซฟ</button>
       <div class="ctr" id="ctrT">คอม: WASD เดิน · Shift วิ่ง · C ย่อ · คลิกซ้ายมีด · คลิกขวาปืน · F ไฟฉาย<br>มือถือ: ถือแนวนอน จอยซ้ายเดิน · ลากฝั่งขวาหมุนกล้อง</div>
     </div>
     <div class="story">
@@ -141,9 +164,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   </div>
 </div>
 
-<div class="scr hide" id="pause"><div class="mid"><h2>หยุดเกม</h2><p>ซอมบี้ยังรออยู่ในความมืด</p><button class="main" id="bResume">เล่นต่อ</button><button class="ghost" id="bRestart">เริ่มบทใหม่</button></div></div>
+<div class="scr hide" id="pause"><div class="mid"><h2>หยุดเกม</h2><p>ซอมบี้ยังรออยู่ในความมืด</p><button class="main" id="bResume">เล่นต่อ</button><button class="ghost hide" id="bLoad">กลับจุดเซฟ</button><button class="ghost" id="bRestart">เริ่มบทใหม่</button></div></div>
 <div class="scr hide" id="dead"><div class="mid"><h2 style="color:var(--red)">เต้ไม่รอด…</h2><p id="deadT">พี่เตยยังรออยู่ ลองอีกครั้ง</p><button class="main" id="bRetry">ลองใหม่</button></div></div>
-<div class="scr hide" id="end"><div class="mid"><h2>จบบทที่ 1</h2><p>เต้ข้ามตึก ฝ่าตรอกซอมบี้ จนมาถึงบ้านเพื่อนพี่เตยได้สำเร็จ…</p><div class="stats" id="stats"></div><p style="opacity:.7;font-size:14px">โปรดติดตามบทต่อไป</p><button class="main" id="bAgain">เล่นอีกครั้ง</button><button class="ghost" id="bReplay">ดูคัทซีนอีกครั้ง</button></div></div>
+<div class="scr hide" id="end"><div class="mid"><h2>บทที่ 1 · ยังไม่จบ</h2><p>เต้เจอพี่เตยกับพี่ผิงแล้ว ทั้งสามคนโกยของจากร้านขายของชำแล้วหนีออกทางหลังร้าน ก่อนซอมบี้จะพังเข้ามา…</p><div class="stats" id="stats"></div><p style="opacity:.7;font-size:14px">โปรดติดตามตอนต่อไป</p><button class="main" id="bAgain">เล่นต่อจากจุดเซฟ</button><button class="ghost" id="bNew">เริ่มใหม่ตั้งแต่ต้น</button><button class="ghost" id="bReplay">ดูคัทซีนตั้งแต่ต้น</button></div></div>
 <div id="cine" class="hide"><div id="card" class="hide"></div><div id="cineFade"></div><div id="cap"></div><button id="bSkip">ข้ามคัทซีน ▶▶</button></div>
 <div id="rot">หมุนโทรศัพท์เป็นแนวนอน<br>เพื่อเล่นเกม</div>
 
@@ -285,6 +308,8 @@ function makeSigns(){if(signsMade)return;signsMade=true;
   sign('ซอยรัตนา 1\nทะลุ ถ.ติวานนท์',1.8,0.9,'#1f5fa8','#fff',43.95,2.6,-72,-PI/2,30);
   sign('บ้านว่าง ให้เช่า\nโทร 08x-xxx-xxxx',2,1,'#ffffff','#c21f1f',37.05,2.2,-108,PI/2,30);
   sign('ถ.ติวานนท์',2.2,0.6,'#1a7a3a','#fff',43.95,3.2,-125,-PI/2,40);
+  sign('ร้านขายของชำ',4.4,0.9,'#c23a2a','#ffe9a0',OX+45.5,3.3,OZ-40.62,PI,44);
+  sign('ร้านขายของชำ',3,0.6,'#c23a2a','#ffe9a0',S3X+8,2.6,S3Z-0.36,PI,40);
 }
 document.fonts&&document.fonts.ready.then(makeSigns);setTimeout(makeSigns,2500);
 
@@ -426,7 +451,7 @@ function spawnZ(x,z,rot,state,horde){
   const o={h,mk,x,z,rot,state,hx:x,hz:z,hp:100,sus:0,lx:x,lz:z,atk:0,atkA:0,stag:0,kx:0,kz:0,ph:R(0,6),los:false,losT:R(0,0.3),nolos:0,wt:R(1,4),tx:x,tz:z,horde:!!horde,dead:false,dt:0,groan:R(2,8),limp:R(0.5,1),spd:horde?R(2.4,2.9):R(2.1,2.6),eatPh:R(0,6),sc:h.body.scale.x};
   Z.push(o);return o}
 const SPAWNS=[[1.2,-15,PI,'idle'],[-1.6,-29.2,PI/2,'eat'],[1.5,-44,PI,'wander'],[-0.5,-58,0.6,'idle'],[13,-63.6,PI/2,'idle'],[24,-62,-PI/2,'wander'],[33.5,-64.5,PI/2+0.4,'eat'],[40,-76,PI,'idle'],[39,-89,0,'wander'],[41.5,-96,PI+0.5,'idle'],[41.5,-124.5,PI,'idle']];
-function spawnAll(p){for(const z of Z)scene.remove(z.h.root);Z.length=0;seed=p===2?321:99;
+function spawnAll(p){for(const z of Z)scene.remove(z.h.root);Z.length=0;seed=p===2?321:99;if(p===3)return;
   if(p===2){for(const[x,z,r,st]of SPAWNS2)spawnZ(OX+x,OZ+z,r,st);return}
   for(const s of SPAWNS)spawnZ(...s);
   for(let i=0;i<20;i++)spawnZ(R(16,70),R(-144,-131),R(-PI,PI),rnd()<0.6?'wander':'idle',true)}{const c1=makeHuman({skin:'#a07a5a',shirt:'#3a6a9a',pants:'#333'});c1.body.rotation.x=-PI/2;c1.root.position.set(-1.0,0.12,-29.4);c1.root.rotation.y=PI/2;scene.add(c1.root);
@@ -574,7 +599,10 @@ buildWall(OX+16.5,OX+31.5,OZ-28,OZ-27,'pz');
 buildWall(OX+10.5,OX+11.5,OZ-45.5,OZ-21,'px');
 buildWall(OX+16.5,OX+17.5,OZ-38.5,OZ-28,'nx');
 buildWall(OX+16.5,OX+31,OZ-39.5,OZ-38.5,'nz');
-buildWall(OX+42,OX+50,OZ-39.5,OZ-38.5,'nz');
+// grocery store next to Ping's house (shutter closed from the alley side)
+C2(42,50,-39.5,-38.5);C2(42,49,-38.5,-30);V2(7,4.4,9,'#cfc6b0',45.5,2.2,-34.5);V2(1,3.2,1,'#a8a090',49.5,1.6,-39);V2(7.2,0.3,1.4,'#c23a2a',45.5,3.3,-39.9);
+{const sht=ctex(64,64,(g,W,H)=>{g.fillStyle='#8a8f94';g.fillRect(0,0,W,H);for(let y=0;y<H;y+=4){g.fillStyle='#6a6f74';g.fillRect(0,y,W,1)}});sht.wrapT=THREE.RepeatWrapping;sht.repeat.set(1,3);
+ const q=add(pg(5.6,2.8),new THREE.MeshPhongMaterial({map:sht,shininess:30}),OX+45.5,1.4,OZ-39.52);q.rotation.y=PI}
 buildWall(OX+10.5,OX+50,OZ-45.5,OZ-44.5,'pz');
 // fake T-junction at the end of the alley (looks like it goes on, both ways are blocked)
 buildWall(OX+55,OX+56,OZ-62,OZ-18,'nx');
@@ -605,6 +633,7 @@ function makeGirl(skin,shirt,pants){
   add(bx(0.235,0.09,0.245),hm,0,0.18,-0.005,g.head);add(bx(0.225,0.05,0.04),hm,0,0.135,0.105,g.head);
   for(const sx of[-1,1])add(bx(0.03,0.42,0.2),hm,sx*0.118,-0.05,-0.015,g.head);
   add(bx(0.235,0.6,0.05),hm,0,-0.13,-0.125,g.head);
+  g.pack=add(bx(0.3,0.36,0.16),mat(shirt==='#e89ab4'?'#3a3a4a':'#6a4a2a'),0,0.3,-0.2,g.torso);g.pack.visible=false;
   for(const sx of[-1,1])add(bx(0.12,0.1,0.07),mat(shirt),sx*0.068,0.37,0.115,g.torso);
   return g}
 const tey=makeGirl('#a86c46','#e89ab4','#2a2a3a'),tFr=makeGirl('#f0d4bc','#7ab0d8','#3a3a48');
@@ -631,6 +660,62 @@ const PL2=[[2,-3],[17,-3],[28,-6],[28,-24.5],[14,-24.5],[14,-42],[52.5,-42]].map
 const WP1=[[0,-10],[0,-24],[0,-40],[0,-55],[3,-63],[15,-63],[28,-63],[40,-65],[40,-77],[40,-90],[40,-101]];
 const WP2=[[8.2,-3],[13.6,-3],[20.8,-3],[28,-8],[28,-17],[28,-23],[21,-24.5],[14,-26],[14,-33],[14,-41],[23,-42],[31,-42],[36.5,-41]].map(([x,z])=>L2(x,z));
 const fireHome=new THREE.Vector3(50,2,-136);
+
+/* ---------- chapter 1 part 3: grocery store interior (offset S3X,S3Z) ---------- */
+const S3X=260,S3Z=-30;
+const C3=(a,b,c,d,t=true)=>addCol(S3X+a,S3X+b,S3Z+c,S3Z+d,t);
+const V3=(w,h,d,m,x,y,z)=>add(bx(w,h,d),typeof m==='string'?mat(m):m,S3X+x,y,S3Z+z);
+let lcg=7;const lr=()=>(lcg=(lcg*16807)%2147483647)/2147483647;
+{ // shell
+  const fl=add(pg(16,12),mat('#7e7a70',{shininess:20}),S3X+8,0.01,S3Z-6);fl.rotation.x=-PI/2;
+  const ce=add(pg(16,12),mat('#3a3834'),S3X+8,3.1,S3Z-6);ce.rotation.x=PI/2;
+  V3(16.6,3.2,0.3,wallMat('#d8d0bc'),8,1.6,0.15);V3(0.3,3.2,12.6,wallMat('#d8d0bc'),-0.15,1.6,-6);V3(0.3,3.2,12.6,wallMat('#d8d0bc'),16.15,1.6,-6);
+  V3(4,3.2,0.3,wallMat('#d8d0bc'),2,1.6,-12.15);V3(4,3.2,0.3,wallMat('#d8d0bc'),14,1.6,-12.15);V3(8,0.4,0.3,wallMat('#d8d0bc'),8,2.9,-12.15);
+  C3(-0.3,16.3,0,0.3);C3(-0.3,0,-12.3,0.3);C3(16,16.3,-12.3,0.3);C3(-0.3,16.3,-12.6,-12);
+  V3(1.6,2.3,0.06,mat('#1a1410'),8,1.15,-0.02);V3(1.8,0.1,0.1,mat('#5a4030'),8,2.35,-0.05);
+  for(const x of[4,8,12]){V3(0.16,0.06,2.4,basic('#f4f8ff'),x,3.05,-6)}
+}
+const shopL=new THREE.PointLight(0xe8f0ff,0,20,1.2);shopL.position.set(S3X+8,2.8,S3Z-6);scene.add(shopL);
+const shutter=new THREE.Group();shutter.position.set(S3X+8,0,S3Z-12.02);scene.add(shutter);
+{const sht=ctex(64,64,(g,W,H)=>{g.fillStyle='#8a8f94';g.fillRect(0,0,W,H);for(let y=0;y<H;y+=4){g.fillStyle='#5a5f64';g.fillRect(0,y,W,1)}});sht.wrapT=THREE.RepeatWrapping;sht.repeat.set(1,4);
+ add(bx(8,2.8,0.08),new THREE.MeshPhongMaterial({map:sht,shininess:30}),0,1.4,0,shutter)}
+// shelves: wall shelves, three gondolas, fridges, counter
+const stock=[];
+function shelfRun(x0,x1,z0,z1,h,faces,levels){const cx=(x0+x1)/2,cz=(z0+z1)/2,w=x1-x0,d=z1-z0,alongZ=d>w;
+  V3(w,0.14,d,'#d0d0d0',cx,0.07,cz);V3(alongZ?0.06:w,h,alongZ?d:0.06,'#9aa0a4',cx,h/2,cz);
+  for(const y of levels){V3(w,0.04,d,'#c8ccd0',cx,y,cz);
+    for(const f of faces){const L=alongZ?d:w;for(let t=0.18;t<L-0.1;t+=0.2+lr()*0.12){const sw=0.12+lr()*0.1,sh=0.14+lr()*0.2;
+      const px=alongZ?cx+f*(w/2-0.16):x0+t,pz=alongZ?z0+t:cz+f*(d/2-0.16);stock.push([px,y+0.02+sh/2,pz,sw,sh,0.18])}}}
+  C3(x0,x1,z0,z1,false)}
+shelfRun(0,0.7,-11,-1.5,1.9,[1],[0.45,0.95,1.45]);
+shelfRun(1,6.5,-0.7,0,1.9,[-1],[0.45,0.95,1.45]);shelfRun(9.5,15,-0.7,0,1.9,[-1],[0.45,0.95,1.45]);
+for(const gx of[3.5,7.5,11.5])shelfRun(gx,gx+1,-9.5,-3,1.6,[-1,1],[0.35,0.8,1.25]);
+V3(0.7,2,7,mat('#e8e8e4',{shininess:40}),15.65,1,-6.5);C3(15.3,16,-10,-3,false);
+{const g=add(pg(6.6,1.6),basic('#bfe0f0'),S3X+15.29,1.15,S3Z-6.5);g.rotation.y=-PI/2;g.material.transparent=true;g.material.opacity=0.35;
+ for(let z=-9.6;z<-3.4;z+=0.22)for(const y of[0.55,1.05,1.55])stock.push([15.55,y+0.12,z,0.09,0.24,0.09])}
+V3(3.5,1,0.8,'#7a5a3a',13.75,0.5,-10.8);V3(3.6,0.06,0.9,'#d8d0c0',13.75,1.02,-10.8);C3(12,15.5,-11.2,-10.4,false);V3(0.45,0.3,0.35,'#2a2a2a',12.6,1.2,-10.8);
+{const pal=['#d83a2a','#f2c230','#2a8ad8','#3aa84a','#e8742a','#f4f0e8','#8a3ac8','#e85a9a','#30c0b0'];
+ const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshPhongMaterial({shininess:30}),stock.length);const m4=new THREE.Matrix4(),c=new THREE.Color();
+ stock.forEach(([x,y,z,w,h,d],i)=>{m4.makeScale(w,h,d);m4.setPosition(S3X+x,y,S3Z+z);im.setMatrixAt(i,m4);im.setColorAt(i,c.set(pal[(lr()*pal.length)|0]))});scene.add(im)}
+// zombies behind the shutter (seen when it breaks)
+const shopZ=[];for(let i=0;i<4;i++){const h=makeZombie();h.root.position.set(S3X+5.5+i*1.7,0,S3Z-13.2);h.root.visible=false;scene.add(h.root);shopZ.push(h)}
+// pickable loot
+const ITEM={lays:{n:'ขนมเลย์',d:'กินแล้วเลือด +20',a:'กิน',hp:20,c:'#f2c230'},noodle:{n:'บะหมี่กึ่งสำเร็จรูป',d:'กินแห้ง ๆ ได้ · เลือด +10',a:'กิน',hp:10,c:'#e8742a'},
+  water:{n:'น้ำดื่ม',d:'แรงเต็ม · เลือด +5',a:'ดื่ม',hp:5,st:true,c:'#7ac8f0'},band:{n:'ผ้าพันแผล',d:'พันแผล · เลือด +35',a:'ใช้',hp:35,c:'#f4f0e8'},para:{n:'ยาพาราเซตามอล',d:'แก้ปวด · เลือด +15',a:'กิน',hp:15,c:'#cfe0f4'},
+  ammo:{n:'กล่องกระสุน'},liquor:{n:'เหล้าขาว',c:'#d8e8e0'}};
+function lootMesh(k){const g=new THREE.Group();
+  if(k==='lays'){add(bx(0.24,0.32,0.1),mat('#f2c230',{shininess:50}),0,0,0,g);add(bx(0.25,0.08,0.105),mat('#d82a1a'),0,0.06,0,g)}
+  else if(k==='noodle'){for(let i=0;i<3;i++)add(bx(0.22,0.07,0.16),mat(i%2?'#e8742a':'#f2a02a'),0,-0.08+i*0.075,0,g)}
+  else if(k==='water'){for(const x of[-0.06,0.06]){add(new THREE.CylinderGeometry(0.045,0.045,0.26,8),mat('#9ad8f4',{shininess:90}),x,0,0,g);add(bx(0.04,0.04,0.04),mat('#2a6ad8'),x,0.15,0,g)}}
+  else if(k==='band'){add(bx(0.2,0.13,0.14),mat('#f4f0e8'),0,0,0,g);add(bx(0.09,0.03,0.145),mat('#d82a1a'),0,0,0,g);add(bx(0.03,0.09,0.145),mat('#d82a1a'),0,0,0,g)}
+  else if(k==='para'){add(bx(0.16,0.07,0.11),mat('#cfe0f4'),0,0,0,g);add(bx(0.165,0.02,0.112),mat('#2a6ad8'),0,0.01,0,g)}
+  else if(k==='liquor'){add(new THREE.CylinderGeometry(0.06,0.07,0.3,8),mat('#d8e8e0',{shininess:120}),0,0,0,g);add(new THREE.CylinderGeometry(0.025,0.03,0.08,6),mat('#d8e8e0'),0,0.19,0,g);add(bx(0.05,0.03,0.05),mat('#c21f1f'),0,0.24,0,g)}
+  else if(k==='ammo'){add(bx(0.2,0.1,0.13),mat('#3a4a2a'),0,0,0,g);add(bx(0.205,0.03,0.135),mat('#e8c030'),0,0.01,0,g)}
+  return g}
+const LOOT=[['lays',3.35,0.98,-4.5],['lays',4.65,0.53,-7],['lays',11.35,1.42,-8],['noodle',7.35,0.98,-4.2],['noodle',8.65,0.53,-6],['noodle',7.35,1.42,-8.6],
+  ['water',15.2,1.2,-4.6],['water',15.2,0.7,-8.2],['band',0.85,1.55,-3.5],['band',0.85,1.05,-9],['para',0.85,0.55,-6.2],['liquor',3,1.62,-0.85],['liquor',12.5,1.12,-0.85],
+  ['ammo',13.1,1.1,-10.8,4],['ammo',14.6,1.1,-10.8,3]].map(([k,x,y,z,n])=>{const g=lootMesh(k);g.position.set(S3X+x,y,S3Z+z);g.rotation.y=lr()*0.6-0.3;scene.add(g);return{k,g,n:n||1,taken:false,y}});
+
 
 /* ---------- molotov cocktails ---------- */
 const bottleM=mat('#8a5a2a',{shininess:90});
@@ -677,6 +762,7 @@ const sfx={
   step(v){burst(0.06,380,1.2,v)},
   hurt(){tone(320,110,0.35,0.35,'sawtooth');burst(0.2,500,1,0.4)},
   click(){tone(1800,1600,0.04,0.15,'square')},
+  pick(){tone(700,1300,0.09,0.22,'triangle');burst(0.08,2600,1,0.15)},
   cam(){burst(0.05,4000,1,0.15)},
   glass(){burst(0.25,5200,1.2,0.6);burst(1.1,420,0.5,0.7,'lowpass');tone(90,40,0.6,0.5,'sine')},
   groan(vol,pan){if(!AC)return;const t=AC.currentTime,dur=R(0.9,1.6),o=AC.createOscillator();o.type='sawtooth';const base=R(60,105);o.frequency.setValueAtTime(base,t);o.frequency.linearRampToValueAtTime(base*R(0.7,1.3),t+dur);
@@ -686,7 +772,7 @@ const sfx={
 };
 
 /* ---------- environment presets ---------- */
-const ENV={night:[FOGC,0.042,0.62,0.28],press:[0x0e1420,0.012,1.2,0.5],dusk:[0x2c2636,0.03,0.85,0.4],morning:[0x9a7652,0.045,1.3,0.8],grave:[0x101418,0.045,0.6,0.55],room:[0x120f0c,0.02,0.75,0.3],horde:[FOGC,0.011,0.8,0.35]};
+const ENV={night:[FOGC,0.042,0.62,0.28],press:[0x0e1420,0.012,1.2,0.5],dusk:[0x2c2636,0.03,0.85,0.4],morning:[0x9a7652,0.045,1.3,0.8],grave:[0x101418,0.045,0.6,0.55],room:[0x120f0c,0.02,0.75,0.3],horde:[FOGC,0.011,0.8,0.35],shop:[0x141412,0.018,0.55,0.08]};
 function setEnv(e){scene.fog.color.setHex(e[0]);scene.background.setHex(e[0]);scene.fog.density=e[1];hemi.intensity=e[2];moon.intensity=e[3]}
 function key(px,py,pz,tx,ty,tz,i,ang){flash.position.set(px,py,pz);flash.target.position.set(tx,ty,tz);flash.intensity=i;flash.angle=ang||0.7;flash.distance=30}
 
@@ -695,14 +781,15 @@ let state='title',yaw=0,pitch=0,shake=0,tNow=0,roll=0;
 const P={};const stats={};let TR=[],wpI=0;
 let WP=WP1,part=1;
 function resetGame(p=1,keep=false){
-  part=p;const am=keep?[P.ammo,P.res]:[7,7],hp0=keep&&P.hp>0?P.hp:100,st0=keep&&P.st>0?P.st:100;
-  Object.assign(P,{x:0,z:1.5,rot:PI,hp:hp0,st:st0,crouch:false,run:false,moving:false,atkT:0,atkCd:0,gunCd:0,ammo:am[0],res:am[1],reload:0,flash:true,hitPend:null,stepT:0,safe:0,dead:false,wep:'knife',aim:false,eye:1.55,ph:0,recoil:0,swap:0,mol:p===2?3:0,molCd:0,throwT:0,fireT:0});
-  if(!keep)Object.assign(stats,{kills:0,stealth:0,shots:0,heads:0,mols:0,time:0});
+  part=p;const am=keep?[P.ammo,P.res]:[7,7],hp0=keep&&P.hp>0?P.hp:100,st0=keep&&P.st>0?P.st:100,inv0=keep&&P.inv?P.inv:{lays:0,noodle:0,water:0,band:0,para:0},mol0=p===2?3:keep?P.mol||0:0;
+  Object.assign(P,{x:0,z:1.5,rot:PI,hp:hp0,st:st0,crouch:false,run:false,moving:false,atkT:0,atkCd:0,gunCd:0,ammo:am[0],res:am[1],reload:0,flash:true,hitPend:null,stepT:0,safe:0,dead:false,wep:'knife',aim:false,eye:1.55,ph:0,recoil:0,swap:0,mol:mol0,inv:inv0,molCd:0,throwT:0,fireT:0});
+  if(!keep)Object.assign(stats,{kills:0,stealth:0,shots:0,heads:0,mols:0,time:0,loot:0});
   roll=0;wpI=0;pitch=-0.03;clearMols();
-  if(p===2){P.x=OX+2.4;P.z=OZ-3;yaw=-PI/2;WP=WP2;setNav(PL2);fireHome.set(OX+30,2,OZ+8)}else{yaw=0;WP=WP1;setNav(PL1);fireHome.set(50,2,-136)}
+  if(p===3){P.x=S3X+8;P.z=S3Z-1.3;yaw=0;WP=[];setNav([[S3X+2,S3Z-2],[S3X+14,S3Z-2]]);fireHome.set(S3X+8,2,S3Z-120)}
+  else if(p===2){P.x=OX+2.4;P.z=OZ-3;yaw=-PI/2;WP=WP2;setNav(PL2);fireHome.set(OX+30,2,OZ+8)}else{yaw=0;WP=WP1;setNav(PL1);fireHome.set(50,2,-136)}
   fireL.position.copy(fireHome);spawnAll(p);setupTriggers(p);
-  setObj(p===2?'ข้ามตึก ลงตรอก ไปบ้านเพื่อนพี่เตย':'ไปบ้านเพื่อนพี่เตย · ตามสี่เหลี่ยมนำทาง');
-  $('#fade').style.opacity=0;$('#bCrouch').classList.remove('on');$('#bRun').classList.remove('on');$('#bFlash').classList.add('on');$('#bAim').classList.remove('on');$('#bMol').classList.toggle('ghost',p!==2);tey.root.visible=tFr.root.visible=false;runT=false;
+  setObj(p===3?'โกยของในร้านให้ได้มากที่สุด!':p===2?'ข้ามตึก ลงตรอก ไปบ้านเพื่อนพี่เตย':'ไปบ้านเพื่อนพี่เตย · ตามสี่เหลี่ยมนำทาง');resetShop(p);closeBag();
+  $('#fade').style.opacity=0;$('#bCrouch').classList.remove('on');$('#bRun').classList.remove('on');if(p===3)P.flash=false;$('#bFlash').classList.toggle('on',P.flash);$('#bAim').classList.remove('on');$('#bMol').classList.toggle('ghost',p!==2);runT=false;
   subQ=[];subT=0;$('#sub').style.opacity=0;
 }
 function setObj(t){$('#objT').textContent=t}
@@ -714,7 +801,8 @@ function setupTriggers(p){if(p===2){const lx=()=>P.x-OX,lz=()=>P.z-OZ;TR=[
   {c:()=>true,f:()=>say([['เต้','ต้องข้ามไปตึกข้าง ๆ… ใช้ไม้กระดานที่พาดไว้'],['','ระเบิดขวด: กด G (มือถือ: ปุ่ม ขวด) เพื่อขว้าง']])},
   {c:()=>lz()<-13,f:()=>say([['เต้','ข้างล่างซอมบี้เยอะเหมือนกัน… ใช้ระเบิดขวดดีกว่า'],['','ขว้างใส่กลุ่มซอมบี้ ไฟจะเผาพวกมันทั้งกลุ่ม · อย่าเดินเข้าไฟเอง']])},
   {c:()=>lx()<17&&lz()<-28,f:()=>say([['เต้','ตรงไปอีกนิด แล้วเลี้ยวขวา']])},
-  {c:()=>lz()<-39&&lx()>34.5,f:()=>playCut(ARRIVE,endChapter)}];return}
+  {c:()=>lz()<-39&&lx()>34.5,f:()=>playCut(ARRIVE,()=>playCut(MEET,enterShop))}];return}
+  if(p===3){TR=[{c:()=>true,f:()=>say([['พี่เตย','30 วินาทีนะ หยิบเท่าที่หยิบได้!'],['','หยิบของ: หันไปที่ของแล้วกด E (มือถือ: ปุ่ม หยิบ) · กินหรือใช้ของได้ในกระเป๋า'],['พี่ผิง','เอาของกินกับยาก่อนนะ']])}];return}
   TR=[
   {c:()=>true,f:()=>say([['เต้','ซอยรัตนาเงียบผิดปกติ… ต้องไปรับพี่เตยที่บ้านเพื่อนอีกฝั่งถนนใหญ่']])},
   {c:()=>P.z<-7,f:()=>say([['เต้','ตัวนั้นหันหลังอยู่… ย่อตัว แล้วเข้าไปข้างหลังเงียบ ๆ'],['','ย่อตัว (C) แล้วแทงจากข้างหลัง = ฆ่าทีเดียว'],['เต้','ปืนพ่อเสียงดังเกินไป ใช้เมื่อจำเป็นจริง ๆ']])},
@@ -723,18 +811,18 @@ function setupTriggers(p){if(p===2){const lx=()=>P.x-OX,lz=()=>P.z-OZ;TR=[
   {c:()=>P.x>36&&P.z<-70,f:()=>say([['เต้','ข้างหน้าสว่าง ๆ… มีอะไรไหม้อยู่']])},
   {c:()=>P.x>34&&P.z<-100.5,f:()=>playCut(HORDE,()=>playCut(UP,()=>startPart(2,true)))},
 ]}
-function endChapter(){state='end';exitLock();
+function endChapter(){state='end';exitLock();closeBag();
   const m=Math.floor(stats.time/60),s=Math.floor(stats.time%60);
-  $('#stats').innerHTML=[[stats.kills,'ซอมบี้ที่ฆ่า'],[stats.stealth,'ลอบฆ่า'],[stats.heads,'เฮดช็อต'],[stats.shots,'นัดที่ยิง'],[stats.mols,'ระเบิดขวด'],[m+':'+String(s).padStart(2,'0'),'เวลา']].map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('');
+  $('#stats').innerHTML=[[stats.kills,'ซอมบี้ที่ฆ่า'],[stats.stealth,'ลอบฆ่า'],[stats.heads,'เฮดช็อต'],[stats.shots,'นัดที่ยิง'],[stats.mols,'ระเบิดขวด'],[stats.loot||0,'ของที่โกยได้'],[m+':'+String(s).padStart(2,'0'),'เวลา']].map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('');
   show('end')}
-function show(id){for(const s of['title','pause','dead','end'])$('#'+s).classList.toggle('hide',s!==id);const play=!id&&state==='play';$('#hud').classList.toggle('hide',!play&&id!=='pause');$('#touch').classList.toggle('hide',!(play&&isTouch))}
+function show(id){if(id)closeBag();for(const s of['title','pause','dead','end'])$('#'+s).classList.toggle('hide',s!==id);const play=!id&&state==='play';$('#hud').classList.toggle('hide',!play&&id!=='pause');$('#touch').classList.toggle('hide',!(play&&isTouch))}
 
 /* ---------- cutscenes ---------- */
 let cut=null;
 const capEl=$('#cap'),cardEl=$('#card');
-function playCut(shots,onEnd){$('#cineFade').style.opacity=0;cut={shots,i:-1,t:0,onEnd,li:-1};state='cut';exitLockSoft();show(null);$('#hud').classList.add('hide');$('#touch').classList.add('hide');$('#cine').classList.remove('hide');vm.visible=false;camera.fov=45;camera.updateProjectionMatrix();nextShot()}
+function playCut(shots,onEnd){closeBag();$('#cineFade').style.opacity=0;cut={shots,i:-1,t:0,onEnd,li:-1};state='cut';exitLockSoft();show(null);$('#hud').classList.add('hide');$('#touch').classList.add('hide');$('#cine').classList.remove('hide');vm.visible=false;camera.fov=45;camera.updateProjectionMatrix();nextShot()}
 function nextShot(){const c=cut;c.i++;c.t=0;c.li=-1;capEl.textContent='';capEl.style.opacity=0;if(c.i>=c.shots.length)return endCut();const s=c.shots[c.i];setEnv(ENV[s.env||'night']);cardEl.textContent=s.card||'';cardEl.classList.toggle('hide',!s.card);s.enter&&s.enter()}
-function endCut(){const c=cut;if(!c)return;cut=null;$('#cine').classList.add('hide');cardEl.classList.add('hide');setEnv(ENV.night);flashL.intensity=0;camFl.forEach(f=>f.visible=false);c.onEnd()}
+function endCut(){const c=cut;if(!c)return;cut=null;$('#cine').classList.add('hide');cardEl.classList.add('hide');setEnv(part===3?ENV.shop:ENV.night);flashL.intensity=0;camFl.forEach(f=>f.visible=false);c.onEnd()}
 function updCut(dt){const c=cut,s=c.shots[c.i];c.t+=dt;const k=Math.min(1,c.t/s.dur);s.upd&&s.upd(k,c.t,dt);
   if(s.cam){const a=s.cam(k,c.t);camera.position.set(a[0],a[1],a[2]);camera.rotation.z=0;camera.lookAt(a[3],a[4],a[5])}
   let li=-1;if(s.lines)for(let j=0;j<s.lines.length;j++)if(c.t>=s.lines[j][0])li=j;
@@ -835,7 +923,7 @@ const ARRIVE=[
       tFr.head.rotation.x=0.4;tFr.head.rotation.y=t>2.2?-0.9:0;if(t>2.2){tFr.armR.rotation.x=-1.5;tFr.armR.rotation.z=0.9}
       pose(tae,{});tae.head.rotation.x=-0.5;if(t>2.6)tae.head.rotation.y=0.8},
     cam:k=>[OX+L(35.6,35.5,k),L(5.2,5.3,k),OZ-34.25,OX+36.6,L(1.2,1,k),OZ-40.6],
-    lines:[[0.2,'พี่เตย','ปีนกำแพงเข้ามาก่อน เร็ว!'],[2.4,'เพื่อนพี่เตย','ซอมบี้มาโน่นแล้ว!']]},
+    lines:[[0.2,'พี่เตย','ปีนกำแพงเข้ามาก่อน เร็ว!'],[2.4,'พี่ผิง','ซอมบี้มาโน่นแล้ว!']]},
   {dur:5.6,env:'night',enter(){tae.root.rotation.y=0;key(OX+31.5,4.5,OZ-43,OX+34.5,1.5,OZ-38.5,1.6,0.75)},
     upd(k,t){const[x,y,z,i]=climbPos(t);tae.root.position.set(OX+x,y,OZ+z);tae.root.rotation.y=i>=4?0.57:0;
       if(i<=1){pose(tae,{ph:t*8,amp:i===0?0.45:0,lean:i===1?-0.15:0});if(i===1){tae.armL.rotation.x=tae.armR.rotation.x=-2.9+Math.sin(t*10)*0.2;tae.legL.rotation.x=-0.6*Math.max(0,Math.sin(t*6));tae.kneeL.rotation.x=1.2}}
@@ -846,13 +934,120 @@ const ARRIVE=[
     cam:k=>[OX+L(31.4,31.8,k),L(1.9,4.3,ease(k*1.7)),OZ-L(42.6,42.2,k),tae.root.position.x,tae.root.position.y+1,tae.root.position.z],
     lines:[[0.2,'เต้','ครับพี่!'],[3.4,'พี่เตย','เข้าบ้านมาเร็ว!']]}];
 
+const MEET=[
+  {dur:7,env:'night',enter(){$('#cineFade').style.opacity=0;tae.root.visible=true;tae.knife.visible=true;tae.gun.visible=false;tae.body.rotation.x=0;tae.root.position.set(OX+35.3,0,OZ-35.9);tae.root.rotation.y=PI/2;
+      tey.root.visible=tFr.root.visible=true;tey.pack.visible=tFr.pack.visible=false;tey.root.position.set(OX+36.5,0,OZ-35.7);tey.root.rotation.y=-PI/2;tFr.root.position.set(OX+37.5,0,OZ-35.0);tFr.root.rotation.y=-PI/2-0.5;
+      key(OX+36.4,3.4,OZ-37.6,OX+36,1.2,OZ-35.6,1.6,0.75)},
+    upd(k,t){pose(tae,{});pose(tey,{});pose(tFr,{});if(t<3.2){tey.armL.rotation.x=tey.armR.rotation.x=-1.2;tey.armL.rotation.z=0.25;tey.armR.rotation.z=-0.25}else{tey.armR.rotation.x=-0.5+Math.sin(t*3)*0.2}
+      tae.head.rotation.x=0.1;if(t>3.4)tae.armR.rotation.x=-0.4+Math.sin(t*4)*0.15},
+    cam:k=>[OX+L(36.1,35.9,k),1.5,OZ-L(38.1,37.9,k),OX+36,1.25,OZ-35.7],
+    lines:[[0.3,'พี่เตย','เต้! มาคนเดียวแบบนี้ได้ยังไง อันตรายมากนะ'],[3.4,'เต้','ก็โทรหาพี่ไม่ติด สัญญาณหายหมด เต้เป็นห่วงพี่']]},
+  {dur:7,env:'night',enter(){key(OX+35,3.2,OZ-37,OX+37.5,1.3,OZ-35,1.6,0.7)},
+    upd(k,t){pose(tae,{});pose(tey,{});pose(tFr,{});tFr.armL.rotation.x=-0.7+Math.sin(t*2.5)*0.15;tFr.head.rotation.y=t>3.4?-0.5:0;if(t>3.6){tey.armR.rotation.x=-1.4;tey.armR.rotation.z=0.5}},
+    cam:k=>[OX+L(35.9,36.1,k),1.6,OZ-L(37.6,37.4,k),OX+37.4,1.4,OZ-35.1],
+    lines:[[0.3,'พี่ผิง','ในบ้านไม่มีของกินเหลือแล้ว… แต่ร้านขายของชำข้าง ๆ ยังไม่มีใครเข้าไปเลย'],[3.7,'พี่เตย','งั้นไปโกยของกัน เร็ว ๆ นะ ก่อนซอมบี้จะได้ยิน']]},
+  {dur:5,env:'shop',enter(){shopL.intensity=1.05;tey.pack.visible=tFr.pack.visible=true;key(S3X+8,2.8,S3Z-3,S3X+8,1,S3Z-1,1.2,0.8)},
+    upd(k,t){const f=ease(clamp(t/3,0,1));const W=(h,x0,x1,ph)=>{h.root.position.set(S3X+x0+(x1-x0)*f*0.15,0,S3Z+L(0.6,-2.2-(x1-x0)*0.1,f));h.root.rotation.y=PI;pose(h,{ph:t*8+ph,amp:f<1?0.5:0});h.head.rotation.y=f>=1?Math.sin(t*1.5+ph)*0.6:0};
+      W(tey,7.3,6,0);W(tFr,8.7,10,1.5);W(tae,8,8,3);tae.root.position.z=S3Z+L(1.2,-1.4,f)},
+    cam:k=>[S3X+L(9.6,9.2,k),1.7,S3Z-L(6.4,6,k),S3X+8,1.2,S3Z-1],
+    lines:[[0.3,'พี่ผิง','ประตูหลังร้านไม่ได้ล็อก… เข้ามาเลย'],[2.6,'เต้','ของยังเต็มร้านเลย!']]}];
+const OUT=[
+  {dur:4.2,env:'shop',enter(){$('#cineFade').style.opacity=0;shopL.intensity=1.05;tae.root.visible=true;tae.root.position.set(P.x,0,P.z);tae.root.rotation.y=PI;for(const h of shopZ)h.root.visible=true;key(S3X+8,2.8,S3Z-7,S3X+8,0.6,S3Z-12,1.6,0.8)},
+    upd(k,t){shutter.position.y=L(0,1.05,ease(clamp((t-0.6)/2.4,0,1)));shutter.position.x=S3X+8+Math.sin(t*40)*0.03*(1-k);shutter.rotation.x=Math.sin(t*23)*0.02;
+      shopZ.forEach((h,i)=>{h.root.position.z=S3Z+L(-13.2,-12.3,ease(clamp((t-1.6-i*0.3)/1.5,0,1)));pose(h,{c:0.55,ph:t*5+i,amp:0.3,af:1,lean:0.6})});if(t<0.1&&AC)sfx.glass()},
+    cam:k=>[S3X+L(10.1,9.9,k),1.55,S3Z-L(6.2,6.8,k),S3X+8,0.8,S3Z-12],
+    lines:[[0.2,'พี่ผิง','ประตูหน้าร้าน… มันพังเข้ามาแล้ว!']]},
+  {dur:4.6,env:'shop',enter(){key(S3X+8,2.8,S3Z-5,S3X+8,1,S3Z-0.5,1.4,0.8);
+      const st=[[tae,10,-6.2],[tey,10,-4.4],[tFr,10,-5.3]];for(const[h,x,z]of st){h.root.position.set(S3X+x,0,S3Z+z);h.root.userData.s=[x,z];h.root.visible=true}},
+    upd(k,t){for(const h of[tae,tey,tFr]){const[x,z]=h.root.userData.s;const d=Math.max(0,t-0.3)*2.6,l1=-2-z;let px,pz,ry;
+      if(d<l1){px=x;pz=z+d;ry=0}else{const f=Math.min(1,(d-l1)/Math.hypot(2,2.4));px=L(x,8,f);pz=L(-2,0.4,f);ry=Math.atan2(8-x,2.4)}h.root.position.set(S3X+px,0,S3Z+pz);h.root.rotation.y=ry;pose(h,{ph:t*11+z,amp:0.9,lean:0.25})}
+      shopZ.forEach((h,i)=>{h.root.position.z=S3Z+L(-12.3,-10.5,ease(clamp(t/4,0,1)));pose(h,{ph:t*6+i,amp:0.5,af:1,lean:0.35})});$('#cineFade').style.opacity=k>0.8?1:0},
+    cam:k=>[S3X+L(10,10.1,k),1.9,S3Z-L(9.8,9.4,k),S3X+L(10,9,k),1.1,S3Z-L(4,0.5,k)],
+    lines:[[0.2,'พี่เตย','หมดเวลาแล้ว! ออกทางหลังร้าน เร็ว!'],[2.4,'เต้','ไปเลย!']]}];
+
+/* ---------- shop phase: timer, NPC looting, pickups, save point ---------- */
+const SHOP_T=30;let shopT=0,shopEv=0,bangT=0,pickT=null,bumpCd=0;
+const NPCS=[{h:tey,who:'พี่เตย'},{h:tFr,who:'พี่ผิง'}];
+const SPOTS=[[2.1,-4,-PI/2],[2.1,-8.5,-PI/2],[2.1,-6.3,PI/2],[6,-5,-PI/2],[6,-8,PI/2],[10,-4.2,-PI/2],[10,-7.4,PI/2],[13.9,-5,PI/2],[13.9,-8.4,-PI/2],[4,-1.5,0],[12.2,-1.5,0]];
+function resetShop(p){const on=p===3;shopT=SHOP_T;shopEv=0;bangT=0;pickT=null;bumpCd=0;shutter.position.set(S3X+8,0,S3Z-12.02);shutter.rotation.x=0;
+  shopL.intensity=on?1.05:0;for(const h of shopZ){h.root.visible=false;h.root.position.z=S3Z-13.2}
+  for(const it of LOOT){it.taken=false;it.g.visible=true;it.g.scale.setScalar(1)}
+  tey.root.visible=tFr.root.visible=on;tey.pack.visible=tFr.pack.visible=on;
+  NPCS[0].x=S3X+6.6;NPCS[0].z=S3Z-1.6;NPCS[1].x=S3X+9.4;NPCS[1].z=S3Z-1.6;
+  for(const n of NPCS){n.path=[];n.grab=0;n.wait=0.4+Math.random();n.spot=-1;n.ph=0;n.face=PI;n.h.root.position.set(n.x,0,n.z)}
+  $('#timer').classList.toggle('hide',!on);$('#pick').classList.add('hide')}
+function aisleX(x){return[2.1,6,10,13.9].reduce((a,b)=>Math.abs(b-x)<Math.abs(a-x)?b:a)}
+function npcGo(n){const other=NPCS.find(o=>o!==n);let i;do{i=(Math.random()*SPOTS.length)|0}while(i===n.spot||i===other.spot);n.spot=i;const[sx,sz,f]=SPOTS[i];
+  const lx=n.x-S3X,lz=n.z-S3Z,ax=aisleX(lx);n.face=f;
+  n.path=(Math.abs(ax-sx)<0.5||lz>-2.6&&sz>-2.6)?[[sx,sz]]:[[ax,lz],[ax,-2],[sx,-2],[sx,sz]];n.path=n.path.map(([x,z])=>[S3X+x,S3Z+z])}
+function updNPC(n,dt){const h=n.h;let moving=false;
+  if(n.grab>0){n.grab-=dt;n.ph+=dt;pose(h,{});h.root.rotation.y=n.face;const r=Math.sin(n.ph*5);h.armR.rotation.x=-1.25+r*0.35;h.armL.rotation.x=-1.0-r*0.3;h.torso.rotation.y=Math.sin(n.ph*2.5)*0.25;h.head.rotation.x=0.15;if(n.grab<=0)n.wait=0.3+Math.random()*0.5}
+  else if(n.path.length){const[tx,tz]=n.path[0];const dx=tx-n.x,dz=tz-n.z,d=Math.hypot(dx,dz);
+    const near=Math.hypot(P.x-n.x,P.z-n.z);const sp=near<1.5?1.4:2.6;
+    if(d<0.12){n.path.shift();n.stuck=0;if(!n.path.length)n.grab=2.2+Math.random()*1.6}else{n.x+=dx/d*Math.min(d,sp*dt);n.z+=dz/d*Math.min(d,sp*dt);h.root.rotation.y=Math.atan2(dx,dz);moving=true;n.spd=sp}
+    n.ph+=dt*sp*3;pose(h,{ph:n.ph,amp:0.55,lean:0.15})}
+  else{n.wait-=dt;pose(h,{});if(n.wait<=0)npcGo(n)}
+  // make way for the player: when Tae walks into them they step aside
+  const dx=n.x-P.x,dz=n.z-P.z,d=Math.hypot(dx,dz)||0.01,R0=0.78;
+  if(d<R0){const fx=-Math.sin(yaw),fz=-Math.cos(yaw);let ux=dx/d,uz=dz/d;const side=fx*uz-fz*ux>0?1:-1;ux+=-fz*side*0.8;uz+=fx*side*0.8;const ul=Math.hypot(ux,uz);
+    const push=Math.min(R0-d,dt*5)+(R0-d)*0.5;n.x+=ux/ul*push;n.z+=uz/ul*push;
+    if(bumpCd<=0&&P.moving){bumpCd=7;say([[n.who,Math.random()<0.5?'ขอโทษ ๆ หลบให้แล้ว':'เต้ ผ่านไปก่อนเลย']])}
+    if(n.grab>0&&d<0.6)n.grab=Math.min(n.grab,0.2)}
+  const o=NPCS.find(m=>m!==n),ox=n.x-o.x,oz=n.z-o.z,od=Math.hypot(ox,oz);if(od<0.6&&od>0.001){n.x+=ox/od*(0.6-od)*0.5;n.z+=oz/od*(0.6-od)*0.5}
+  const q={x:n.x,z:n.z};resolve(q,0.28);n.x=q.x;n.z=q.z;h.root.position.set(n.x,0,n.z);
+  if(moving){if(Math.hypot(n.x-n.lx,n.z-n.lz)<n.spd*dt*0.3)n.stuck=(n.stuck||0)+dt;else n.stuck=0;if(n.stuck>1.2){n.stuck=0;n.spot=-1;npcGo(n)}}n.lx=n.x;n.lz=n.z}
+function findPick(){camera.getWorldDirection(camDir);let best=null,bd=0.8;const o=camera.position;
+  for(const it of LOOT){if(it.taken)continue;const p=it.g.position,dx=p.x-o.x,dy=p.y-o.y,dz=p.z-o.z,h=Math.hypot(dx,dz);if(h>2.1)continue;const l=Math.hypot(h,dy);const dot=(dx*camDir.x+dy*camDir.y+dz*camDir.z)/l;if(dot>bd){bd=dot;best=it}}
+  return best}
+function takeItem(it){if(!it||it.taken)return;it.taken=true;it.g.visible=false;stats.loot++;sfx.pick();
+  if(it.k==='ammo'){P.res+=it.n;pop('+'+it.n+' กระสุน')}else if(it.k==='liquor'){P.mol++;pop('+1 ระเบิดขวด')}else{P.inv[it.k]++;pop('+1 '+ITEM[it.k].n)}
+  pickT=null;renderBag()}
+function updShop(dt){shopT-=dt;bumpCd-=dt;for(const n of NPCS)updNPC(n,dt);
+  const left=Math.max(0,shopT);const el=$('#timer');el.textContent='เหลือเวลา '+Math.ceil(left)+' วิ';el.classList.toggle('low',left<=10);
+  if(shopEv===0&&left<19){shopEv=1;say([['พี่ผิง','เสียงอะไรน่ะ… หน้าร้าน!']])}
+  if(shopEv===1&&left<9){shopEv=2;say([['พี่เตย','ประตูหน้าร้านจะพังแล้ว! เร็วเข้า เต้!']])}
+  if(left<20){bangT-=dt;if(bangT<=0){bangT=left<9?0.8:1.8;if(AC){burst(0.35,140,0.7,0.9,'lowpass');if(Math.random()<0.5)sfx.groan(0.3,0)}shake=Math.max(shake,0.08)}}
+  const sk=Math.max(0,bangT-(left<9?0.5:1.5))*4;shutter.position.z=S3Z-12.02+Math.sin(tNow*50)*0.02*sk;
+  pickT=findPick();for(const it of LOOT)if(!it.taken)it.g.scale.setScalar(it===pickT?1.15+Math.sin(tNow*8)*0.06:1);
+  const pk=$('#pick');if(pickT){pk.innerHTML='';const b=document.createElement('b');b.textContent=isTouch?'หยิบ':'[E] หยิบ';pk.append(b,' '+(pickT.k==='ammo'?'กล่องกระสุน ('+pickT.n+' นัด)':ITEM[pickT.k].n));pk.classList.remove('hide')}else pk.classList.add('hide');
+  const lab=pickT?'หยิบ':P.wep==='gun'?'ยิง':'แทง';if($('#bAtk').textContent!==lab)$('#bAtk').textContent=lab;
+  if(shopT<=0){closeBag();$('#pick').classList.add('hide');$('#timer').classList.add('hide');playCut(OUT,endChapter)}}
+// save point (after meeting Tey): kept in memory, and in localStorage when the page allows it
+let SAVE=null;try{SAVE=JSON.parse(localStorage.getItem('undeadNon_save')||'null')}catch(e){}
+function writeSave(){SAVE={part:3,hp:P.hp,st:P.st,ammo:P.ammo,res:P.res,mol:P.mol,inv:{...P.inv},stats:{...stats}};try{localStorage.setItem('undeadNon_save',JSON.stringify(SAVE))}catch(e){}updSaveBtns()}
+function updSaveBtns(){$('#bCont').classList.toggle('hide',!SAVE);$('#bLoad').classList.toggle('hide',!SAVE);$('#bAgain').classList.toggle('hide',!SAVE)}
+function enterShop(){startPart(3,true);writeSave();setTimeout(()=>{if(part===3)pop('บันทึกจุดเซฟแล้ว','#9fe0a0')},200)}
+function loadSave(){if(!SAVE)return start(false);initAudio();if(AC&&AC.state==='suspended')AC.resume();
+  P.inv=null;resetGame(3,false);Object.assign(P,{hp:SAVE.hp,st:SAVE.st,ammo:SAVE.ammo,res:SAVE.res,mol:SAVE.mol,inv:{...SAVE.inv}});Object.assign(stats,SAVE.stats);
+  startPart(3,true);pop('เล่นต่อจากจุดเซฟ','#9fe0a0')}
+// bag (does not pause the game)
+let bagOpen=false;
+function renderBag(){const n=Object.keys(P.inv||{}).reduce((a,k)=>a+P.inv[k],0);$('#bagN').textContent=n?String(n):'';if(!bagOpen)return;
+  const L0=$('#bagL');L0.innerHTML='';
+  const row=(c,name,sub,btn)=>{const r=document.createElement('div');r.className='bi';const sw=document.createElement('span');sw.className='sw';sw.style.background=c;const t=document.createElement('div');t.textContent=name;const sm=document.createElement('small');sm.textContent=sub;t.appendChild(sm);r.append(sw,t);if(btn)r.appendChild(btn);else r.appendChild(document.createElement('span'));L0.appendChild(r)};
+  row('#3a4a2a','กระสุนปืน',`ในปืน ${P.ammo} · สำรอง ${P.res}`);
+  if(P.mol>0)row('#8a5a2a','ระเบิดขวด ×'+P.mol,'ขว้างด้วยปุ่ม ขวด / G');
+  let any=false;for(const k of['lays','noodle','water','band','para']){const c=P.inv[k];if(!c)continue;any=true;const it=ITEM[k];const b=document.createElement('button');b.textContent=it.a;
+    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();useItem(k)});row(it.c,`${it.n} ×${c}`,it.d,b)}
+  if(!any){const e=document.createElement('div');e.className='bagE';e.textContent='ยังไม่มีของกินหรือยา';L0.appendChild(e)}}
+function useItem(k){const it=ITEM[k];if(!P.inv[k]||P.dead)return;
+  if(P.hp>=100&&!(it.st&&P.st<99)){pop('เลือดเต็มแล้ว','#ddd');return}
+  P.inv[k]--;P.hp=Math.min(100,P.hp+it.hp);if(it.st)P.st=100;pop(it.a+' '+it.n+'  +'+it.hp,'#9fe0a0');if(AC)burst(0.25,1800,0.8,0.25);renderBag()}
+function openBag(){if(state!=='play')return;bagOpen=true;$('#bag').classList.remove('hide');if(!isTouch)exitLockSoft();renderBag()}
+function closeBag(){bagOpen=false;$('#bag').classList.add('hide')}
+function toggleBag(){bagOpen?closeBag():openBag()}
+$('#bagX').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();closeBag()});
+
 /* ---------- input ---------- */
 const keys={};const isTouch=matchMedia('(pointer:coarse)').matches||('ontouchstart' in window);
-if(isTouch){$('#hint').classList.add('hide')}
+if(isTouch){$('#hint').classList.add('hide');document.body.classList.add('tch')}
 let runT=false;
 addEventListener('keydown',e=>{keys[e.code]=true;
   if(state==='cut'){if(e.code==='Enter'||e.code==='Escape'||e.code==='Space')endCut();return}
   if(state!=='play'){if(e.code==='Escape'&&state==='pause')resume();return}
+  if(e.code==='KeyI'||e.code==='Tab'){toggleBag();e.preventDefault();return}
+  if(e.code==='Escape'&&bagOpen){closeBag();return}
+  if(e.code==='KeyE'&&part===3&&pickT){takeItem(pickT);return}
   if(e.code==='KeyC'||e.code==='ControlLeft')toggleCrouch();
   if(e.code==='KeyF')toggleFlash();
   if(e.code==='KeyJ'||e.code==='Space'){attack();e.preventDefault()}
@@ -868,7 +1063,7 @@ const locked=()=>document.pointerLockElement===cv;
 function exitLock(){try{document.exitPointerLock&&document.exitPointerLock()}catch(e){}}
 let softExit=false;function exitLockSoft(){if(locked()){softExit=true;exitLock()}}
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-cv.addEventListener('mousedown',e=>{if(state!=='play'||isTouch)return;if(!locked()){try{const p=cv.requestPointerLock();p&&p.catch&&p.catch(()=>{})}catch(err){}}
+cv.addEventListener('mousedown',e=>{if(state!=='play'||isTouch)return;if(bagOpen)closeBag();if(!locked()){try{const p=cv.requestPointerLock();p&&p.catch&&p.catch(()=>{})}catch(err){}}
   if(e.button===0)attack();else if(e.button===2){setWep('gun');P.aim=true}});
 addEventListener('mouseup',e=>{if(e.button===2)P.aim=false});
 addEventListener('wheel',()=>{if(state==='play')setWep(P.wep==='gun'?'knife':'gun')},{passive:true});
@@ -890,20 +1085,21 @@ const tEnd=e=>{for(const t of e.changedTouches){if(t.identifier===joyId){joyId=n
 cv.addEventListener('touchend',tEnd);cv.addEventListener('touchcancel',tEnd);
 const tb=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(state==='play'||id==='#bPause')f()});
 tb('#bAtk',()=>attack());tb('#bSwap',()=>setWep(P.wep==='gun'?'knife':'gun'));tb('#bAim',()=>{if(P.aim){P.aim=false}else{setWep('gun');P.aim=true}$('#bAim').classList.toggle('on',P.aim)});
-tb('#bCrouch',()=>toggleCrouch());tb('#bReload',()=>startReload());tb('#bMol',()=>throwMol());tb('#bFlash',()=>toggleFlash());tb('#bRun',()=>{runT=!runT;$('#bRun').classList.toggle('on',runT);if(runT&&P.crouch)toggleCrouch()});tb('#bPause',()=>pauseGame());
+tb('#bCrouch',()=>toggleCrouch());tb('#bReload',()=>startReload());tb('#bMol',()=>throwMol());tb('#bFlash',()=>toggleFlash());tb('#bRun',()=>{runT=!runT;$('#bRun').classList.toggle('on',runT);if(runT&&P.crouch)toggleCrouch()});tb('#bPause',()=>pauseGame());tb('#bBag',()=>toggleBag());
 $('#bSkip').addEventListener('click',e=>{e.stopPropagation();endCut()});
 
 function setWep(w){if(P.wep===w||P.dead)return;P.wep=w;P.swap=0.25;if(w==='knife'){P.aim=false;$('#bAim').classList.remove('on')}$('#bAtk').textContent=w==='gun'?'ยิง':'แทง';sfx.click()}
 function toggleCrouch(){P.crouch=!P.crouch;$('#bCrouch').classList.toggle('on',P.crouch);if(P.crouch){runT=false;$('#bRun').classList.remove('on')}}
 function toggleFlash(){P.flash=!P.flash;$('#bFlash').classList.toggle('on',P.flash);sfx.click()}
-function pauseGame(){if(state!=='play')return;state='pause';exitLock();show('pause')}
+function pauseGame(){if(state!=='play')return;closeBag();state='pause';exitLock();show('pause')}
 function resume(){state='play';show(null);last=performance.now()}
-function startPart(p=1,keep=false){resetGame(p,keep);state='play';tae.root.position.y=0;tae.bottle.visible=false;tae.root.visible=false;vm.visible=true;camera.fov=72;camera.updateProjectionMatrix();setEnv(ENV.night);show(null);last=performance.now();$('#bAtk').textContent='แทง'}
+function startPart(p=1,keep=false){resetGame(p,keep);state='play';tae.root.position.y=0;tae.bottle.visible=false;tae.root.visible=false;vm.visible=true;camera.fov=72;camera.updateProjectionMatrix();setEnv(p===3?ENV.shop:ENV.night);show(null);last=performance.now();$('#bAtk').textContent='แทง';renderBag()}
 function start(cine){initAudio();if(AC&&AC.state==='suspended')AC.resume();
   if(isTouch){try{const el=document.documentElement;el.requestFullscreen&&el.requestFullscreen().catch(()=>{})}catch(e){}}
   if(cine){resetGame(1);playCut(INTRO,()=>startPart(1))}else startPart(1)}
-$('#bStart').onclick=()=>start(true);$('#bQuick').onclick=()=>start(false);$('#bResume').onclick=resume;$('#bRestart').onclick=()=>start(false);$('#bRetry').onclick=()=>startPart(part);$('#bAgain').onclick=()=>start(false);$('#bReplay').onclick=()=>start(true);
-if(isTouch)$('#ctrT').innerHTML='ถือแนวนอน · จอยซ้ายเดิน · ลากจอฝั่งขวาเพื่อหัน<br>ปุ่ม แทง/ยิง · สลับอาวุธ · เล็ง · รีโหลด · ย่อ · วิ่ง · ไฟฉาย';
+$('#bStart').onclick=()=>start(true);$('#bQuick').onclick=()=>start(false);$('#bResume').onclick=resume;$('#bRestart').onclick=()=>start(false);$('#bRetry').onclick=()=>startPart(part);$('#bAgain').onclick=()=>loadSave();$('#bNew').onclick=()=>start(false);$('#bCont').onclick=()=>loadSave();$('#bLoad').onclick=()=>loadSave();$('#bReplay').onclick=()=>start(true);
+if(isTouch)$('#ctrT').innerHTML='ถือแนวนอน · จอยซ้ายเดิน · ลากจอฝั่งขวาเพื่อหัน<br>ปุ่ม แทง/ยิง · สลับอาวุธ · เล็ง · รีโหลด · ย่อ · วิ่ง · ไฟฉาย · กระเป๋า';
+updSaveBtns();
 
 /* ---------- combat ---------- */
 const camDir=new THREE.Vector3();
@@ -915,7 +1111,7 @@ function rayZ(){camera.getWorldDirection(camDir);const o=camera.position,dx=camD
 function findTarget(range,ang){let best=null,bd=1e9;const fx=Math.sin(P.rot),fz=Math.cos(P.rot);
   for(const z of Z){if(z.dead)continue;const dx=z.x-P.x,dz=z.z-P.z,d=Math.hypot(dx,dz);if(d>range)continue;const dot=(dx*fx+dz*fz)/(d||1);
     if((dot>Math.cos(ang)||d<0.9)&&d<bd){bd=d;best=z}}return best}
-function attack(){if(P.wep==='gun')shoot();else knifeAtk()}
+function attack(){if(part===3&&pickT)return takeItem(pickT);if(P.wep==='gun')shoot();else knifeAtk()}
 function knifeAtk(){if(P.atkCd>0||P.dead)return;P.atkCd=0.5;P.atkT=0.32;sfx.knife();
   const z=findTarget(1.9,0.8);if(z)P.hitPend={z,t:0.1}}
 function applyKnife(z){if(z.dead)return;const dx=P.x-z.x,dz=P.z-z.z,d=Math.hypot(dx,dz);if(d>2.3)return;
@@ -1073,11 +1269,11 @@ function updEnv(dt){
 let last=performance.now();
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(0.05,(now-last)/1000);last=now;tNow+=dt;
   if(state==='play'||state==='dying'){
-    if(state==='play'){stats.time+=dt;updPlayer(dt);for(const t of TR)if(!t.done&&t.c()){t.done=true;t.f();if(state!=='play')break}}else updPlayer(dt);
+    if(state==='play'){stats.time+=dt;updPlayer(dt);for(const t of TR)if(!t.done&&t.c()){t.done=true;t.f();if(state!=='play')break}if(part===3&&state==='play')updShop(dt)}else updPlayer(dt);
     if(state==='play'||state==='dying'){updMols(dt);updZombies(dt);updCamera(dt);updHUD();updSub(dt)}}
   else if(state==='cut'){updCut(dt)}
   else if(state==='title'){const t=tNow*0.12;camera.position.set(Math.sin(t)*1.4,2.2+Math.sin(t*0.7)*0.2,3.2);camera.lookAt(0,1.3,-14);updZombies(0);key(0.3,1.6,1.2,0,0.3,-6,2.3,0.45)}
-  if(camera.position.x>100)updCity(dt);updEnv(dt);renderer.render(scene,camera)}
+  if(camera.position.x>100&&camera.position.x<230)updCity(dt);updEnv(dt);renderer.render(scene,camera)}
 resetGame();tae.root.visible=true;pose(tae,{});tae.root.position.set(0,0,1.5);tae.root.rotation.y=PI;camera.fov=62;camera.updateProjectionMatrix();state='title';show('title');
 requestAnimationFrame(loop);
 }
