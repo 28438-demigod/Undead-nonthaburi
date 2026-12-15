@@ -52,7 +52,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #joy{position:absolute;left:0;top:0;width:120px;height:120px;margin:-60px;border-radius:50%;background:#ffffff12;border:2px solid #ffffff30;opacity:.35}
 #joy.act{opacity:1}
 #knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#ffffff45}
-#btns{position:absolute;right:max(16px,3vw);bottom:max(14px,5vh);display:grid;grid-template-columns:repeat(3,auto);gap:10px;align-items:end;pointer-events:auto}
+#btns{position:absolute;right:max(16px,3vw);bottom:max(14px,5vh);display:grid;grid-template-columns:repeat(4,auto);gap:10px;align-items:end;pointer-events:auto}
 .tb{width:60px;height:60px;border-radius:50%;background:#000a;border:2px solid #fff6;color:#fff;font:600 14px Kanit,sans-serif;display:grid;place-items:center;padding:0;touch-action:none}
 .tb.on{background:var(--acc);color:#140f08;border-color:var(--acc)}
 .tb.big{width:80px;height:80px;font-size:17px;background:#7a1a12cc;border-color:#ff8a70}
@@ -109,6 +109,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <button class="tb" id="bFlash">ไฟฉาย</button>
     <button class="tb" id="bRun">วิ่ง</button>
     <button class="tb" id="bCrouch">ย่อ</button>
+    <button class="tb" id="bReload">รีโหลด</button>
+    <span></span>
     <button class="tb" id="bSwap">สลับ</button>
     <button class="tb" id="bAim">เล็ง</button>
     <button class="tb big" id="bAtk">แทง</button>
@@ -682,7 +684,7 @@ const tEnd=e=>{for(const t of e.changedTouches){if(t.identifier===joyId){joyId=n
 cv.addEventListener('touchend',tEnd);cv.addEventListener('touchcancel',tEnd);
 const tb=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(state==='play'||id==='#bPause')f()});
 tb('#bAtk',()=>attack());tb('#bSwap',()=>setWep(P.wep==='gun'?'knife':'gun'));tb('#bAim',()=>{if(P.aim){P.aim=false}else{setWep('gun');P.aim=true}$('#bAim').classList.toggle('on',P.aim)});
-tb('#bCrouch',()=>toggleCrouch());tb('#bFlash',()=>toggleFlash());tb('#bRun',()=>{runT=!runT;$('#bRun').classList.toggle('on',runT);if(runT&&P.crouch)toggleCrouch()});tb('#bPause',()=>pauseGame());
+tb('#bCrouch',()=>toggleCrouch());tb('#bReload',()=>startReload());tb('#bFlash',()=>toggleFlash());tb('#bRun',()=>{runT=!runT;$('#bRun').classList.toggle('on',runT);if(runT&&P.crouch)toggleCrouch()});tb('#bPause',()=>pauseGame());
 $('#bSkip').addEventListener('click',e=>{e.stopPropagation();endCut()});
 
 function setWep(w){if(P.wep===w||P.dead)return;P.wep=w;P.swap=0.25;if(w==='knife'){P.aim=false;$('#bAim').classList.remove('on')}$('#bAtk').textContent=w==='gun'?'ยิง':'แทง';sfx.click()}
@@ -695,7 +697,7 @@ function start(cine){initAudio();if(AC&&AC.state==='suspended')AC.resume();
   if(isTouch){try{const el=document.documentElement;el.requestFullscreen&&el.requestFullscreen().catch(()=>{})}catch(e){}}
   if(cine){resetGame();playCut(INTRO,startPlay)}else startPlay()}
 $('#bStart').onclick=()=>start(true);$('#bQuick').onclick=()=>start(false);$('#bResume').onclick=resume;$('#bRestart').onclick=()=>start(false);$('#bRetry').onclick=()=>start(false);$('#bAgain').onclick=()=>start(false);$('#bReplay').onclick=()=>start(true);
-if(isTouch)$('#ctrT').innerHTML='ถือแนวนอน · จอยซ้ายเดิน · ลากจอฝั่งขวาเพื่อหัน<br>ปุ่ม แทง/ยิง · สลับอาวุธ · เล็ง · ย่อ · วิ่ง · ไฟฉาย';
+if(isTouch)$('#ctrT').innerHTML='ถือแนวนอน · จอยซ้ายเดิน · ลากจอฝั่งขวาเพื่อหัน<br>ปุ่ม แทง/ยิง · สลับอาวุธ · เล็ง · รีโหลด · ย่อ · วิ่ง · ไฟฉาย';
 
 /* ---------- combat ---------- */
 const camDir=new THREE.Vector3();
@@ -718,7 +720,7 @@ function applyKnife(z){if(z.dead)return;const dx=P.x-z.x,dz=P.z-z.z,d=Math.hypot
 function killZ(z,sneak){z.dead=true;z.dt=0;z.mk.visible=false;stats.kills++;if(sneak)stats.stealth++;blood(z.x,z.z,1.1);noise(z.x,z.z,sneak?1.5:4,false)}
 function alertZ(z){if(z.dead)return;if(z.state!=='chase'&&AC){const d=Math.hypot(z.x-P.x,z.z-P.z);sfx.groan(clamp(0.5-d*0.015,0.05,0.5),0)}z.state='chase';z.sus=1;z.lx=P.x;z.lz=P.z;z.nolos=0}
 function noise(x,y,r,toPlayer=true){for(const z of Z){if(z.dead||z.state==='chase')continue;const d=Math.hypot(z.x-x,z.z-y);if(d<r){if(toPlayer){z.state='chase';z.sus=1;z.lx=P.x;z.lz=P.z;z.nolos=0}else{z.sus=Math.max(z.sus,0.6);z.state='search';z.lx=x;z.lz=y}}}}
-function startReload(){if(P.reload>0||P.res<=0||P.ammo>=7)return;P.reload=1.5;pop('รีโหลด…','#fff')}
+function startReload(){if(P.reload>0||P.dead)return;if(P.ammo>=7){pop('กระสุนเต็มแล้ว','#fff');return}if(P.res<=0){pop('ไม่มีกระสุนสำรอง','#ff6a4a');return}P.reload=1.5;pop('รีโหลด…','#fff')}
 let gunHint=false;
 function shoot(){if(P.gunCd>0||P.dead||P.reload>0||P.swap>0)return;
   if(P.ammo<=0){if(P.res>0)startReload();else{pop('กระสุนหมด!','#ff6a4a');sfx.click()}return}
@@ -761,7 +763,7 @@ function updPlayer(dt){
   // viewmodel
   const gunOn=P.wep==='gun',ads=gunOn&&P.aim;vKnife.visible=!gunOn;vGun.visible=gunOn;vmL.visible=gunOn&&ads;
   const bob=P.moving?Math.sin(P.ph)*(P.run?0.03:0.015):Math.sin(tNow*1.5)*0.004;
-  const tx=ads?0:0.24,ty=(ads?-0.215:-0.25)+bob*(ads?0.3:1)-Math.max(0,P.swap)*1.2,tz=ads?-0.36:-0.42;
+  const tx=ads?0:0.24,ty=(ads?-0.215:-0.25)+bob*(ads?0.3:1)-Math.max(0,P.swap)*1.2-(P.reload>0?Math.sin(clamp(P.reload/1.5,0,1)*PI)*0.18:0),tz=ads?-0.36:-0.42;
   const kk=Math.min(1,dt*14);vm.position.x+=(tx-vm.position.x)*kk;vm.position.y+=(ty-vm.position.y)*kk;vm.position.z+=(tz-vm.position.z)*kk;
   vm.position.x+=P.moving?Math.cos(P.ph*0.5)*0.004:0;
   vmL.position.set(-0.07,-0.04,0.02);vmL.rotation.set(0,-0.5,0);
