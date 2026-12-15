@@ -573,16 +573,42 @@ buildWall(OX+11.5,OX+24.5,OZ-22,OZ-21,'nz');
 buildWall(OX+16.5,OX+31.5,OZ-28,OZ-27,'pz');
 buildWall(OX+10.5,OX+11.5,OZ-45.5,OZ-21,'px');
 buildWall(OX+16.5,OX+17.5,OZ-38.5,OZ-28,'nx');
-buildWall(OX+16.5,OX+44,OZ-39.5,OZ-38.5,'nz');
-buildWall(OX+10.5,OX+45,OZ-45.5,OZ-44.5,'pz');
-// friend's house at the end
-C2(44,45,-44.5,-39.5);
-for(let i=0;i<9;i++)V2(0.06,1.9,0.06,mat('#2a2a2a'),44.5,0.95,-44.2+i*0.55);V2(0.1,0.1,5,mat('#2a2a2a'),44.5,1.9,-42);
-for(const z of[-44.6,-39.4])V2(0.5,2.4,0.5,'#e0d8c8',44.5,1.2,z);
-V2(10,6.5,11,'#e8dcc0',51,3.25,-42);{const rf=add(new THREE.ConeGeometry(8,2.4,4),mat('#8a2a1a'),OX+51,7.7,OZ-42);rf.rotation.y=PI/4}
-for(const[y,z]of[[1.6,-44],[1.6,-40],[4.6,-44],[4.6,-40]]){const w=add(pg(1.2,1.1),winLitM,OX+45.98,y,OZ+z);w.rotation.y=-PI/2}
-{const d=add(pg(1.2,2.2),mat('#5b3b26'),OX+45.98,1.1,OZ-42);d.rotation.y=-PI/2}
-add(new THREE.SphereGeometry(0.13,8,6),basic('#ffe0a0'),OX+44.5,2.6,OZ-45);
+buildWall(OX+16.5,OX+31,OZ-39.5,OZ-38.5,'nz');
+buildWall(OX+42,OX+50,OZ-39.5,OZ-38.5,'nz');
+buildWall(OX+10.5,OX+50,OZ-45.5,OZ-44.5,'pz');
+// fake T-junction at the end of the alley (looks like it goes on, both ways are blocked)
+buildWall(OX+55,OX+56,OZ-62,OZ-18,'nx');
+buildWall(OX+49,OX+50,OZ-38.5,OZ-18,'px');
+buildWall(OX+49,OX+50,OZ-62,OZ-45.5,'px');
+buildWall(OX+50,OX+55,OZ-63,OZ-62,'pz');buildWall(OX+50,OX+55,OZ-18,OZ-17,'nz');
+car(OX+52.5,OZ-29,PI/2+0.25,'#6a6a70',true);C2(50,55,-30.2,-27.8,false);bags(OX+51,OZ-31);
+car(OX+52.4,OZ-55,PI/2-0.2,'#8a1a1a');C2(50,55,-56.2,-53.8,false);cart(OX+54,OZ-52);
+blood(OX+52,OZ-40,1.2);bags(OX+54.2,OZ-44);
+// friend's house (north side of the last stretch): brick wall, locked gate, yard, two floors, red roof
+C2(31,42,-39.5,-38.5);C2(32,41,-34,-26);
+{const bw='#a8684a';V2(4.4,2.1,1,bw,33.2,1.05,-39);V2(4.4,2.1,1,bw,39.8,1.05,-39);V2(4.4,0.12,1.1,'#8a5a40',33.2,2.16,-39);V2(4.4,0.12,1.1,'#8a5a40',39.8,2.16,-39);
+ for(const x of[35.4,37.6])V2(0.5,2.5,0.6,'#e0d8c8',x,1.25,-39);
+ for(let i=0;i<8;i++)V2(0.06,1.9,0.06,mat('#2a2a2a'),35.75+i*0.215,0.95,-39);V2(1.8,0.08,0.08,mat('#2a2a2a'),36.5,1.9,-39);V2(1.8,0.08,0.08,mat('#2a2a2a'),36.5,0.3,-39);
+ V2(0.5,0.12,0.04,mat('#888'),36.5,1.05,-39.06);
+ F2(9,4.5,'#5a5a52',36.5,0.02,-36.25);
+ V2(0.3,2,0.3,mat('#4a3424'),33,1,-36.6);add(new THREE.SphereGeometry(1.3,7,6),mat('#2f4a2a'),OX+33,2.9,OZ-36.6);add(new THREE.SphereGeometry(0.9,7,6),mat('#3a5a30'),OX+33.8,3.6,OZ-36.2);
+ V2(9,6,8,'#e8dcc0',36.5,3,-30);V2(9.3,0.2,8.3,'#c8bca0',36.5,3.1,-30);
+ const rf=add(new THREE.ConeGeometry(6.7,2.6,4),mat('#8a2a1a'),OX+36.5,7.3,OZ-30);rf.rotation.y=PI/4;
+ const fw=(w,h,x,y,m)=>{const q=add(pg(w,h),m,OX+x,y,OZ-34.02);q.rotation.y=PI;return q};
+ fw(1.2,1.1,33.5,1.6,winLitM);fw(1.2,1.1,39.5,1.6,winLitM);fw(1.2,1.1,33.5,4.6,winLitM);fw(1.2,1.1,39.5,4.6,winLitM);
+ fw(1.2,2.2,36.5,1.1,mat('#5b3b26'));fw(1.4,2.2,36.5,4.3,winLitM);
+ V2(4,0.15,1.4,'#c8bca0',36.5,3.2,-34.7);V2(4,0.08,0.08,mat('#3a3a3a'),36.5,4.2,-35.35);
+ for(let i=0;i<11;i++)V2(0.05,1,0.05,mat('#3a3a3a'),34.6+i*0.38,3.7,-35.35);
+ add(new THREE.SphereGeometry(0.13,8,6),basic('#ffe0a0'),OX+35.4,2.65,OZ-39)}
+function makeGirl(skin,shirt,pants){
+  const g=makeHuman({skin,shirt,pants,shoe:'#d8d0c8',tw:0.33,scale:0.965});const hm=mat('#120d0b',{shininess:25});
+  add(bx(0.235,0.09,0.245),hm,0,0.18,-0.005,g.head);add(bx(0.225,0.05,0.04),hm,0,0.135,0.105,g.head);
+  for(const sx of[-1,1])add(bx(0.03,0.42,0.2),hm,sx*0.118,-0.05,-0.015,g.head);
+  add(bx(0.235,0.6,0.05),hm,0,-0.13,-0.125,g.head);
+  for(const sx of[-1,1])add(bx(0.12,0.1,0.07),mat(shirt),sx*0.068,0.37,0.115,g.torso);
+  return g}
+const tey=makeGirl('#a86c46','#e89ab4','#2a2a3a'),tFr=makeGirl('#f0d4bc','#7ab0d8','#3a3a48');
+for(const h of[tey,tFr]){scene.add(h.root);h.root.visible=false;pose(h,{})}
 // alley props
 bags(OX+28.6,OZ-19.5);jar(OX+12.3,OZ-23);bike(OX+15.6,OZ-33,0.1,true);cart(OX+24,OZ-43.5);bags(OX+33,OZ-40.3);blood(OX+20,OZ-24.5,1.4);blood(OX+14,OZ-35);
 {const c=makeHuman({skin:'#9a7050',shirt:'#3a6a9a',pants:'#3a3428',longPants:true});c.body.rotation.x=-PI/2;c.root.position.set(OX+20.5,0.12,OZ-24.4);c.root.rotation.y=1.2;scene.add(c.root);
@@ -599,11 +625,11 @@ function updCity(dt){for(const c of civs){const dx=c.tx-c.x,dz=c.tz-c.z,d=Math.h
     c.ph+=dt*c.sp*2.6;c.h.root.position.set(c.x,0,c.z);pose(c.h,{ph:c.ph,amp:0.9,lean:0.25});if(c.sp>5){c.h.armL.rotation.x=-2.6;c.h.armR.rotation.x=-2.5}}
   for(const z of szs){let b=null,bd=1e9;for(const c of civs){const d=Math.hypot(c.x-z.x,c.z-z.z);if(d<bd){bd=d;b=c}}const dx=b.x-z.x,dz=b.z-z.z;if(bd>1){z.x+=dx/bd*2.2*dt;z.z+=dz/bd*2.2*dt}z.h.root.rotation.y=Math.atan2(dx,dz);z.ph+=dt*6;z.h.root.position.set(z.x,0,z.z);pose(z.h,{ph:z.ph,amp:0.6,af:1,lean:0.35})}}
 const L2=(x,z)=>[OX+x,OZ+z];
-const SPAWNS2=[[11.5,-4.2,-1.2,'eat'],[28,-21.5,PI,'idle'],[22,-24,PI/2,'eat'],[21,-25.6,-PI/2,'idle'],[20.2,-23.3,0.3,'eat'],[19,-24.8,PI/2+0.4,'idle'],[23.6,-26,PI,'wander'],[18,-23.6,-0.5,'idle'],[14,-30,0,'wander'],[13,-34.5,PI,'idle'],[15.4,-37,PI,'idle'],[22,-42,PI/2,'wander'],[27,-41,PI/2,'idle'],[31,-43,-PI/2,'eat'],[36.5,-42,PI/2,'idle']];
+const SPAWNS2=[[11.5,-4.2,-1.2,'eat'],[28,-21.5,PI,'idle'],[22,-24,PI/2,'eat'],[21,-25.6,-PI/2,'idle'],[20.2,-23.3,0.3,'eat'],[19,-24.8,PI/2+0.4,'idle'],[23.6,-26,PI,'wander'],[18,-23.6,-0.5,'idle'],[14,-30,0,'wander'],[13,-34.5,PI,'idle'],[15.4,-37,PI,'idle'],[22,-42,PI/2,'wander'],[27,-41,PI/2,'idle'],[31,-43,-PI/2,'eat'],[46,-42.5,-PI/2,'idle'],[52.5,-37,PI,'wander']];
 const PL1=[[0,4],[0,-63],[40,-63],[40,-140]];
-const PL2=[[2,-3],[17,-3],[28,-6],[28,-24.5],[14,-24.5],[14,-42],[44,-42]].map(([x,z])=>L2(x,z));
+const PL2=[[2,-3],[17,-3],[28,-6],[28,-24.5],[14,-24.5],[14,-42],[52.5,-42]].map(([x,z])=>L2(x,z));
 const WP1=[[0,-10],[0,-24],[0,-40],[0,-55],[3,-63],[15,-63],[28,-63],[40,-65],[40,-77],[40,-90],[40,-101]];
-const WP2=[[8.2,-3],[13.6,-3],[20.8,-3],[28,-8],[28,-17],[28,-23],[21,-24.5],[14,-26],[14,-33],[14,-41],[23,-42],[32,-42],[41,-42]].map(([x,z])=>L2(x,z));
+const WP2=[[8.2,-3],[13.6,-3],[20.8,-3],[28,-8],[28,-17],[28,-23],[21,-24.5],[14,-26],[14,-33],[14,-41],[23,-42],[31,-42],[36.5,-41]].map(([x,z])=>L2(x,z));
 const fireHome=new THREE.Vector3(50,2,-136);
 
 /* ---------- molotov cocktails ---------- */
@@ -669,14 +695,14 @@ let state='title',yaw=0,pitch=0,shake=0,tNow=0,roll=0;
 const P={};const stats={};let TR=[],wpI=0;
 let WP=WP1,part=1;
 function resetGame(p=1,keep=false){
-  part=p;const am=keep?[P.ammo,P.res]:[7,7];
-  Object.assign(P,{x:0,z:1.5,rot:PI,hp:100,st:100,crouch:false,run:false,moving:false,atkT:0,atkCd:0,gunCd:0,ammo:am[0],res:am[1],reload:0,flash:true,hitPend:null,stepT:0,safe:0,dead:false,wep:'knife',aim:false,eye:1.55,ph:0,recoil:0,swap:0,mol:p===2?3:0,molCd:0,throwT:0,fireT:0});
+  part=p;const am=keep?[P.ammo,P.res]:[7,7],hp0=keep&&P.hp>0?P.hp:100,st0=keep&&P.st>0?P.st:100;
+  Object.assign(P,{x:0,z:1.5,rot:PI,hp:hp0,st:st0,crouch:false,run:false,moving:false,atkT:0,atkCd:0,gunCd:0,ammo:am[0],res:am[1],reload:0,flash:true,hitPend:null,stepT:0,safe:0,dead:false,wep:'knife',aim:false,eye:1.55,ph:0,recoil:0,swap:0,mol:p===2?3:0,molCd:0,throwT:0,fireT:0});
   if(!keep)Object.assign(stats,{kills:0,stealth:0,shots:0,heads:0,mols:0,time:0});
   roll=0;wpI=0;pitch=-0.03;clearMols();
   if(p===2){P.x=OX+2.4;P.z=OZ-3;yaw=-PI/2;WP=WP2;setNav(PL2);fireHome.set(OX+30,2,OZ+8)}else{yaw=0;WP=WP1;setNav(PL1);fireHome.set(50,2,-136)}
   fireL.position.copy(fireHome);spawnAll(p);setupTriggers(p);
   setObj(p===2?'ข้ามตึก ลงตรอก ไปบ้านเพื่อนพี่เตย':'ไปบ้านเพื่อนพี่เตย · ตามสี่เหลี่ยมนำทาง');
-  $('#fade').style.opacity=0;$('#bCrouch').classList.remove('on');$('#bRun').classList.remove('on');$('#bFlash').classList.add('on');$('#bAim').classList.remove('on');$('#bMol').classList.toggle('ghost',p!==2);runT=false;
+  $('#fade').style.opacity=0;$('#bCrouch').classList.remove('on');$('#bRun').classList.remove('on');$('#bFlash').classList.add('on');$('#bAim').classList.remove('on');$('#bMol').classList.toggle('ghost',p!==2);tey.root.visible=tFr.root.visible=false;runT=false;
   subQ=[];subT=0;$('#sub').style.opacity=0;
 }
 function setObj(t){$('#objT').textContent=t}
@@ -688,7 +714,7 @@ function setupTriggers(p){if(p===2){const lx=()=>P.x-OX,lz=()=>P.z-OZ;TR=[
   {c:()=>true,f:()=>say([['เต้','ต้องข้ามไปตึกข้าง ๆ… ใช้ไม้กระดานที่พาดไว้'],['','ระเบิดขวด: กด G (มือถือ: ปุ่ม ขวด) เพื่อขว้าง']])},
   {c:()=>lz()<-13,f:()=>say([['เต้','ข้างล่างซอมบี้เยอะเหมือนกัน… ใช้ระเบิดขวดดีกว่า'],['','ขว้างใส่กลุ่มซอมบี้ ไฟจะเผาพวกมันทั้งกลุ่ม · อย่าเดินเข้าไฟเอง']])},
   {c:()=>lx()<17&&lz()<-28,f:()=>say([['เต้','ตรงไปอีกนิด แล้วเลี้ยวขวา']])},
-  {c:()=>lz()<-39&&lx()>40,f:()=>playCut(ARRIVE,endChapter)}];return}
+  {c:()=>lz()<-39&&lx()>34.5,f:()=>playCut(ARRIVE,endChapter)}];return}
   TR=[
   {c:()=>true,f:()=>say([['เต้','ซอยรัตนาเงียบผิดปกติ… ต้องไปรับพี่เตยที่บ้านเพื่อนอีกฝั่งถนนใหญ่']])},
   {c:()=>P.z<-7,f:()=>say([['เต้','ตัวนั้นหันหลังอยู่… ย่อตัว แล้วเข้าไปข้างหลังเงียบ ๆ'],['','ย่อตัว (C) แล้วแทงจากข้างหลัง = ฆ่าทีเดียว'],['เต้','ปืนพ่อเสียงดังเกินไป ใช้เมื่อจำเป็นจริง ๆ']])},
@@ -773,8 +799,8 @@ const UP=[
     cam:k=>[OX+L(10.2,11.6,k),UPY+1.8,OZ-L(3.3,2.7,k),OX+L(14,22,k),0.6,OZ+14],
     lines:[[0.3,'เต้','…ทั้งเมืองพังหมดแล้ว'],[3,'เต้','ผู้คนวิ่งหนีกันมั่วไปหมด']]},
   {dur:5,env:'night',enter(){key(OX+20,14,OZ+4,OX+20,0,OZ+16,1.4,1)},cam:k=>[OX+L(2,34,k),11,OZ+L(-1,1,k),OX+L(10,28,k),0,OZ+15],lines:[[0.3,'','ไม่มีใครช่วยใครได้อีกแล้ว…']]},
-  {dur:6.5,env:'horde',enter(){key(OX+40,14,OZ-30,OX+51,3,OZ-42,3,0.35)},upd(k,t){pose(tae,{});tae.root.rotation.y=L(0,2.5,ease(k*2.2));if(t>2.6){tae.armR.rotation.x=-1.6;tae.armR.rotation.z=-0.1}tae.head.rotation.x=0.15},
-    cam:(k,t)=>t<2.6?[OX+L(8.6,9.4,k*2),UPY+2.3,OZ+L(1.4,0.9,k*2),OX+11,UPY+1.3,OZ-0.9]:[OX+L(12,14,k),13,OZ+L(-1,-3,k),OX+51,3,OZ-42],
+  {dur:6.5,env:'horde',enter(){key(OX+30,15,OZ-18,OX+36.5,3,OZ-30,3,0.4)},upd(k,t){pose(tae,{});tae.root.rotation.y=L(0,2.5,ease(k*2.2));if(t>2.6){tae.armR.rotation.x=-1.6;tae.armR.rotation.z=-0.1}tae.head.rotation.x=0.15},
+    cam:(k,t)=>t<2.6?[OX+L(8.6,9.4,k*2),UPY+2.3,OZ+L(1.4,0.9,k*2),OX+11,UPY+1.3,OZ-0.9]:[OX+L(12,14,k),13,OZ+L(-1,-3,k),OX+36.5,3,OZ-30],
     lines:[[0.3,'เต้','บ้านเพื่อนพี่เตย… หลังคาแดงนั่น'],[3,'เต้','ข้ามไปตึกข้าง ๆ ลงตรอกข้างล่าง ไปซ้าย แล้วเลี้ยวขวา']]},
   {dur:6.5,env:'room',enter(){tae.root.position.set(OX+1.2,UPY,OZ-4.25);tae.root.rotation.y=PI;fDoor.rotation.y=0;fLight.visible=false;fBottle.visible=true;key(OX+3,UPY+2.6,OZ-2.5,OX+1.2,UPY+0.9,OZ-5.3,1.3,0.7)},
     upd(k,t){pose(tae,{});tae.head.rotation.x=0.25;fDoor.rotation.y=L(0,1.9,ease((t-0.8)/1));fLight.visible=t>1.1;fBottle.visible=t<3.4;
@@ -785,10 +811,40 @@ const UP=[
     cam:k=>[OX+L(2.7,2.5,k),UPY+1.55,OZ-3.4,OX+1.55,UPY+1.05,OZ-4.4],
     lines:[[0.2,'','ได้ระเบิดขวด (โมโลตอฟ) 3 ลูก'],[2.1,'','กด G หรือปุ่ม “ขวด” เพื่อขว้าง · ไฟเผาซอมบี้ได้ทั้งกลุ่ม']]},
 ];
-const ARRIVE=[{dur:6.5,env:'night',enter(){tae.root.visible=true;tae.bottle.visible=false;tae.gun.visible=false;tae.knife.visible=true;tae.body.rotation.x=0;tae.root.position.set(OX+40,0,OZ-42);tae.root.rotation.y=PI/2;key(OX+40,4,OZ-40,OX+45,1,OZ-42,1.4,0.8)},
-  upd(k,t){tae.root.position.x=OX+L(40,43.6,ease(t/3));pose(tae,{ph:t*8,amp:t<3?0.5:0});if(t>3.4){tae.armR.rotation.x=-1.5+Math.abs(Math.sin(t*9))*0.3}$('#cineFade').style.opacity=k>0.86?1:0},
-  cam:k=>[OX+L(38.4,40.4,k),1.7,OZ-L(39.9,40.4,k),OX+45,1.6,OZ-42],
-  lines:[[0.3,'เต้','ถึงแล้ว… บ้านเพื่อนพี่เตย'],[3.4,'เต้','พี่เตย! เต้มาแล้ว เปิดประตูหน่อย!']]}];
+const BALY=UPY+0.28;
+function climbPos(t){// Tae climbs over the left brick wall into the yard
+  const T=[[0,34.2,-41.2,0],[0.9,34.2,-40.05,0],[2.1,34.2,-39.6,2.2],[2.9,34.2,-38.5,2.2],[3.4,34.2,-37.6,0],[4.6,35.6,-35.4,0]];
+  let i=0;while(i<T.length-2&&t>T[i+1][0])i++;const a=T[i],b=T[i+1],f=clamp((t-a[0])/(b[0]-a[0]),0,1),e=i===3?f*f:ease(f);
+  return[L(a[1],b[1],e),L(a[3],b[3],e),L(a[2],b[2],e),i]}
+const ARRIVE=[
+  {dur:5,env:'night',enter(){tae.root.visible=true;tae.bottle.visible=false;tae.gun.visible=false;tae.knife.visible=true;tae.body.rotation.x=0;tae.root.position.set(OX+31.5,0,OZ-42);tae.root.rotation.y=PI/2;
+      tey.root.visible=tFr.root.visible=false;key(OX+33,5,OZ-44,OX+36.5,2,OZ-36,1.5,0.8)},
+    upd(k,t){const f=ease(Math.min(1,t/3));tae.root.position.set(OX+L(31.5,36.6,f),0,OZ+L(-42,-40.6,f));tae.root.rotation.y=L(PI/2,PI,ease(clamp((t-2.4)/1,0,1)));pose(tae,{ph:t*8,amp:t<3?0.5:0});if(t>3.2)tae.head.rotation.x=-0.35},
+    cam:k=>[OX+L(30.2,32.2,k),1.75,OZ-L(43.4,43.2,k),OX+L(35,36.5,k),L(1.6,3.2,k),OZ-L(40,34,k)],
+    lines:[[0.3,'เต้','หลังคาแดง… บ้านหลังนี้แหละ บ้านเพื่อนพี่เตย'],[2.9,'เต้','ประตูล็อกโซ่ไว้… พี่เตยจะอยู่ในนี้ไหม']]},
+  {dur:6,env:'night',enter(){tae.root.position.set(OX+36.6,0,OZ-40.6);tae.root.rotation.y=PI;tey.root.visible=tFr.root.visible=true;
+      tey.root.position.set(OX+36.2,BALY,OZ-34.2);tey.root.rotation.y=PI;tFr.root.position.set(OX+37.4,BALY,OZ-34.2);tFr.root.rotation.y=PI+0.25;key(OX+36.4,1.6,OZ-39.5,OX+36.5,4.2,OZ-34.8,2.2,0.45)},
+    upd(k,t){const a=ease(clamp((t-0.3)/1.2,0,1)),b=ease(clamp((t-2.2)/1.2,0,1));
+      tey.root.position.z=OZ+L(-34.2,-35,a);pose(tey,{ph:t*7,amp:a<1&&a>0?0.4:0});tey.head.rotation.x=0.4;
+      if(t>1.6){tey.armR.rotation.x=-2.7+Math.sin(t*9)*0.25;tey.armR.rotation.z=0.3}if(t>3.6){tey.armL.rotation.x=-0.9;tey.armL.rotation.z=-0.3}
+      tFr.root.position.z=OZ+L(-34.2,-34.8,b);pose(tFr,{ph:t*7,amp:b<1&&b>0?0.4:0});tFr.head.rotation.x=0.35;if(t>3.4)tFr.armL.rotation.x=-0.7},
+    cam:k=>[OX+L(35.85,35.95,k),1.25,OZ-L(41.4,41.2,k),OX+36.6,L(4.2,4.35,k),OZ-34.8],
+    lines:[[0.6,'พี่เตย','เต้?! นั่นเต้ใช่ไหม!'],[2.8,'พี่เตย','มาถึงนี่เลยเหรอ! มาคนเดียวได้ยังไงเนี่ย!']]},
+  {dur:4.6,env:'night',enter(){tey.root.position.set(OX+36.8,BALY,OZ-35);tFr.root.position.set(OX+37.8,BALY,OZ-34.8);key(OX+36.4,5.5,OZ-33.5,OX+36.6,1,OZ-40.6,1.6,0.6);if(AC)sfx.groan(0.25,0.4)},
+    upd(k,t){pose(tey,{});pose(tFr,{});tey.head.rotation.x=0.55;tey.armR.rotation.x=L(-2.2,-1.1,ease(clamp(t/0.8,0,1)));tey.armR.rotation.z=0.5+Math.sin(t*7)*0.15;
+      tFr.head.rotation.x=0.4;tFr.head.rotation.y=t>2.2?-0.9:0;if(t>2.2){tFr.armR.rotation.x=-1.5;tFr.armR.rotation.z=0.9}
+      pose(tae,{});tae.head.rotation.x=-0.5;if(t>2.6)tae.head.rotation.y=0.8},
+    cam:k=>[OX+L(35.6,35.5,k),L(5.2,5.3,k),OZ-34.25,OX+36.6,L(1.2,1,k),OZ-40.6],
+    lines:[[0.2,'พี่เตย','ปีนกำแพงเข้ามาก่อน เร็ว!'],[2.4,'เพื่อนพี่เตย','ซอมบี้มาโน่นแล้ว!']]},
+  {dur:5.6,env:'night',enter(){tae.root.rotation.y=PI;key(OX+31.5,4.5,OZ-43,OX+34.5,1.5,OZ-38.5,1.6,0.75)},
+    upd(k,t){const[x,y,z,i]=climbPos(t);tae.root.position.set(OX+x,y,OZ+z);tae.root.rotation.y=i>=4?PI-0.6:PI;
+      if(i<=1){pose(tae,{ph:t*8,amp:i===0?0.45:0,lean:i===1?-0.15:0});if(i===1){tae.armL.rotation.x=tae.armR.rotation.x=-2.9+Math.sin(t*10)*0.2;tae.legL.rotation.x=-0.6*Math.max(0,Math.sin(t*6));tae.kneeL.rotation.x=1.2}}
+      else if(i===2){pose(tae,{c:0.8,lean:0.5});tae.armL.rotation.x=tae.armR.rotation.x=-0.6}
+      else if(i===3){pose(tae,{c:0.4})}else pose(tae,{ph:t*8,amp:0.5,lean:0.2});
+      pose(tey,{});tey.head.rotation.x=0.7;tey.armR.rotation.x=-1.1;tey.armR.rotation.z=0.4;
+      $('#cineFade').style.opacity=k>0.86?1:0},
+    cam:k=>[OX+L(31.4,31.8,k),L(1.9,4.3,ease(k*1.7)),OZ-L(42.6,42.2,k),tae.root.position.x,tae.root.position.y+1,tae.root.position.z],
+    lines:[[0.2,'เต้','ครับพี่!'],[3.4,'พี่เตย','เข้าบ้านมาเร็ว!']]}];
 
 /* ---------- input ---------- */
 const keys={};const isTouch=matchMedia('(pointer:coarse)').matches||('ontouchstart' in window);
