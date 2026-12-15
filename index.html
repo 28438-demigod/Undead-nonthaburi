@@ -48,6 +48,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #card{position:absolute;inset:0;background:#0b0907;display:grid;place-items:center;font-weight:800;font-size:clamp(28px,5vw,48px);color:var(--ink);z-index:1}
 #bSkip{position:absolute;right:16px;top:calc(11vh + 12px);pointer-events:auto;font:600 15px Kanit,sans-serif;color:#fff;background:#000a;border:1px solid #fff6;border-radius:4px;padding:8px 16px;min-height:44px;cursor:pointer;z-index:3}
 #cineFade{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .9s}
+#xf{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:3}
 /* touch */
 #touch{position:fixed;inset:0;pointer-events:none}
 #joy{position:absolute;left:0;top:0;width:120px;height:120px;margin:-60px;border-radius:50%;background:#ffffff12;border:2px solid #ffffff30;opacity:.35}
@@ -178,7 +179,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div class="scr hide" id="pause"><div class="mid"><h2>หยุดเกม</h2><p>ซอมบี้ยังรออยู่ในความมืด</p><button class="main" id="bResume">เล่นต่อ</button><button class="ghost hide" id="bLoad">กลับจุดเซฟ</button><button class="ghost" id="bRestart">เริ่มบทใหม่</button></div></div>
 <div class="scr hide" id="dead"><div class="mid"><h2 style="color:var(--red)">เต้ไม่รอด…</h2><p id="deadT">พี่เตยยังรออยู่ ลองอีกครั้ง</p><button class="main" id="bRetry">ลองใหม่</button></div></div>
 <div class="scr hide" id="end"><div class="mid"><h2>บทที่ 1 · ยังไม่จบ</h2><p>เต้พาพี่เตยกับพี่ผิงหนีออกทางหลังบ้าน ขับรถฝ่าซอมบี้ไปตามถนนใหญ่ เจอโจรดักปล้น แล้วได้จอนเพื่อนสนิทมาช่วยไว้… ตอนนี้ทุกคนกำลังมุ่งหน้าไปบางม่วง</p><div class="stats" id="stats"></div><p style="opacity:.7;font-size:14px">โปรดติดตามตอนต่อไป</p><button class="main" id="bAgain">เล่นต่อจากจุดเซฟ</button><button class="ghost" id="bNew">เริ่มใหม่ตั้งแต่ต้น</button><button class="ghost" id="bReplay">ดูคัทซีนตั้งแต่ต้น</button></div></div>
-<div id="cine" class="hide"><div id="card" class="hide"></div><div id="cineFade"></div><div id="cap"></div><button id="bSkip">ข้ามคัทซีน ▶▶</button></div>
+<div id="xf"></div><div id="cine" class="hide"><div id="card" class="hide"></div><div id="cineFade"></div><div id="cap"></div><button id="bSkip">ข้ามคัทซีน ▶▶</button></div>
 <div id="qte" class="hide"><div class="qb"><div id="qtT">แตะจอรัว ๆ !</div><div class="qbar"><i id="qtB"></i></div><small><span>◀ โจรแย่งได้</span><span>เต้แย่งคืน ▶</span></small></div></div>
 <div id="rot">หมุนโทรศัพท์เป็นแนวนอน<br>เพื่อเล่นเกม</div>
 
@@ -861,11 +862,13 @@ function show(id){if(id)closeBag();for(const s of['title','pause','dead','end'])
 /* ---------- cutscenes ---------- */
 let cut=null;
 const capEl=$('#cap'),cardEl=$('#card');
-function playCut(shots,onEnd){closeBag();$('#cineFade').style.opacity=0;$('#cineFade').style.background='#000';cut={shots,i:-1,t:0,onEnd,li:-1};state='cut';exitLockSoft();show(null);$('#hud').classList.add('hide');$('#touch').classList.add('hide');$('#cine').classList.remove('hide');vm.visible=false;dash.visible=false;camera.fov=45;camera.updateProjectionMatrix();nextShot()}
+function xfade(d=0.45){const e=$('#xf');if(!e)return;e.style.transition='none';e.style.opacity=1;void e.offsetWidth;e.style.transition='opacity '+d+'s ease-out';e.style.opacity=0}
+function playCut(shots,onEnd){closeBag();xfade(0.4);$('#cineFade').style.opacity=0;$('#cineFade').style.background='#000';cut={shots,i:-1,t:0,onEnd,li:-1};state='cut';exitLockSoft();show(null);$('#hud').classList.add('hide');$('#touch').classList.add('hide');$('#cine').classList.remove('hide');vm.visible=false;dash.visible=false;camera.fov=45;camera.updateProjectionMatrix();nextShot()}
 function nextShot(){const c=cut;c.i++;c.t=0;c.li=-1;capEl.textContent='';capEl.style.opacity=0;if(c.i>=c.shots.length)return endCut();const s=c.shots[c.i];setEnv(ENV[s.env||'night']);cardEl.textContent=s.card||'';cardEl.classList.toggle('hide',!s.card);s.enter&&s.enter()}
-function endCut(){const c=cut;if(!c)return;cut=null;$('#cine').classList.add('hide');cardEl.classList.add('hide');setEnv(part===3?ENV.shop:part>=6?ENV.drive:ENV.night);flashL.intensity=0;camFl.forEach(f=>f.visible=false);c.onEnd()}
+function endCut(){const c=cut;if(!c)return;cut=null;xfade(0.45);$('#cine').classList.add('hide');cardEl.classList.add('hide');setEnv(part===3?ENV.shop:part>=6?ENV.drive:ENV.night);flashL.intensity=0;camFl.forEach(f=>f.visible=false);c.onEnd()}
 function updCut(dt){const c=cut,s=c.shots[c.i];c.t+=dt;const k=Math.min(1,c.t/s.dur);s.upd&&s.upd(k,c.t,dt);
-  if(s.cam){const a=s.cam(k,c.t);camera.position.set(a[0],a[1],a[2]);camera.rotation.z=0;camera.lookAt(a[3],a[4],a[5])}
+  if(s.cam){const ke=L(k,k*k*(3-2*k),0.55),a=s.cam(ke,c.t),T=c.t+c.i*7.3,hx=Math.sin(T*0.9)*0.014+Math.sin(T*2.3)*0.005,hy=Math.sin(T*1.3+1)*0.01;
+    camera.position.set(a[0]+hx,a[1]+hy,a[2]+hx*0.6);camera.rotation.z=0;camera.lookAt(a[3]+hx*0.4,a[4]+hy*0.5,a[5])}
   let li=-1;if(s.lines)for(let j=0;j<s.lines.length;j++)if(c.t>=s.lines[j][0])li=j;
   if(li!==c.li){c.li=li;capEl.innerHTML='';if(li>=0){const[,w,t]=s.lines[li];if(w){const b=document.createElement('b');b.textContent=w;capEl.appendChild(b)}capEl.appendChild(document.createTextNode(t));capEl.style.opacity=1}}
   if(cut&&c.t>=s.dur)nextShot()}
@@ -1424,7 +1427,7 @@ function ambSetup(){ambX=DX-2;dGrp.visible=true;escCar.visible=true;escCar.posit
   escCar.wh[2].scale.set(1,0.72,1);escCar.wh[2].position.y=0.25;escCar.nail.visible=true;
   for(const r of RZ){r.on=false;r.h.root.visible=false}for(const d of dDogs)d.g.visible=false;
   for(const o of OB)if(o.on&&Math.abs(o.z-ambZ)<45){o.on=false;o.g.visible=false;if(o.fires)o.fires.forEach(f=>f.s.visible=false)}
-  spikes.visible=true;spikes.position.set(ambX,0,ambZ+16);barrel.visible=true;barrel.position.set(ambX+9.6,0,ambZ-3);fireL.position.set(ambX+9.6,1.6,ambZ-3);
+  spikes.visible=false;barrel.visible=true;barrel.position.set(ambX+9.6,0,ambZ-3);fireL.position.set(ambX+9.6,1.6,ambZ-3);
   const f=dFires[0];f.s.visible=true;f.s.position.set(ambX+9.6,1.25,ambZ-3);f.b=1.25;
   jonCar.visible=true;jonCar.position.set(ambX+6,0,ambZ-13);jonCar.rotation.y=PI+0.15;jonCar.door.rotation.y=0;tae.gun.visible=false;tae.knife.visible=false;tae.root.position.y=0}
 const jonCar=makeCar('#2a3550');jonCar.visible=false;
@@ -1459,12 +1462,15 @@ const TIRE=[
       key(...A(3.4,-3).flatMap((v,i)=>i?[3.2,v]:[v]),...A(1,1).flatMap((v,i)=>i?[1,v]:[v]),1.8,0.8)},
     upd(k,t){walkTo(tae,1.3,-0.4,1.55,1.6,ease(clamp(t/2.2,0,1)),t,7);walkTo(tey,1.4,1.4,2.9,1.0,ease(clamp((t-0.6)/2,0,1)),t,7);walkTo(tFr,1.4,0.5,2.8,2.9,ease(clamp((t-1)/2,0,1)),t,7);if(t>2.2){lookY(tae,0.86,1.35);tae.head.rotation.x=0.4}if(t>2.8){lookY(tey,0.9,1.4);lookY(tFr,0.9,1.4)}},
     cam:k=>sh2(L(4.6,4.4,k),L(-1.8,-1.5,k),1.6,1.4,1.4,1.0),
-    lines:[[0.5,'เต้','วันนี้วันซวยอะไรเนี่ย']]},
-  {dur:4.8,env:'drive',enter(){escCar.nail.visible=true;at3(tae,1.6,1.35,-PI/2);at3(tey,2.9,1.0,-1.2);at3(tFr,2.8,2.9,-2.0);key(...A(2.2,3.4).flatMap((v,i)=>i?[2.4,v]:[v]),...A(0.86,1.35).flatMap((v,i)=>i?[0.2,v]:[v]),1.6,0.6)},
-    upd(k,t){pose(tae,{c:0.85});tae.armR.rotation.x=-1.2;tae.head.rotation.x=0.45;pose(tey,{});pose(tFr,{});tey.head.rotation.x=tFr.head.rotation.x=0.4;tae.root.rotation.y=-PI/2;
-      if(t>2.4){pose(tae,{c:0.3});tae.root.rotation.y=-PI/2+L(0,2.2,ease(clamp((t-2.4)/0.8,0,1)));tae.armR.rotation.x=-1.5;tae.head.rotation.x=0.15}},
-    cam:k=>k<0.5?sh2(1.75,2.45,0.75,0.86,1.35,0.3):sh2(L(1.9,2.3,(k-0.5)*2),L(0.4,0.1,(k-0.5)*2),1.3,L(1.4,0.2,(k-0.5)*2),L(3,16,(k-0.5)*2),0.4),
-    lines:[[0.3,'เต้','มันแตกเพราะหมุดนี้หว่า!'],[2.3,'เต้','มีคนจ้องจะเล่นเรา!']]},
+    lines:[[0.5,'เต้','วันนี้วันซวยอะไรเนี่ย'],[2.6,'พี่ผิง','ยางแตกเองเหรอเต้?']]},
+  {dur:3.2,env:'drive',enter(){escCar.nail.visible=true;at3(tae,1.6,1.35,-PI/2);at3(tey,2.9,1.0,-1.2);at3(tFr,2.8,2.9,-2.0);key(...A(2.2,3.4).flatMap((v,i)=>i?[2.4,v]:[v]),...A(0.86,1.35).flatMap((v,i)=>i?[0.2,v]:[v]),1.6,0.6)},
+    upd(k,t){pose(tae,{c:0.85});tae.root.rotation.y=-PI/2;tae.armR.rotation.x=-1.2-Math.min(1,t/1.2)*0.25;tae.head.rotation.x=0.45;pose(tey,{});pose(tFr,{});tey.head.rotation.x=tFr.head.rotation.x=0.4},
+    cam:k=>sh2(L(1.85,1.7,k),L(2.6,2.3,k),L(0.85,0.7,k),0.86,1.35,0.3),
+    lines:[[0.6,'เต้','…ไม่ใช่แตกเอง มันแตกเพราะหมุดนี้หว่า!']]},
+  {dur:3.2,env:'drive',enter(){at3(tae,1.6,1.35,-PI/2);at3(tey,1.7,-1.3,0);at3(tFr,1.05,-0.55,0);key(...A(5,4).flatMap((v,i)=>i?[3,v]:[v]),...A(1.6,1.35).flatMap((v,i)=>i?[1.2,v]:[v]),1.4,0.8)},
+    upd(k,t){const u=ease(clamp(t/1.1,0,1));pose(tae,{c:0.85*(1-u)});tae.root.rotation.y=L(-PI/2,-4.42,ease(clamp((t-0.5)/1.2,0,1)));tae.armR.rotation.x=-1.2*(1-u);tae.head.rotation.x=0.45*(1-u)+Math.sin(t*2.4)*0.03;tae.head.rotation.y=t>1.8?Math.sin((t-1.8)*2.2)*0.35:0;pose(tey,{});pose(tFr,{});lookY(tey,1.6,1.35);lookY(tFr,1.6,1.35)},
+    cam:k=>sh2(L(-0.35,-0.05,k),L(2.75,2.45,k),L(1.55,1.75,k),L(2.6,9,k),L(1.2,-1,k),L(1.15,1.1,k)),
+    lines:[[1.2,'เต้','มีคนจ้องจะเล่นเรา!']]},
   {dur:3,env:'drive',enter(){at3(tae,1.9,2.4,PI/2);tae.gun.visible=true;at3(rob1,9.5,-1,-PI/2);rob1.bruise.visible=false;at3(tey,0.6,1.2,PI/2);at3(tFr,0.7,3.3,PI/2);key(...A(5,6).flatMap((v,i)=>i?[3.4,v]:[v]),...A(4,1.5).flatMap((v,i)=>i?[1,v]:[v]),1.8,0.8)},
     upd(k,t){const f=ease(clamp(t/1.9,0,1));walkTo(rob1,9.5,-1,2.65,2.4,f,t,13);pose(tae,{});tae.armR.rotation.x=t<1.7?-1.3:-0.6;pose(tey,{});pose(tFr,{});if(t>1.9){tug(tae,rob1,t,0.5,1.9,2.4,2.65,2.4);tae.gun.visible=false}},
     cam:k=>[...A(L(0.2,0.6,k),5.6).flatMap((v,i)=>i?[1.6,v]:[v]),...A(L(5,2.3,k),2).flatMap((v,i)=>i?[1.3,v]:[v])],
@@ -1910,7 +1916,9 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(0.05,(now-last)
   else if(state==='qte'){updQte(dt)}
   else if(state==='title'){const t=tNow*0.12;camera.position.set(Math.sin(t)*1.4,2.2+Math.sin(t*0.7)*0.2,3.2);camera.lookAt(0,1.3,-14);updZombies(0);key(0.3,1.6,1.2,0,0.3,-6,2.3,0.45)}
   if(camera.position.x>100&&camera.position.x<230)updCity(dt);updEnv(dt);renderer.render(scene,camera)}
-resetGame();tae.root.visible=true;pose(tae,{});tae.root.position.set(0,0,1.5);tae.root.rotation.y=PI;camera.fov=62;camera.updateProjectionMatrix();state='title';show('title');
+// compile every material once up front so props that appear later in cutscenes don't hitch the first time
+function warmShaders(){const hid=[];scene.traverse(o=>{if(!o.visible&&!o.isLight){hid.push(o);o.visible=true}});try{renderer.compile(scene,camera)}catch(e){}hid.forEach(o=>o.visible=false)}
+resetGame();tae.root.visible=true;pose(tae,{});tae.root.position.set(0,0,1.5);tae.root.rotation.y=PI;camera.fov=62;camera.updateProjectionMatrix();state='title';show('title');setTimeout(warmShaders,200);
 requestAnimationFrame(loop);
 }
 </script>
