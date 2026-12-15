@@ -1315,15 +1315,19 @@ function obPlace(kind,x,z,r){const o=OB.find(o=>!o.on&&o.kind===kind&&(kind!=='c
   if(o.g.burn){o.fires=[];for(let i=0;i<3;i++){const f=dFires[dFireI++%dFires.length];f.s.visible=true;f.s.position.set(DX+x+R(-0.6,0.6),R(1,1.8),z+R(-1.2,1.2));f.b=f.s.position.y;o.fires.push(f)}}return o}
 function poleAt(side,z,reach){const o=obPlace('pole',0,z,0);if(!o)return;const W=-z<D1?3.4:8;o.g.rotation.y=side>0?PI:0;o.g.scale.set(reach/8,1,1);o.g.position.x=DX+side*(W-reach/2);o.x=o.g.position.x;o.ex=reach/2;o.ez=0.4}
 function rzPlace(x,z){const r=RZ.find(r=>!r.on);if(!r)return;r.on=true;r.dead=false;r.fly=null;r.x=DX+x;r.z=z;r.h.root.visible=true;r.h.body.rotation.x=0;r.h.root.position.set(r.x,0,r.z);r.h.root.rotation.set(0,R(-0.4,0.4),0)}
-function genRow(z){const d=-z;if(d<45||d>D2-70)return;
-  if(d<D1){const s=Math.random()<0.5?-1:1,k=Math.random();
+// rows always leave a drivable gap: in the alley the blocked side only flips now and then (with extra room to swerve),
+// on the main road the open lane moves at most one lane per row and starts in the middle right where the alley comes out
+function genRow(z){const d=-z;DRV.gapX=0;if(d<45||d>D2-70)return;
+  if(d<D1){if(d>D1-30)return;let s=DRV.aSide||1;if(Math.random()<0.4){s=-s;DRV.gapX=9}DRV.aSide=s;const k=Math.random();
     if(k<0.42)obPlace('car',s*2.2,z,R(-0.25,0.25));else if(k<0.62)obPlace('trash',s*2.3,z,0);else if(k<0.8){const o=obPlace('bar',s*2.1,z,0);}else poleAt(s,z,3.4);
     if(Math.random()<0.6){const n=1+(Math.random()*2|0);for(let i=0;i<n;i++)rzPlace(R(-2.6,2.6),z-R(8,14))}return}
-  const lanes=[-6,-2,2,6],free=Math.random()*4|0,nb=1+(Math.random()<0.55)+(Math.random()<0.25);let used=0;
-  for(const li of[0,1,2,3].sort(()=>Math.random()-0.5)){if(li===free||used>=nb)continue;used++;const x=lanes[li],k=Math.random();
-    if(k<0.38)obPlace('car',x+R(-0.4,0.4),z,Math.random()<0.3?PI/2+R(-0.3,0.3):(Math.random()<0.25?9:R(-0.35,0.35)));
+  if(d<D1+40)return;
+  const lanes=[-6,-2,2,6];let free=DRV.freeL;if(free==null)free=Math.random()<0.5?1:2;else free=clamp(free+pick([-1,0,0,1]),0,3);DRV.freeL=free;
+  const nb=1+(Math.random()<0.55)+(Math.random()<0.25);let used=0;
+  for(const li of[0,1,2,3].sort(()=>Math.random()-0.5)){if(li===free||used>=nb)continue;used++;const near=Math.abs(li-free)===1,x=lanes[li]+(near?Math.sign(li-free)*0.7:0),k=Math.random();
+    if(k<0.38)obPlace('car',x+(near?0:R(-0.4,0.4)),z,!near&&Math.random()<0.3?PI/2+R(-0.3,0.3):(Math.random()<0.25?9:R(-0.3,0.3)));
     else if(k<0.5&&(li===1||li===2))obPlace('truck',x,z,R(-0.2,0.2));
-    else if(k<0.66&&(li===0||li===3))poleAt(x>0?1:-1,z,5);
+    else if(k<0.66&&(li===0||li===3))poleAt(x>0?1:-1,z,near?4:5);
     else if(k<0.84)obPlace('bar',x,z,R(-0.2,0.2));else obPlace('trash',x,z,0)}
   if(Math.random()<0.75){const n=1+(Math.random()*4|0);const cx=lanes[Math.random()*4|0];for(let i=0;i<n;i++)rzPlace(clamp(cx+R(-2.5,2.5),-7.2,7.2),z-R(7,13))}}
 function genSide(s,cz){const S=s?1:-1;while(DRV.bz[s]>cz-185){let z0=DRV.bz[s],len=R(6,13);const d0=-z0;if(d0<D1&&d0+len>D1)len=D1-d0;const zc=z0-len/2,d=-zc,main=d>=D1;
@@ -1332,14 +1336,14 @@ function genSide(s,cz){const S=s?1:-1;while(DRV.bz[s]>cz-185){let z0=DRV.bz[s],l
     const fx=DX+S*(inner-0.02);for(const[w,y,o]of[[b.w,Math.min(h-1,3.6),-len*0.22],[b.w2,Math.min(h-1,h>9?7.2:3.6),len*0.22]]){w.visible=h>4.6&&len>4;w.position.set(fx,y,zc+o);w.rotation.y=-S*PI/2}
     b.sh.visible=len>4&&Math.random()<0.45;b.sh.position.set(fx,1.2,zc);b.sh.rotation.y=-S*PI/2;
     DRV.bz[s]=z0-len}}
-function genTread(cz){while(DRV.rowZ>cz-170){genRow(DRV.rowZ);const d=-DRV.rowZ;DRV.rowZ-=d<D1?R(22,30):R(19,27)}
+function genTread(cz){while(DRV.rowZ>cz-170){genRow(DRV.rowZ);const d=-DRV.rowZ;DRV.rowZ-=(d<D1?R(24,31):R(21,28))+(DRV.gapX||0)}
   genSide(0,cz);genSide(1,cz);
   while(DRV.lampZ>cz-170){const d=-DRV.lampZ;if(d>D1+6){const g=LAMPS[lampI++%LAMPS.length],s=lampI%2?1:-1;g.visible=true;g.position.set(DX+s*8.7,0,DRV.lampZ);g.rotation.y=s>0?PI:0}DRV.lampZ-=30}
   while(DRV.dashZ>cz-170){const d=-DRV.dashZ;if(d>D1+4){for(const x of[0,-4,4]){const m=DASH[dashI++%DASH.length];m.visible=true;m.position.set(DX+x,0.02,DRV.dashZ)}}DRV.dashZ-=8}}
 function resetDrive(p){const on=p===6;dGrp.visible=p>=6;engSet(false,0);
   if(p!==6&&p!==7){dash.visible=false;return}
   if(!on)return;
-  Object.assign(DRV,{x:DX-2,z:0,cy:0,v:0,hp:100,gap:26,hitCd:0,wallCd:0,phase:0,rowZ:-45,bz:[12,12],lampZ:-D1-10,dashZ:-D1-6,end:false,steer:0,dogT:0,bark:0,warnT:0,flat:false});
+  Object.assign(DRV,{x:DX-2,z:0,cy:0,v:0,hp:100,gap:26,hitCd:0,wallCd:0,phase:0,rowZ:-45,bz:[12,12],lampZ:-D1-10,dashZ:-D1-6,end:false,steer:0,dogT:0,bark:0,warnT:0,flat:false,freeL:null,aSide:1,gapX:0});
   for(const o of OB){o.on=false;o.g.visible=false}for(const f of dFires)f.s.visible=false;for(const r of RZ){r.on=false;r.h.root.visible=false}
   for(const l of LAMPS)l.visible=false;for(const m of DASH)m.visible=false;BPi[0]=BPi[1]=0;for(const s of BP)for(const b of s){b.m.position.y=-50;b.w.visible=b.w2.visible=b.sh.visible=false}
   for(const d of dDogs)d.g.visible=false;spikes.visible=false;barrel.visible=false;
@@ -1432,7 +1436,7 @@ function ambSetup(){ambX=DX-2;dGrp.visible=true;escCar.visible=true;escCar.posit
   jonCar.visible=true;jonCar.position.set(ambX+6,0,ambZ-13);jonCar.rotation.y=PI+0.15;jonCar.door.rotation.y=0;tae.gun.visible=false;tae.knife.visible=false;tae.root.position.y=0}
 const jonCar=makeCar('#2a3550');jonCar.visible=false;
 function qOverlay(on){$('#qte').classList.toggle('hide',!on);$('#bSkip').classList.toggle('hide',on)}
-function startQte(o){state='qte';show(null);qte=Object.assign({p:0.5,t:0,step:0.075,rate:0.3,ramp:0.025},o);state='qte';$('#cine').classList.remove('hide');$('#hud').classList.add('hide');$('#touch').classList.add('hide');capEl.style.opacity=0;cardEl.classList.add('hide');$('#cineFade').style.opacity=0;
+function startQte(o){state='qte';show(null);qte=Object.assign({p:0.5,t:0,step:0.075,rate:0.3,ramp:0.025},o);if(isTouch)qte.step/=1.4;state='qte';$('#cine').classList.remove('hide');$('#hud').classList.add('hide');$('#touch').classList.add('hide');capEl.style.opacity=0;cardEl.classList.add('hide');$('#cineFade').style.opacity=0;
   $('#qtT').textContent=isTouch?'แตะจอรัว ๆ !':'กด Space หรือคลิกรัว ๆ !';qOverlay(true);setEnv(ENV.drive);camera.fov=45;camera.updateProjectionMatrix()}
 function qTap(){if(state!=='qte'||!qte)return;qte.p=Math.min(1,qte.p+qte.step);qte.hit=0.12;if(AC)burst(0.05,R(500,800),1,0.35);if(qte.p>=1)endQte(true)}
 function updQte(dt){const q=qte;if(!q)return;q.t+=dt;q.hit=Math.max(0,(q.hit||0)-dt);if(q.t>1)q.p-=dt*(q.rate+(q.t-1)*q.ramp);$('#qtB').style.width=clamp(q.p,0,1)*100+'%';
