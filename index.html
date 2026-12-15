@@ -1250,7 +1250,7 @@ const SPAWNS5=[[44.8,-15.4,0,'idle'],[46.6,-9,PI,'wander'],[43.6,-4.3,-PI/2,'eat
 const ESC_SP=[[38.2,-9.5],[66,1.2],[67,-0.8]].map(([x,z])=>L2(x,z));
 const escCar=makeCar('#9aa4ae');const CARP=[OX+45.5,OZ+0];escCar.position.set(CARP[0],0,CARP[1]);escCar.rotation.y=PI/2;escCar.door.rotation.y=1.0;C2(43.3,47.7,-1,1,false);
 const ESC={t:0,spawnT:0,trail:[],done:false,side:0,eT:0,bT:0};
-function resetEsc(p){const on=p===5;ESC.t=0;ESC.spawnT=10;ESC.trail.length=0;ESC.done=false;ESC.eT=0;ESC.bT=3;
+function resetEsc(p){wreck(false);const on=p===5;ESC.t=0;ESC.spawnT=10;ESC.trail.length=0;ESC.done=false;ESC.eT=0;ESC.bT=3;
   for(const h of crowdZ)h.root.visible=false;jon.root.visible=false;for(const r of ROBS){r.root.visible=false;r.bruise.visible=false;r.body.rotation.x=0;r.root.position.y=0}gunP.visible=false;
   escCar.visible=p===5;escCar.position.set(CARP[0],0,CARP[1]);escCar.rotation.y=PI/2;escCar.door.rotation.y=1.0;escCar.beam.visible=true;for(const w of escCar.wh){w.scale.set(1,1,1);w.position.y=0.34}escCar.nail.visible=false;
   if(p===5){NPCS[0].x=OX+33.3;NPCS[0].z=OZ-18.4;NPCS[1].x=OX+32.4;NPCS[1].z=OZ-16.9;
@@ -1273,7 +1273,7 @@ function updEsc(dt){ESC.t+=dt;bumpCd-=dt;
   if(!ESC.done&&dc<3.3){ESC.done=true;playCut(BOARD,()=>{startPart(6,true);writeSave(6)})}}
 
 /* ---------- part 6: driving out through the alley onto the main road ---------- */
-const DX=700,D1=400,D2=2050,DRV={x:0,z:0,cy:0,v:0,hp:100,gap:26,hitCd:0,wallCd:0,phase:0,rowZ:0,bz:[0,0],lampZ:0,dashZ:0,end:false,steer:0,dogT:0,bark:0,warnT:0};
+const DX=700,D1=400,D2=2050,DRV={kx:0,kz:0,yr:0,x:0,z:0,cy:0,v:0,hp:100,gap:26,hitCd:0,wallCd:0,phase:0,rowZ:0,bz:[0,0],lampZ:0,dashZ:0,end:false,steer:0,dogT:0,bark:0,warnT:0};
 const dRoadT=asph.clone();dRoadT.wrapS=dRoadT.wrapT=THREE.RepeatWrapping;dRoadT.repeat.set(4,40);dRoadT.needsUpdate=true;
 const dGrp=new THREE.Group();scene.add(dGrp);dGrp.visible=false;
 const dRoad=add(new THREE.PlaneGeometry(40,400),new THREE.MeshPhongMaterial({map:dRoadT,color:0x8a8680,shininess:8}),0,0.005,0,dGrp);dRoad.rotation.x=-PI/2;
@@ -1353,7 +1353,7 @@ function genTread(cz){while(DRV.rowZ>cz-170){genRow(DRV.rowZ);const d=-DRV.rowZ;
 function resetDrive(p){const on=p===6;dGrp.visible=p>=6;engSet(false,0);
   if(p!==6&&p!==7){dash.visible=false;return}
   if(!on)return;
-  Object.assign(DRV,{x:DX-2,z:0,cy:0,v:0,hp:100,gap:26,hitCd:0,wallCd:0,phase:0,rowZ:-45,bz:[12,12],lampZ:-D1-10,dashZ:-D1-6,end:false,steer:0,dogT:0,bark:0,warnT:0,flat:false,freeL:null,aSide:1,gapX:0});
+  Object.assign(DRV,{x:DX-2,z:0,cy:0,v:0,hp:100,gap:26,hitCd:0,wallCd:0,phase:0,rowZ:-45,bz:[12,12],lampZ:-D1-10,dashZ:-D1-6,end:false,steer:0,dogT:0,bark:0,warnT:0,flat:false,freeL:null,aSide:1,gapX:0,kx:0,kz:0,yr:0});smokeStop();wreck(false);
   for(const o of OB){o.on=false;o.g.visible=false}for(const f of dFires)f.s.visible=false;for(const r of RZ){r.on=false;r.h.root.visible=false}
   for(const l of LAMPS)l.visible=false;for(const m of DASH)m.visible=false;BPi[0]=BPi[1]=0;for(const s of BP)for(const b of s){b.m.position.y=-50;b.w.visible=b.w2.visible=b.sh.visible=false}
   for(const d of dDogs)d.g.visible=false;spikes.visible=false;barrel.visible=false;
@@ -1363,6 +1363,12 @@ function carHits(o,cx,cz,cy){const r=o.g.rotation.y,sx=o.g.scale.x,c=Math.cos(r)
   for(const[lx,lz,hw,hd]of o.parts){const X=o.g.position.x+c*lx*sx+sn*lz,Z=o.g.position.z-sn*lx*sx+c*lz,dx=X-cx,dz=Z-cz,ah=hw*sx;let sep=false;
     for(const[ax,az]of[[ux,uz],[vx,vz],[c,-sn],[sn,c]]){const ra=CW*Math.abs(ux*ax+uz*az)+CL*Math.abs(vx*ax+vz*az),rb=ah*Math.abs(c*ax-sn*az)+hd*Math.abs(sn*ax+c*az);if(Math.abs(dx*ax+dz*az)>ra+rb){sep=true;break}}
     if(!sep)return true}return false}
+// how far and which way to push the car out of an obstacle (smallest overlap axis), or null if they don't touch
+function carMTV(o,cx,cz,cy){const r=o.g.rotation.y,sx=o.g.scale.x,c=Math.cos(r),sn=Math.sin(r),ux=Math.cos(cy),uz=-Math.sin(cy),vx=Math.sin(cy),vz=Math.cos(cy);let best=null;
+  for(const[lx,lz,hw,hd]of o.parts){const X=o.g.position.x+c*lx*sx+sn*lz,Z=o.g.position.z-sn*lx*sx+c*lz,dx=X-cx,dz=Z-cz,ah=hw*sx;let m=null,sep=false;
+    for(const[ax,az]of[[ux,uz],[vx,vz],[c,-sn],[sn,c]]){const ra=CW*Math.abs(ux*ax+uz*az)+CL*Math.abs(vx*ax+vz*az),rb=ah*Math.abs(c*ax-sn*az)+hd*Math.abs(sn*ax+c*az),pd=dx*ax+dz*az,ov=ra+rb-Math.abs(pd);
+      if(ov<=0){sep=true;break}if(!m||ov<m.d){const sg=pd>0?-1:1;m={nx:ax*sg,nz:az*sg,d:ov}}}
+    if(!sep&&(!best||m.d>best.d))best=m}return best}
 let gasT=false,brkT=false;
 function updDrive(dt){const D=DRV;if(D.end)return;
   const d=-D.z,main=d>=D1,W=main?8:3.4,vmax=main?27:19;
@@ -1372,10 +1378,10 @@ function updDrive(dt){const D=DRV;if(D.end)return;
   if(D.v>vmax)D.v=Math.max(vmax,D.v-6*dt);
   D.steer+=(st-D.steer)*Math.min(1,dt*7);const tr=1.55*clamp(Math.abs(D.v)/7,0,1)*(1-0.35*Math.abs(D.v)/27)*Math.sign(D.v||1);
   D.cy-=D.steer*tr*dt;if(Math.abs(st)<0.1)D.cy*=1-Math.min(1,dt*0.08);D.cy=clamp(D.cy,-0.85,0.85);
-  const px=D.x,pz=D.z,pcy=D.cy;D.x+=-Math.sin(D.cy)*D.v*dt;D.z+=-Math.cos(D.cy)*D.v*dt;
+  D.cy+=D.yr*dt;D.yr*=Math.exp(-5*dt);D.cy=clamp(D.cy,-0.85,0.85);D.x+=-Math.sin(D.cy)*D.v*dt+D.kx*dt;D.z+=-Math.cos(D.cy)*D.v*dt+D.kz*dt;const kd=Math.exp(-4.5*dt);D.kx*=kd;D.kz*=kd;
   D.hitCd-=dt;D.wallCd-=dt;
   // walls / kerbs
-  const ext=CW*Math.cos(D.cy)+CL*Math.abs(Math.sin(D.cy)),lx=D.x-DX;if(Math.abs(lx)>W-ext){D.x=DX+Math.sign(lx)*(W-ext);if(Math.abs(D.v)>3&&D.wallCd<=0){D.wallCd=0.45;const dm=3+Math.abs(D.v)*0.35;D.hp-=dm;shake=0.25;sfx.scrape();D.v*=0.84}D.cy*=0.5}
+  const ext=CW*Math.cos(D.cy)+CL*Math.abs(Math.sin(D.cy)),lx=D.x-DX;if(Math.abs(lx)>W-ext){const sg=Math.sign(lx),vin=Math.max(0,(-Math.sin(D.cy)*D.v+D.kx)*sg);D.x=DX+sg*(W-ext);D.kx=-sg*(1.4+vin*0.75);D.yr=sg*(0.5+vin*0.18);D.cy*=0.8;if(Math.abs(D.v)>3&&D.wallCd<=0){D.wallCd=0.4;const dm=2+Math.abs(D.v)*0.22+vin*0.9;D.hp-=dm;shake=0.3;sfx.scrape();D.v*=0.88;pop('เฉี่ยวกำแพง!','#ffb04a')}}
   // obstacles
   const fx=-Math.sin(D.cy),fz=-Math.cos(D.cy),rx=Math.cos(D.cy),rz=-Math.sin(D.cy);
   for(const o of OB){if(!o.on)continue;if(o.z>D.z+30){o.on=false;o.g.visible=false;if(o.fires)o.fires.forEach(f=>f.s.visible=false);continue}
@@ -1383,7 +1389,13 @@ function updDrive(dt){const D=DRV;if(D.end)return;
     if(Math.abs(o.z-D.z)>o.ez+3||Math.abs(o.x-D.x)>o.ex+3)continue;
     if(o.kind==='trash'){if(!o.smash&&carHits(o,D.x,D.z,D.cy)){o.smash=true;const imp=Math.abs(D.v),dm=12+imp*0.8;D.hp-=dm;D.v*=0.62;shake=0.5;sfx.thud();sfx.crash();pop('ชนกองขยะ! รถพังไปเยอะ','#ff6a4a');
         o.bt=0;o.bits=o.g.children.map(m=>({m,vx:rx*R(-4,4)+fx*imp*R(0.3,0.6),vz:rz*R(-4,4)+fz*imp*R(0.3,0.6),vy:R(3,6.5),w:R(-9,9)}))}continue}
-    if(carHits(o,D.x,D.z,D.cy)){D.x=px;D.z=pz;if(carHits(o,D.x,D.z,D.cy))D.cy=pcy;const imp=Math.abs(D.v);if(imp>2.5&&D.hitCd<=0){D.hitCd=0.6;const dm=8+imp*1.25;D.hp-=dm;shake=0.6;sfx.crash();pop(dm>25?'ชนแรง! รถพังไปเยอะ':'ชน!','#ff6a4a');o.g.rotation.y+=R(-0.08,0.08)}D.v=-Math.min(3,imp*0.25)}}
+    const m=carMTV(o,D.x,D.z,D.cy);if(m){D.x+=m.nx*(m.d+0.03);D.z+=m.nz*(m.d+0.03);
+      const vx=fx*D.v+D.kx,vz=fz*D.v+D.kz,vn=vx*m.nx+vz*m.nz;
+      const tx=vx-vn*m.nx,tz=vz-vn*m.nz,imp=Math.max(0,-vn),tg=Math.hypot(tx,tz);
+      if(vn<0){const nvx=tx*0.85-0.4*vn*m.nx+m.nx*1.2,nvz=tz*0.85-0.4*vn*m.nz+m.nz*1.2;D.v=Math.max(-7,nvx*fx+nvz*fz);D.kx=nvx-fx*D.v;D.kz=nvz-fz*D.v;D.yr=-(m.nx*rx+m.nz*rz)*Math.min(1.6,0.3+imp*0.09)}
+      else{D.kx+=m.nx*1.6;D.kz+=m.nz*1.6;D.v*=0.97;D.yr=-(m.nx*rx+m.nz*rz)*0.45}
+      if(D.hitCd<=0&&(imp>1.2||tg>4)){D.hitCd=0.35;const graze=imp<tg*0.45,dm=graze?3+imp*0.9+tg*0.18:6+imp*1.3;D.hp-=dm;shake=graze?0.3:0.6;graze?sfx.scrape():sfx.crash();pop(graze?'เฉี่ยว!':dm>25?'ชนแรง! รถพังไปเยอะ':'ชน!',graze?'#ffb04a':'#ff6a4a');if(!graze)o.g.rotation.y+=R(-0.06,0.06)}}}
+  if(D.hp<35&&!smkEm)smokeFrom(()=>[D.x-Math.sin(D.cy)*2.3+Math.cos(D.cy)*R(-0.6,0.2),0.75,D.z-Math.cos(D.cy)*2.3],D.hp<18?11:5,D.hp<18,()=>[-Math.sin(D.cy)*D.v*0.8,-Math.cos(D.cy)*D.v*0.8]);
   // zombies on the road
   for(const r of RZ){if(!r.on)continue;if(r.z>D.z+30){r.on=false;r.h.root.visible=false;continue}const h=r.h;
     if(r.fly){const f=r.fly;r.x+=f.vx*dt;r.z+=f.vz*dt;f.y+=f.vy*dt;f.vy-=15*dt;f.s+=f.w*dt;if(f.y<=0.1&&f.vy<0){f.y=0.1;f.vx*=0.4;f.vz*=0.4;f.vy=0;r.dead=true;if(!f.land){f.land=true;blood(r.x,r.z,0.9)}}
@@ -1440,7 +1452,7 @@ function tug(a,b,t,p,ax,az,bx,bz){const sh=(p-0.5)*0.5,w=Math.sin(t*9)*0.06,ux=M
 function arc(o,x0,y0,z0,x1,z1,f,hgt){o.position.set(ambX+L(x0,x1,f),L(y0,0.06,f)+Math.sin(f*PI)*hgt,ambZ+L(z0,z1,f));o.rotation.x=f*12;o.rotation.z=f*5}
 function punchArm(h,k){h.armR.rotation.x=-1.55*Math.sin(clamp(k,0,1)*PI);h.torso.rotation.y=-0.4*Math.sin(clamp(k,0,1)*PI)}
 function fallBack(h,k){h.body.rotation.x=-1.45*ease(clamp(k,0,1));h.root.position.y=0.1*clamp(k,0,1)}
-function ambSetup(){ambX=DX-2;dGrp.visible=true;escCar.visible=true;escCar.position.set(ambX,0,ambZ);escCar.rotation.y=PI;escCar.door.rotation.y=0;escCar.beam.visible=true;
+function ambSetup(){wreck(false);ambX=DX-2;dGrp.visible=true;escCar.visible=true;escCar.position.set(ambX,0,ambZ);escCar.rotation.y=PI;escCar.door.rotation.y=0;escCar.beam.visible=true;
   escCar.wh[2].scale.set(1,0.72,1);escCar.wh[2].position.y=0.25;escCar.nail.visible=true;
   for(const r of RZ){r.on=false;r.h.root.visible=false}for(const d of dDogs)d.g.visible=false;
   for(const o of OB)if(o.on&&Math.abs(o.z-ambZ)<45){o.on=false;o.g.visible=false;if(o.fires)o.fires.forEach(f=>f.s.visible=false)}
@@ -1583,16 +1595,38 @@ const LEAVE=[
       for(const[h,lx,lz]of[[jon,-0.4,0.2],[tae,0.4,0.2],[tey,-0.4,-0.82],[tFr,0.4,-0.82]])seatIn(h,jonCar,lx,lz);
       for(const w of jonCar.wh)w.children[0].rotation.x-=f*0.4;engSet(true,f*6);$('#cineFade').style.opacity=k>0.85?1:0},
     cam:k=>sh2(L(1.5,2.5,k),L(-3,-5,k),1.5,6,L(-15,-30,k),1),lines:[[0.4,'','ทุกคนขึ้นรถของจอน แล้วรถก็มุ่งหน้าไปบางม่วง…']]}];
+// smoke: soft grey puffs that rise, swell and fade (from a wrecked engine)
+const smokeTex=ctex(64,64,g=>{const gr=g.createRadialGradient(32,32,2,32,32,31);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(0.5,'rgba(255,255,255,.4)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64)});
+const SMK=[];for(let i=0;i<34;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:smokeTex,color:0x6a6662,transparent:true,depthWrite:false,opacity:0}));sp.visible=false;scene.add(sp);SMK.push({sp,life:0,max:1,vx:0,vy:0,vz:0,s0:1})}
+let smkI=0,smkEm=null;
+function smokeStop(){smkEm=null;for(const p of SMK){p.life=0;p.sp.visible=false}}
+function smokeFrom(pos,rate,dark,vel){smkEm={pos,rate,acc:0,dark,vel}}
+function updSmoke(dt){if(smkEm){smkEm.acc+=dt*smkEm.rate;while(smkEm.acc>=1){smkEm.acc--;const p=SMK[smkI++%SMK.length],[x,y,z]=smkEm.pos();
+      p.sp.position.set(x+R(-0.35,0.35),y,z+R(-0.35,0.35));p.life=p.max=R(1.6,2.6);p.vx=R(-0.25,0.25);p.vz=R(-0.25,0.25);if(smkEm.vel){const v=smkEm.vel();p.vx+=v[0];p.vz+=v[1];p.life=p.max=R(0.9,1.4)}p.vy=R(1.1,1.9);p.s0=R(0.5,0.9);p.sp.visible=true;p.sp.material.color.setHex(smkEm.dark&&Math.random()<0.45?0x55504c:0xaaa49e)}}
+  for(const p of SMK){if(p.life<=0)continue;p.life-=dt;if(p.life<=0){p.sp.visible=false;continue}const a=1-p.life/p.max;
+    p.sp.position.x+=(p.vx+0.35*a)*dt;p.sp.position.y+=p.vy*dt*(1-a*0.5);p.sp.position.z+=p.vz*dt;const sc=p.s0+a*3.2;p.sp.scale.set(sc,sc,1);p.sp.material.opacity=0.82*Math.min(1,a*6)*Math.pow(1-a,0.8)}}
+// the same car after it has been smashed to bits: crumpled bonnet, pushed-in nose, hanging bumper, cracked windscreen, burst front tyre
+const WRK=new THREE.Group();escCar.add(WRK);WRK.visible=false;
+{const cb=mat('#7d868f',{shininess:20}),dk=mat('#2c3034'),bl=mat('#111');
+ let m=add(bx(0.88,0.05,1.0),cb,-0.44,1.04,1.62,WRK);m.rotation.set(-0.5,0,0.22);m=add(bx(0.88,0.05,0.9),cb,0.42,1.0,1.58,WRK);m.rotation.set(-0.32,0,-0.26);
+ m=add(bx(1.86,0.5,0.42),dk,0,0.56,2.02,WRK);m.rotation.y=0.14;
+ m=add(bx(1.7,0.16,0.12),bl,0.2,0.2,2.3,WRK);m.rotation.set(0,0.22,0.38);
+ for(const sx of[-1,1]){m=add(bx(0.07,0.42,0.95),cb,sx*0.94,0.72,1.62,WRK);m.rotation.set(0.15*sx,sx*0.3,0.12*sx);add(bx(0.4,0.2,0.06),bl,sx*0.6,0.74,2.18,WRK)}
+ const wl=basic('#cfd8de');for(let i=0;i<7;i++){m=add(bx(0.018,R(0.25,0.6),0.01),wl,R(-0.6,0.4),R(1.05,1.4),0.97,WRK);m.rotation.set(-0.45,0,R(-1.4,1.4))}
+ const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:fireTex,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:0.8}));glow.position.set(-0.2,1.05,1.75);glow.scale.set(0.9,0.6,1);WRK.add(glow);WRK.glow=glow}
+function wreck(on){WRK.visible=on;const w=escCar.wh[0];w.position.y=on?0.2:0.34;w.rotation.z=on?0.32:0;escCar.rotation.x=on?0.035:0;escCar.rotation.z=on?-0.03:0;if(!on)smokeStop()}
 const CAR_FAIL=[{dur:5.4,env:'drive',enter(){const D=DRV;escCar.visible=true;escCar.position.set(D.x,0,D.z);escCar.rotation.y=D.cy+PI;escCar.door.rotation.y=0;escCar.beam.visible=false;dash.visible=false;
+    wreck(true);const hp=new THREE.Vector3();smokeFrom(()=>{escCar.localToWorld(hp.set(R(-0.6,0.5),1.1,R(1.3,2.0)));return[hp.x,hp.y,hp.z]},16,true);
     const fx=-Math.sin(D.cy),fz=-Math.cos(D.cy);this.c=[D.x-fx*7+Math.cos(D.cy)*4,D.z-fz*7-Math.sin(D.cy)*4];
     const ring=[];for(let i=0;i<9;i++){const a=i/9*PI*2;ring.push([D.x+Math.cos(a)*R(1.5,2),D.z+Math.sin(a)*R(2.2,2.8),D.x+Math.cos(a)*9,D.z+Math.sin(a)*11])}
     RZ.forEach((r,i)=>{if(i>=ring.length){r.h.root.visible=false;return}const[x1,z1,x0,z0]=ring[i];r.on=true;r.dead=false;r.fly=null;r.h.root.visible=true;r.h.body.rotation.x=0;r.h.root.userData.q=[x0,z0,x1,z1]});
     key(D.x+3,5,D.z+3,D.x,0.5,D.z,2,0.9)},
   upd(k,t){RZ.forEach((r,i)=>{const q=r.h.root.userData.q;if(!q||!r.h.root.visible)return;const f=ease(clamp((t-i*0.12)/2,0,1));r.h.root.position.set(L(q[0],q[2],f),0,L(q[1],q[3],f));r.h.root.rotation.y=Math.atan2(DRV.x-r.h.root.position.x,DRV.z-r.h.root.position.z);
       pose(r.h,f<1?{ph:t*10+i,amp:0.8,af:1,lean:0.4}:{af:1,lean:0.6});if(f>=1){r.h.armL.rotation.x=-1.6+Math.sin(t*12+i)*0.4;r.h.armR.rotation.x=-1.6+Math.cos(t*11+i)*0.4}});
+    WRK.glow.material.opacity=0.55+Math.sin(t*23)*0.15+Math.sin(t*37)*0.1;
     if(t>2.4&&t<2.45&&AC)sfx.glass();if(t>2.8&&Math.random()<0.06&&AC)sfx.groan(0.4,R(-0.5,0.5));if(t>3.1&&t<3.15&&AC){sfx.ugh()}
     $('#cineFade').style.background='#3a0000';$('#cineFade').style.opacity=k>0.75?1:0},
-  cam:k=>{const D=DRV;return[D.x+Math.cos(k*1.2)*7,L(3.2,4.4,k),D.z+Math.sin(k*1.2)*7,D.x,0.8,D.z]},lines:[[0.3,'พี่ผิง','รถไปต่อไม่ไหวแล้ว!'],[2.4,'พี่เตย','ซอมบี้มากันเต็มเลย!']]}];
+  cam:k=>{const D=DRV,fx=-Math.sin(D.cy),fz=-Math.cos(D.cy),a=L(-0.55,0.5,k),rr=L(5.2,6.4,k),W=-D.z<D1?3.4:8;let x=D.x+fx*rr*Math.cos(a)+fz*rr*Math.sin(a);x=clamp(x,DX-W+0.5,DX+W-0.5);return[x,L(2.6,3.8,k),D.z+fz*rr*Math.cos(a)-fx*rr*Math.sin(a),D.x+fx*0.8,0.7,D.z+fz*0.8]},lines:[[0.3,'พี่ผิง','รถไปต่อไม่ไหวแล้ว!'],[2.4,'พี่เตย','ซอมบี้มากันเต็มเลย!']]}];
 // night: the house goes dark, the horde grows, Tae spots the abandoned car
 const crackG=new THREE.Group();FS[0].pl.add(crackG);for(let i=0;i<7;i++){const c=add(bx(0.025,R(0.35,0.6),0.012),basic('#1a120a'),-1.0+i*0.33+R(-0.05,0.05),R(1.1,2.4),0.035,crackG);c.rotation.z=R(-0.6,0.6)}crackG.visible=false;
 const backDoor=add(pg(1.1,2.1),mat('#5b3b26'),OX+36.5,1.05,OZ-25.98);
@@ -1932,6 +1966,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(0.05,(now-last)
   else if(state==='cut'){if(cut)updCut(dt)}
   else if(state==='qte'){updQte(dt)}
   else if(state==='title'){const t=tNow*0.12;camera.position.set(Math.sin(t)*1.4,2.2+Math.sin(t*0.7)*0.2,3.2);camera.lookAt(0,1.3,-14);updZombies(0);key(0.3,1.6,1.2,0,0.3,-6,2.3,0.45)}
+  if(state==='play'||state==='cut'||state==='dying')updSmoke(dt);
   if(camera.position.x>100&&camera.position.x<230)updCity(dt);updEnv(dt);renderer.render(scene,camera)}
 // compile every material once up front so props that appear later in cutscenes don't hitch the first time
 function warmShaders(){const hid=[];scene.traverse(o=>{if(!o.visible&&!o.isLight){hid.push(o);o.visible=true}});try{renderer.compile(scene,camera)}catch(e){}hid.forEach(o=>o.visible=false)}
