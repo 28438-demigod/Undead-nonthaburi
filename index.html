@@ -1274,7 +1274,7 @@ const DX=700,D1=400,D2=2050,DRV={x:0,z:0,cy:0,v:0,hp:100,gap:26,hitCd:0,wallCd:0
 const dRoadT=asph.clone();dRoadT.wrapS=dRoadT.wrapT=THREE.RepeatWrapping;dRoadT.repeat.set(4,40);dRoadT.needsUpdate=true;
 const dGrp=new THREE.Group();scene.add(dGrp);dGrp.visible=false;
 const dRoad=add(new THREE.PlaneGeometry(40,400),new THREE.MeshPhongMaterial({map:dRoadT,color:0x8a8680,shininess:8}),0,0.005,0,dGrp);dRoad.rotation.x=-PI/2;
-const dSide=[-1,1].map(s=>{const g=new THREE.Group();dGrp.add(g);add(bx(3.5,0.16,400),mat('#7a766c'),s*9.75,0.08,0,g);add(bx(0.35,0.55,400),mat('#a8a49a'),s*8.18,0.27,0,g);return g});
+const dSide=[-1,1].map(s=>{const g=new THREE.Group();g.position.x=DX;dGrp.add(g);add(bx(3.5,0.16,400),mat('#7a766c'),s*9.75,0.08,0,g);add(bx(0.35,0.55,400),mat('#a8a49a'),s*8.18,0.27,0,g);return g});
 const BP=[[],[]];for(const s of[0,1])for(let i=0;i<28;i++){const m=add(bx(1,1,1),wallMat(pick(PAL)),DX,-50,0,dGrp);const w=add(pg(1.1,1),rnd()<0.35?winLitM:winDarkM,0,0,0,dGrp);const w2=add(pg(1.1,1),rnd()<0.25?winLitM:winDarkM,0,0,0,dGrp);const sh=add(pg(3,2.4),shutM,0,0,0,dGrp);BP[s].push({m,w,w2,sh})}
 const BPi=[0,0];
 const LAMPS=[];for(let i=0;i<10;i++){const g=new THREE.Group();dGrp.add(g);add(new THREE.CylinderGeometry(0.1,0.14,7,6),mat('#8a8a86'),0,3.5,0,g);add(bx(1.6,0.1,0.12),mat('#8a8a86'),0.75,6.95,0,g);add(bx(0.5,0.12,0.3),basic(i%3?'#ffe0a0':'#4a4a40'),1.45,6.85,0,g);g.visible=false;LAMPS.push(g)}
@@ -1282,16 +1282,17 @@ const DASH=[];for(let i=0;i<81;i++){const y=i%3===0;const m=add(pg(y?0.16:0.16,y
 let dashI=0,lampI=0;
 // obstacles: wrecked cars, trucks, fallen poles, barriers, rubbish heaps
 const OB=[];
-function obAdd(kind,g,hw,hd){g.visible=false;dGrp.add(g);OB.push({kind,g,hw,hd,on:false})}
+// parts: local boxes [x,z,halfW,halfD] that match what you see (the pole only where it is low enough to hit the car)
+function obAdd(kind,g,hw,hd,parts){g.visible=false;dGrp.add(g);OB.push({kind,g,hw,hd,on:false,parts:parts||[[0,0,hw,hd]]})}
 for(let i=0;i<12;i++){const g=new THREE.Group(),burnt=i>=9,c=burnt?'#1a1612':pick(['#6a6a70','#8a1a1a','#2a4a6a','#c8c8c0','#3a5a3a','#7a6a50']);add(bx(1.8,0.7,4.2),mat(c,{shininess:burnt?2:40}),0,0.6,0,g);add(bx(1.6,0.6,2.2),mat(burnt?'#0d0b09':'#151c24',{shininess:60}),0,1.2,-0.2,g);
   const wg=new THREE.CylinderGeometry(0.34,0.34,0.25,10);for(const sx of[-0.85,0.85])for(const sz of[-1.3,1.3])add(wg,mat('#111'),sx,0.34,sz,g).rotation.z=PI/2;
   if(!burnt){for(const sx of[-0.62,0.62]){add(bx(0.3,0.15,0.04),basic(i%3===0?'#ffeecc':'#8a8478'),sx,0.72,2.11,g);add(bx(0.14,0.1,0.05),basic('#ff9a20'),sx*1.3,0.72,2.1,g)}}
-  if(burnt)g.burn=true;obAdd('car',g,0.95,2.15)}
-for(let i=0;i<3;i++){const g=new THREE.Group();add(bx(2.3,1.4,2),mat('#3d4a5a'),0,1.3,2.4,g);add(bx(2.4,2.2,5),mat('#c8c4b8'),0,1.65,-1.1,g);const wg=new THREE.CylinderGeometry(0.45,0.45,0.3,10);for(const sx of[-1.1,1.1])for(const sz of[-2.6,-0.6,2.4])add(wg,mat('#111'),sx,0.45,sz,g).rotation.z=PI/2;for(const sx of[-0.85,0.85]){add(bx(0.3,0.18,0.04),basic('#ffeecc'),sx,1.0,3.42,g);add(bx(0.14,0.12,0.05),basic('#ff9a20'),sx*1.3,1.0,3.41,g)}obAdd('truck',g,1.25,3.6)}
+  if(burnt)g.burn=true;obAdd('car',g,0.95,2.15,[[0,0,0.93,2.1]])}
+for(let i=0;i<3;i++){const g=new THREE.Group();add(bx(2.3,1.4,2),mat('#3d4a5a'),0,1.3,2.4,g);add(bx(2.4,2.2,5),mat('#c8c4b8'),0,1.65,-1.1,g);const wg=new THREE.CylinderGeometry(0.45,0.45,0.3,10);for(const sx of[-1.1,1.1])for(const sz of[-2.6,-0.6,2.4])add(wg,mat('#111'),sx,0.45,sz,g).rotation.z=PI/2;for(const sx of[-0.85,0.85]){add(bx(0.3,0.18,0.04),basic('#ffeecc'),sx,1.0,3.42,g);add(bx(0.14,0.12,0.05),basic('#ff9a20'),sx*1.3,1.0,3.41,g)}obAdd('truck',g,1.25,3.6,[[0,2.4,1.15,1.0],[0,-1.1,1.22,2.5]])}
 for(let i=0;i<6;i++){const g=new THREE.Group();const p=add(new THREE.CylinderGeometry(0.13,0.18,8.5,7),mat('#8a8a86'),0,0,0,g);p.rotation.z=1.25;p.position.set(0,1.6,0);
-  const w1=add(bx(0.03,0.03,7),mat('#111'),0,2.9,0,g);w1.rotation.y=0.5;add(bx(0.5,2.9,0.5),mat('#7a7a76'),-4,1.45,0,g);for(const x of[-1.5,0.5,2.5])add(bx(0.32,0.32,0.32),basic('#e8c020'),x,1.6-x*0.31,0,g);obAdd('pole',g,4,0.45)}
-for(let i=0;i<7;i++){const g=new THREE.Group();for(let j=0;j<2;j++){add(bx(1.15,0.8,0.55),mat(j?'#d8d4c8':'#c8c4b8'),-0.6+j*1.2,0.4,0,g);add(bx(1.17,0.14,0.57),basic(j?'#b02a1a':'#e8e4d8'),-0.6+j*1.2,0.6,0,g)}obAdd('bar',g,1.2,0.3)}
-for(let i=0;i<6;i++){const g=new THREE.Group();for(let j=0;j<5;j++){const s=add(new THREE.SphereGeometry(R(0.35,0.5),7,6),mat(j%2?'#2a2a30':'#3a4a3a',{shininess:40}),R(-0.6,0.6),0.3,R(-0.6,0.6),g);s.scale.y=0.75}add(bx(0.7,0.5,0.6),mat('#7a5a3a'),0.4,0.25,-0.5,g);add(bx(0.6,0.4,0.5),mat('#3a5a8a'),-0.5,0.2,0.6,g);obAdd('trash',g,0.95,0.95)}
+  const w1=add(bx(0.03,0.03,7),mat('#111'),0,2.9,0,g);w1.rotation.y=0.5;add(bx(0.5,2.9,0.5),mat('#7a7a76'),-4,1.45,0,g);for(const x of[-1.5,0.5,2.5])add(bx(0.32,0.32,0.32),basic('#e8c020'),x,1.6-x*0.31,0,g);obAdd('pole',g,4,0.45,[[2.12,0,1.92,0.16],[-4,0,0.25,0.25]])}
+for(let i=0;i<7;i++){const g=new THREE.Group();for(let j=0;j<2;j++){add(bx(1.15,0.8,0.55),mat(j?'#d8d4c8':'#c8c4b8'),-0.6+j*1.2,0.4,0,g);add(bx(1.17,0.14,0.57),basic(j?'#b02a1a':'#e8e4d8'),-0.6+j*1.2,0.6,0,g)}obAdd('bar',g,1.2,0.3,[[0,0,1.17,0.28]])}
+for(let i=0;i<6;i++){const g=new THREE.Group();for(let j=0;j<5;j++){const s=add(new THREE.SphereGeometry(R(0.35,0.5),7,6),mat(j%2?'#2a2a30':'#3a4a3a',{shininess:40}),R(-0.6,0.6),0.3,R(-0.6,0.6),g);s.scale.y=0.75}add(bx(0.7,0.5,0.6),mat('#7a5a3a'),0.4,0.25,-0.5,g);add(bx(0.6,0.4,0.5),mat('#3a5a8a'),-0.5,0.2,0.6,g);obAdd('trash',g,0.95,0.95,[[0,0,0.85,0.85]])}
 const dFires=[];for(let i=0;i<9;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:fireTex,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));s.visible=false;dGrp.add(s);dFires.push({s,ph:R(0,6)})}
 let dFireI=0;
 const RZ=[];for(let i=0;i<14;i++){const h=makeZombie();dGrp.add(h.root);h.root.visible=false;RZ.push({h,on:false,x:0,z:0,fly:null,dead:false,ph:R(0,6),sp:R(0.5,1.1)})}
@@ -1340,7 +1341,11 @@ function resetDrive(p){const on=p===6;dGrp.visible=p>=6;engSet(false,0);
   for(const l of LAMPS)l.visible=false;for(const m of DASH)m.visible=false;BPi[0]=BPi[1]=0;for(const s of BP)for(const b of s){b.m.position.y=-50;b.w.visible=b.w2.visible=b.sh.visible=false}
   for(const d of dDogs)d.g.visible=false;spikes.visible=false;barrel.visible=false;
   genTread(0);tae.root.visible=tey.root.visible=tFr.root.visible=false;escCar.visible=false}
-const cpts=[[0.88,2.1],[-0.88,2.1],[0,2.2],[0.95,0],[-0.95,0],[0.88,-2.1],[-0.88,-2.1]];
+const CW=0.88,CL=2.12;// the player's car body: 1.8 x 4.3
+function carHits(o,cx,cz,cy){const r=o.g.rotation.y,sx=o.g.scale.x,c=Math.cos(r),sn=Math.sin(r),ux=Math.cos(cy),uz=-Math.sin(cy),vx=Math.sin(cy),vz=Math.cos(cy);
+  for(const[lx,lz,hw,hd]of o.parts){const X=o.g.position.x+c*lx*sx+sn*lz,Z=o.g.position.z-sn*lx*sx+c*lz,dx=X-cx,dz=Z-cz,ah=hw*sx;let sep=false;
+    for(const[ax,az]of[[ux,uz],[vx,vz],[c,-sn],[sn,c]]){const ra=CW*Math.abs(ux*ax+uz*az)+CL*Math.abs(vx*ax+vz*az),rb=ah*Math.abs(c*ax-sn*az)+hd*Math.abs(sn*ax+c*az);if(Math.abs(dx*ax+dz*az)>ra+rb){sep=true;break}}
+    if(!sep)return true}return false}
 let gasT=false,brkT=false;
 function updDrive(dt){const D=DRV;if(D.end)return;
   const d=-D.z,main=d>=D1,W=main?8:3.4,vmax=main?27:19;
@@ -1350,16 +1355,15 @@ function updDrive(dt){const D=DRV;if(D.end)return;
   if(D.v>vmax)D.v=Math.max(vmax,D.v-6*dt);
   D.steer+=(st-D.steer)*Math.min(1,dt*7);const tr=1.55*clamp(Math.abs(D.v)/7,0,1)*(1-0.35*Math.abs(D.v)/27)*Math.sign(D.v||1);
   D.cy-=D.steer*tr*dt;if(Math.abs(st)<0.1)D.cy*=1-Math.min(1,dt*1.1);D.cy=clamp(D.cy,-0.85,0.85);
-  const px=D.x,pz=D.z;D.x+=-Math.sin(D.cy)*D.v*dt;D.z+=-Math.cos(D.cy)*D.v*dt;
+  const px=D.x,pz=D.z,pcy=D.cy;D.x+=-Math.sin(D.cy)*D.v*dt;D.z+=-Math.cos(D.cy)*D.v*dt;
   D.hitCd-=dt;D.wallCd-=dt;
   // walls / kerbs
-  const ext=0.95+2.1*Math.abs(Math.sin(D.cy)),lx=D.x-DX;if(Math.abs(lx)>W-ext){D.x=DX+Math.sign(lx)*(W-ext);if(Math.abs(D.v)>3&&D.wallCd<=0){D.wallCd=0.45;const dm=3+Math.abs(D.v)*0.35;D.hp-=dm;shake=0.25;sfx.scrape();D.v*=0.84}D.cy*=0.5}
+  const ext=CW*Math.cos(D.cy)+CL*Math.abs(Math.sin(D.cy)),lx=D.x-DX;if(Math.abs(lx)>W-ext){D.x=DX+Math.sign(lx)*(W-ext);if(Math.abs(D.v)>3&&D.wallCd<=0){D.wallCd=0.45;const dm=3+Math.abs(D.v)*0.35;D.hp-=dm;shake=0.25;sfx.scrape();D.v*=0.84}D.cy*=0.5}
   // obstacles
   const fx=-Math.sin(D.cy),fz=-Math.cos(D.cy),rx=Math.cos(D.cy),rz=-Math.sin(D.cy);
   for(const o of OB){if(!o.on)continue;if(o.z>D.z+30){o.on=false;o.g.visible=false;if(o.fires)o.fires.forEach(f=>f.s.visible=false);continue}
     if(Math.abs(o.z-D.z)>o.ez+3||Math.abs(o.x-D.x)>o.ex+3)continue;
-    let hit=false;for(const[a,b]of cpts){const wx=D.x+rx*a+fx*b,wz=D.z+rz*a+fz*b;if(Math.abs(wx-o.x)<o.ex&&Math.abs(wz-o.z)<o.ez){hit=true;break}}
-    if(hit){D.x=px;D.z=pz;const imp=Math.abs(D.v);if(imp>2.5&&D.hitCd<=0){D.hitCd=0.6;const dm=8+imp*1.25;D.hp-=dm;shake=0.6;sfx.crash();pop(dm>25?'ชนแรง! รถพังไปเยอะ':'ชน!','#ff6a4a');o.g.rotation.y+=R(-0.08,0.08)}D.v=-Math.min(3,imp*0.25)}}
+    if(carHits(o,D.x,D.z,D.cy)){D.x=px;D.z=pz;if(carHits(o,D.x,D.z,D.cy))D.cy=pcy;const imp=Math.abs(D.v);if(imp>2.5&&D.hitCd<=0){D.hitCd=0.6;const dm=8+imp*1.25;D.hp-=dm;shake=0.6;sfx.crash();pop(dm>25?'ชนแรง! รถพังไปเยอะ':'ชน!','#ff6a4a');o.g.rotation.y+=R(-0.08,0.08)}D.v=-Math.min(3,imp*0.25)}}
   // zombies on the road
   for(const r of RZ){if(!r.on)continue;if(r.z>D.z+30){r.on=false;r.h.root.visible=false;continue}const h=r.h;
     if(r.fly){const f=r.fly;r.x+=f.vx*dt;r.z+=f.vz*dt;f.y+=f.vy*dt;f.vy-=15*dt;f.s+=f.w*dt;if(f.y<=0.1&&f.vy<0){f.y=0.1;f.vx*=0.4;f.vz*=0.4;f.vy=0;r.dead=true;if(!f.land){f.land=true;blood(r.x,r.z,0.9)}}
