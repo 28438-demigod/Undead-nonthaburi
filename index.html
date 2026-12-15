@@ -66,8 +66,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 body.tch #obj{top:54px;padding:4px 14px}body.tch #obj small{display:none}
 #timer{position:absolute;top:76px;left:14px;font-weight:800;font-size:22px;background:#000b;padding:2px 16px;border-radius:6px;color:var(--ink);text-shadow:0 2px 6px #000}
 #timer.low{color:#ff5a45;animation:tpl .5s ease-in-out infinite alternate}@keyframes tpl{to{transform:scale(1.08)}}
-#pick{position:absolute;left:50%;top:calc(50% + 34px);transform:translateX(-50%);background:#000c;border:1px solid var(--acc);padding:4px 14px;border-radius:6px;font-size:16px;white-space:nowrap}
-#pick b{color:var(--acc)}
+#pick{position:absolute;left:50%;top:calc(50% + 30px);transform:translateX(-50%);font-size:16px;white-space:nowrap;text-shadow:0 1px 4px #000,0 0 8px #000;opacity:.95}
+#pick b{color:var(--acc);font-weight:600}
 #bag{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,62vw);max-height:78vh;overflow:auto;background:#14110ef2;border:1px solid #e8a33a88;border-radius:10px;padding:12px 14px;pointer-events:auto;box-shadow:0 10px 40px #000c;z-index:5}
 .bagH{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.bagH b{font-size:20px;color:var(--acc)}
 #bagX{font:600 15px Kanit,sans-serif;color:#fff;background:#0008;border:1px solid #fff5;border-radius:6px;padding:6px 14px;min-height:40px}
@@ -166,7 +166,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 <div class="scr hide" id="pause"><div class="mid"><h2>หยุดเกม</h2><p>ซอมบี้ยังรออยู่ในความมืด</p><button class="main" id="bResume">เล่นต่อ</button><button class="ghost hide" id="bLoad">กลับจุดเซฟ</button><button class="ghost" id="bRestart">เริ่มบทใหม่</button></div></div>
 <div class="scr hide" id="dead"><div class="mid"><h2 style="color:var(--red)">เต้ไม่รอด…</h2><p id="deadT">พี่เตยยังรออยู่ ลองอีกครั้ง</p><button class="main" id="bRetry">ลองใหม่</button></div></div>
-<div class="scr hide" id="end"><div class="mid"><h2>บทที่ 1 · ยังไม่จบ</h2><p>เต้เจอพี่เตยกับพี่ผิงแล้ว ทั้งสามคนโกยของจากร้านขายของชำแล้วหนีออกทางหลังร้าน ก่อนซอมบี้จะพังเข้ามา…</p><div class="stats" id="stats"></div><p style="opacity:.7;font-size:14px">โปรดติดตามตอนต่อไป</p><button class="main" id="bAgain">เล่นต่อจากจุดเซฟ</button><button class="ghost" id="bNew">เริ่มใหม่ตั้งแต่ต้น</button><button class="ghost" id="bReplay">ดูคัทซีนตั้งแต่ต้น</button></div></div>
+<div class="scr hide" id="end"><div class="mid"><h2>บทที่ 1 · ยังไม่จบ</h2><p>เต้เจอพี่เตยกับพี่ผิง โกยเสบียงจากร้านขายของชำ แล้วช่วยกันเสริมรั้วรอบบ้านได้ทันก่อนซอมบี้มาถึง…</p><div class="stats" id="stats"></div><p style="opacity:.7;font-size:14px">โปรดติดตามตอนต่อไป</p><button class="main" id="bAgain">เล่นต่อจากจุดเซฟ</button><button class="ghost" id="bNew">เริ่มใหม่ตั้งแต่ต้น</button><button class="ghost" id="bReplay">ดูคัทซีนตั้งแต่ต้น</button></div></div>
 <div id="cine" class="hide"><div id="card" class="hide"></div><div id="cineFade"></div><div id="cap"></div><button id="bSkip">ข้ามคัทซีน ▶▶</button></div>
 <div id="rot">หมุนโทรศัพท์เป็นแนวนอน<br>เพื่อเล่นเกม</div>
 
@@ -308,7 +308,7 @@ function makeSigns(){if(signsMade)return;signsMade=true;
   sign('ซอยรัตนา 1\nทะลุ ถ.ติวานนท์',1.8,0.9,'#1f5fa8','#fff',43.95,2.6,-72,-PI/2,30);
   sign('บ้านว่าง ให้เช่า\nโทร 08x-xxx-xxxx',2,1,'#ffffff','#c21f1f',37.05,2.2,-108,PI/2,30);
   sign('ถ.ติวานนท์',2.2,0.6,'#1a7a3a','#fff',43.95,3.2,-125,-PI/2,40);
-  sign('ร้านขายของชำ',4.4,0.9,'#c23a2a','#ffe9a0',OX+45.5,3.3,OZ-40.62,PI,44);
+  sign('ร้านขายของชำ',4.4,0.9,'#c23a2a','#ffe9a0',OX+25.5,3.3,OZ-40.62,PI,44);
   sign('ร้านขายของชำ',3,0.6,'#c23a2a','#ffe9a0',S3X+8,2.6,S3Z-0.36,PI,40);
 }
 document.fonts&&document.fonts.ready.then(makeSigns);setTimeout(makeSigns,2500);
@@ -421,6 +421,7 @@ const flash=new THREE.SpotLight(0xfff0d0,2.3,24,0.42,0.55,1.3);scene.add(flash);
 scene.add(camera);
 const vm=new THREE.Group();camera.add(vm);vm.visible=false;
 const vmArm=new THREE.Group();vm.add(vmArm);
+const vPlank=new THREE.Group();vm.add(vPlank);add(bx(1.3,0.05,0.26),mat('#b08a5a'),0,0,0,vPlank);add(bx(0.09,0.09,0.11),mat('#a0643c'),-0.32,0.04,0.02,vPlank);add(bx(0.09,0.09,0.11),mat('#a0643c'),0.32,0.04,0.02,vPlank);vPlank.position.set(0,-0.3,-0.55);vPlank.rotation.set(0.1,0.12,0.06);vPlank.visible=false;
 add(bx(0.11,0.11,0.26),mat('#e7e3f3'),0,-0.02,0.28,vmArm);
 add(bx(0.075,0.075,0.34),mat('#a0643c'),0,0,0.02,vmArm);
 add(bx(0.09,0.1,0.11),mat('#a0643c'),0,0,-0.18,vmArm);
@@ -451,7 +452,7 @@ function spawnZ(x,z,rot,state,horde){
   const o={h,mk,x,z,rot,state,hx:x,hz:z,hp:100,sus:0,lx:x,lz:z,atk:0,atkA:0,stag:0,kx:0,kz:0,ph:R(0,6),los:false,losT:R(0,0.3),nolos:0,wt:R(1,4),tx:x,tz:z,horde:!!horde,dead:false,dt:0,groan:R(2,8),limp:R(0.5,1),spd:horde?R(2.4,2.9):R(2.1,2.6),eatPh:R(0,6),sc:h.body.scale.x};
   Z.push(o);return o}
 const SPAWNS=[[1.2,-15,PI,'idle'],[-1.6,-29.2,PI/2,'eat'],[1.5,-44,PI,'wander'],[-0.5,-58,0.6,'idle'],[13,-63.6,PI/2,'idle'],[24,-62,-PI/2,'wander'],[33.5,-64.5,PI/2+0.4,'eat'],[40,-76,PI,'idle'],[39,-89,0,'wander'],[41.5,-96,PI+0.5,'idle'],[41.5,-124.5,PI,'idle']];
-function spawnAll(p){for(const z of Z)scene.remove(z.h.root);Z.length=0;seed=p===2?321:99;if(p===3)return;
+function spawnAll(p){for(const z of Z)scene.remove(z.h.root);Z.length=0;seed=p===2?321:99;if(p>=3)return;
   if(p===2){for(const[x,z,r,st]of SPAWNS2)spawnZ(OX+x,OZ+z,r,st);return}
   for(const s of SPAWNS)spawnZ(...s);
   for(let i=0;i<20;i++)spawnZ(R(16,70),R(-144,-131),R(-PI,PI),rnd()<0.6?'wander':'idle',true)}{const c1=makeHuman({skin:'#a07a5a',shirt:'#3a6a9a',pants:'#333'});c1.body.rotation.x=-PI/2;c1.root.position.set(-1.0,0.12,-29.4);c1.root.rotation.y=PI/2;scene.add(c1.root);
@@ -598,11 +599,17 @@ buildWall(OX+11.5,OX+24.5,OZ-22,OZ-21,'nz');
 buildWall(OX+16.5,OX+31.5,OZ-28,OZ-27,'pz');
 buildWall(OX+10.5,OX+11.5,OZ-45.5,OZ-21,'px');
 buildWall(OX+16.5,OX+17.5,OZ-38.5,OZ-28,'nx');
-buildWall(OX+16.5,OX+31,OZ-39.5,OZ-38.5,'nz');
-// grocery store next to Ping's house (shutter closed from the alley side)
-C2(42,50,-39.5,-38.5);C2(42,49,-38.5,-30);V2(7,4.4,9,'#cfc6b0',45.5,2.2,-34.5);V2(1,3.2,1,'#a8a090',49.5,1.6,-39);V2(7.2,0.3,1.4,'#c23a2a',45.5,3.3,-39.9);
+buildWall(OX+16.5,OX+22,OZ-39.5,OZ-38.5,'nz');
+// grocery store right before Ping's house: shutter and sign on the alley, a side strip with the side door
+C2(22,31,-39.5,-38.5);C2(22,29,-38.5,-31);
+V2(7,4.4,8,'#cfc6b0',25.5,2.2,-35);V2(7.2,0.3,1.4,'#c23a2a',25.5,3.3,-39.9);V2(7.3,0.12,0.12,basic('#f4f8ff'),25.5,3.12,-40.55);
 {const sht=ctex(64,64,(g,W,H)=>{g.fillStyle='#8a8f94';g.fillRect(0,0,W,H);for(let y=0;y<H;y+=4){g.fillStyle='#6a6f74';g.fillRect(0,y,W,1)}});sht.wrapT=THREE.RepeatWrapping;sht.repeat.set(1,3);
- const q=add(pg(5.6,2.8),new THREE.MeshPhongMaterial({map:sht,shininess:30}),OX+45.5,1.4,OZ-39.52);q.rotation.y=PI}
+ const q=add(pg(5.6,2.8),new THREE.MeshPhongMaterial({map:sht,shininess:30}),OX+25.5,1.4,OZ-39.02);q.rotation.y=PI;
+ V2(1.1,0.9,0.7,mat('#e8e8e4',{shininess:40}),22.9,0.45,-39.9);V2(1.0,0.05,0.6,basic('#9ad0ff'),22.9,0.92,-39.9);C2(22.3,23.5,-40.3,-39.5,false);
+ V2(0.9,1.1,0.5,mat('#c23a2a'),28.3,0.55,-39.8);C2(27.8,28.8,-40.1,-39.5,false)}
+V2(2,2.6,1,'#b8b0a0',30,1.3,-39);F2(1.9,7.5,'#4a4a44',29.95,0.02,-34.75);V2(2,2.6,0.3,'#b8b0a0',30,1.3,-30.85);
+{const d=add(pg(1,2.1),mat('#3a4a5a'),OX+29.02,1.05,OZ-35.2);d.rotation.y=PI/2}
+buildWall(OX+42,OX+50,OZ-39.5,OZ-38.5,'nz');
 buildWall(OX+10.5,OX+50,OZ-45.5,OZ-44.5,'pz');
 // fake T-junction at the end of the alley (looks like it goes on, both ways are blocked)
 buildWall(OX+55,OX+56,OZ-62,OZ-18,'nx');
@@ -613,14 +620,20 @@ car(OX+52.5,OZ-29,PI/2+0.25,'#6a6a70',true);C2(50,55,-30.2,-27.8,false);bags(OX+
 car(OX+52.4,OZ-55,PI/2-0.2,'#8a1a1a');C2(50,55,-56.2,-53.8,false);cart(OX+54,OZ-52);
 blood(OX+52,OZ-40,1.2);bags(OX+54.2,OZ-44);
 // friend's house (north side of the last stretch): brick wall, locked gate, yard, two floors, red roof
-C2(31,42,-39.5,-38.5);C2(32,41,-34,-26);
+C2(31,42,-39.5,-38.5);C2(32.5,40.5,-34,-26);
+// fences all around the house (reinforced with planks in part 4)
+C2(30.9,31.2,-38.5,-27);V2(0.3,2,11.5,'#a8684a',31.05,1,-32.75);V2(0.4,0.1,11.5,'#8a5a40',31.05,2.05,-32.75);
+C2(31.5,42.2,-20.7,-20.4);V2(10.7,2,0.3,'#c8c0b0',36.85,1,-20.55);
+C2(41.9,42.2,-38.5,-20.4);V2(0.3,2,18.1,'#c8c0b0',42.05,1,-29.45);
+F2(10.4,13.3,'#4e4e48',36.7,0.015,-27.35);C2(32.85,33.15,-36.75,-36.45,false);
+const PILE=[OX+36.5,OZ-22.2];for(let i=0;i<9;i++){const b=add(bx(2.3,0.07,0.22),mat(i%3?'#b08a5a':'#a07a4a'),OX+36.5+(i%2?0.06:-0.06),0.06+Math.floor(i/3)*0.075,OZ-22.45+(i%3)*0.24)}C2(35.3,37.7,-22.7,-21.8,false);
 {const bw='#a8684a';V2(4.4,2.1,1,bw,33.2,1.05,-39);V2(4.4,2.1,1,bw,39.8,1.05,-39);V2(4.4,0.12,1.1,'#8a5a40',33.2,2.16,-39);V2(4.4,0.12,1.1,'#8a5a40',39.8,2.16,-39);
  for(const x of[35.4,37.6])V2(0.5,2.5,0.6,'#e0d8c8',x,1.25,-39);
  for(let i=0;i<8;i++)V2(0.06,1.9,0.06,mat('#2a2a2a'),35.75+i*0.215,0.95,-39);V2(1.8,0.08,0.08,mat('#2a2a2a'),36.5,1.9,-39);V2(1.8,0.08,0.08,mat('#2a2a2a'),36.5,0.3,-39);
  V2(0.5,0.12,0.04,mat('#888'),36.5,1.05,-39.06);
  F2(9,4.5,'#5a5a52',36.5,0.02,-36.25);
  V2(0.3,2,0.3,mat('#4a3424'),33,1,-36.6);add(new THREE.SphereGeometry(1.3,7,6),mat('#2f4a2a'),OX+33,2.9,OZ-36.6);add(new THREE.SphereGeometry(0.9,7,6),mat('#3a5a30'),OX+33.8,3.6,OZ-36.2);
- V2(9,6,8,'#e8dcc0',36.5,3,-30);V2(9.3,0.2,8.3,'#c8bca0',36.5,3.1,-30);
+ V2(8,6,8,'#e8dcc0',36.5,3,-30);V2(8.3,0.2,8.3,'#c8bca0',36.5,3.1,-30);
  const rf=add(new THREE.ConeGeometry(6.7,2.6,4),mat('#8a2a1a'),OX+36.5,7.3,OZ-30);rf.rotation.y=PI/4;
  const fw=(w,h,x,y,m)=>{const q=add(pg(w,h),m,OX+x,y,OZ-34.02);q.rotation.y=PI;return q};
  fw(1.2,1.1,33.5,1.6,winLitM);fw(1.2,1.1,39.5,1.6,winLitM);fw(1.2,1.1,33.5,4.6,winLitM);fw(1.2,1.1,39.5,4.6,winLitM);
@@ -633,6 +646,7 @@ function makeGirl(skin,shirt,pants){
   add(bx(0.235,0.09,0.245),hm,0,0.18,-0.005,g.head);add(bx(0.225,0.05,0.04),hm,0,0.135,0.105,g.head);
   for(const sx of[-1,1])add(bx(0.03,0.42,0.2),hm,sx*0.118,-0.05,-0.015,g.head);
   add(bx(0.235,0.6,0.05),hm,0,-0.13,-0.125,g.head);
+  g.plank=add(bx(1.3,0.05,0.2),mat('#b08a5a'),0,0.22,0.24,g.torso);g.plank.visible=false;
   g.pack=add(bx(0.3,0.36,0.16),mat(shirt==='#e89ab4'?'#3a3a4a':'#6a4a2a'),0,0.3,-0.2,g.torso);g.pack.visible=false;
   for(const sx of[-1,1])add(bx(0.12,0.1,0.07),mat(shirt),sx*0.068,0.37,0.115,g.torso);
   return g}
@@ -692,11 +706,8 @@ shelfRun(1,6.5,-0.7,0,1.9,[-1],[0.45,0.95,1.45]);shelfRun(9.5,15,-0.7,0,1.9,[-1]
 for(const gx of[3.5,7.5,11.5])shelfRun(gx,gx+1,-9.5,-3,1.6,[-1,1],[0.35,0.8,1.25]);
 V3(0.7,2,7,mat('#e8e8e4',{shininess:40}),15.65,1,-6.5);C3(15.3,16,-10,-3,false);
 {const g=add(pg(6.6,1.6),basic('#bfe0f0'),S3X+15.29,1.15,S3Z-6.5);g.rotation.y=-PI/2;g.material.transparent=true;g.material.opacity=0.35;
- for(let z=-9.6;z<-3.4;z+=0.22)for(const y of[0.55,1.05,1.55])stock.push([15.55,y+0.12,z,0.09,0.24,0.09])}
+ }
 V3(3.5,1,0.8,'#7a5a3a',13.75,0.5,-10.8);V3(3.6,0.06,0.9,'#d8d0c0',13.75,1.02,-10.8);C3(12,15.5,-11.2,-10.4,false);V3(0.45,0.3,0.35,'#2a2a2a',12.6,1.2,-10.8);
-{const pal=['#d83a2a','#f2c230','#2a8ad8','#3aa84a','#e8742a','#f4f0e8','#8a3ac8','#e85a9a','#30c0b0'];
- const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshPhongMaterial({shininess:30}),stock.length);const m4=new THREE.Matrix4(),c=new THREE.Color();
- stock.forEach(([x,y,z,w,h,d],i)=>{m4.makeScale(w,h,d);m4.setPosition(S3X+x,y,S3Z+z);im.setMatrixAt(i,m4);im.setColorAt(i,c.set(pal[(lr()*pal.length)|0]))});scene.add(im)}
 // zombies behind the shutter (seen when it breaks)
 const shopZ=[];for(let i=0;i<4;i++){const h=makeZombie();h.root.position.set(S3X+5.5+i*1.7,0,S3Z-13.2);h.root.visible=false;scene.add(h.root);shopZ.push(h)}
 // pickable loot
@@ -728,7 +739,7 @@ function throwMol(){if(P.dead||P.molCd>0||P.throwT>0)return;if(P.mol<=0){pop('�
   setTimeout(()=>{if(state!=='play')return;sfx.knife();camera.getWorldDirection(camDir);const g=makeBottle();const fl=flameSprite();fl.scale.set(0.3,0.45,1);fl.position.y=0.3;g.add(fl);
     const o=camera.position;g.position.set(o.x+camDir.x*0.6,o.y-0.1,o.z+camDir.z*0.6);scene.add(g);const sp=11;mols.push({g,vx:camDir.x*sp,vy:camDir.y*sp+2.8,vz:camDir.z*sp,spin:R(6,10)})},160)}
 function explode(x,z){const y=gY(x,z),sp=[];for(let i=0;i<9;i++){const s=firePool[fpI++%firePool.length];s.visible=true;const a=rnd()*PI*2,r=Math.sqrt(rnd())*2.3;s.position.set(x+Math.cos(a)*r,y+0.6,z+Math.sin(a)*r);sp.push(s)}
-  fzs.push({x,z,y,r:2.8,t:7,dur:7,sp});fireL.position.set(x,y+1.5,z);sfx.glass();shake=0.25;stats.mols++;noise(x,z,13,false)}
+  fzs.push({x,z,y,r:2.8,t:7,dur:7,sp});fireL.position.set(x,y+1.5,z);sfx.glass();burst(1.2,700,0.5,0.8,'lowpass');shake=0.25;stats.mols++;noise(x,z,13,false)}
 function updMols(dt){
   for(let i=mols.length-1;i>=0;i--){const m=mols[i],p=m.g.position;m.vy-=15*dt;const nx=p.x+m.vx*dt,ny=p.y+m.vy*dt,nz=p.z+m.vz*dt;let hit=false;
     if(inCol(nx,nz,0,true)&&ny<10)hit=true;else if(ny<=gY(nx,nz)+0.05){hit=true;p.set(nx,ny,nz)}else{for(const z of Z){if(!z.dead&&Math.hypot(z.x-nx,z.z-nz)<0.55&&ny<gY(z.x,z.z)+1.9){hit=true;p.set(nx,ny,nz);break}}}
@@ -747,7 +758,7 @@ function bleed(x,y,z,n=14){for(let i=0;i<n;i++){const m=add(pGeo,basic('#7a0a06'
 
 /* ---------- audio ---------- */
 let AC=null,master=null,nbuf=null;
-function initAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=0.75;master.connect(AC.destination);
+function initAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=0.95;const comp=AC.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=12;comp.ratio.value=5;comp.attack.value=0.004;comp.release.value=0.2;master.connect(comp).connect(AC.destination);
   nbuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   const w=AC.createBufferSource();w.buffer=nbuf;w.loop=true;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=260;const g=AC.createGain();g.gain.value=0.07;w.connect(f).connect(g).connect(master);w.start();
   for(const fr of[49,52.3]){const o=AC.createOscillator();o.frequency.value=fr;const g2=AC.createGain();g2.gain.value=0.035;o.connect(g2).connect(master);o.start()}
@@ -756,19 +767,30 @@ function initAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitA
 function burst(dur,freq,q,vol,type='bandpass',pan=0){if(!AC)return;const t=AC.currentTime,s=AC.createBufferSource();s.buffer=nbuf;const f=AC.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);let n=s.connect(f).connect(g);if(AC.createStereoPanner&&pan){const p=AC.createStereoPanner();p.pan.value=pan;n=n.connect(p)}n.connect(master);s.start(t,Math.random()*0.5);s.stop(t+dur+0.05)}
 function tone(f0,f1,dur,vol,type='sine',att=0.005,pan=0){if(!AC)return;const t=AC.currentTime,o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);const g=AC.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);let n=o.connect(g);if(AC.createStereoPanner&&pan){const p=AC.createStereoPanner();p.pan.value=pan;n=n.connect(p)}n.connect(master);o.start(t);o.stop(t+dur+0.05)}
 const sfx={
-  gun(){burst(0.6,900,0.4,1.4,'lowpass');tone(160,38,0.3,0.9,'sine');burst(1.6,300,0.6,0.25,'lowpass')},
+  gun(){burst(0.09,2600,0.5,1.6);burst(0.6,1100,0.4,1.5,'lowpass');tone(190,45,0.3,1,'sine');burst(1.4,700,0.5,0.35,'lowpass');setTimeout(()=>burst(0.5,900,0.6,0.25,'lowpass'),180)},
   knife(){burst(0.16,3200,1.5,0.35)},
   hit(){tone(140,55,0.14,0.5,'square');burst(0.12,700,1,0.5)},
-  step(v){burst(0.06,380,1.2,v)},
-  hurt(){tone(320,110,0.35,0.35,'sawtooth');burst(0.2,500,1,0.4)},
+  step(v){burst(0.05,R(850,1150),1.3,v*2.6);burst(0.08,R(260,340),0.9,v*2,'lowpass')},
+  hurt(){burst(0.14,320,0.8,0.7,'lowpass');burst(0.05,1400,1,0.35);sfx.ugh()},
+  ugh(){if(!AC)return;const t=AC.currentTime+0.03,o=AC.createOscillator();o.type='sawtooth';const b=R(185,215);o.frequency.setValueAtTime(b,t);o.frequency.linearRampToValueAtTime(b*0.86,t+0.12);o.frequency.setValueAtTime(b*0.95,t+0.15);o.frequency.exponentialRampToValueAtTime(b*0.6,t+0.4);
+    const f1=AC.createBiquadFilter();f1.type='bandpass';f1.Q.value=5;f1.frequency.setValueAtTime(520,t);f1.frequency.linearRampToValueAtTime(760,t+0.17);
+    const f2=AC.createBiquadFilter();f2.type='bandpass';f2.Q.value=7;f2.frequency.setValueAtTime(1850,t);f2.frequency.linearRampToValueAtTime(1150,t+0.17);
+    const m=AC.createGain();m.gain.value=1;o.connect(f1).connect(m);o.connect(f2).connect(m);
+    const g=AC.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(2.6,t+0.025);g.gain.setValueAtTime(2.4,t+0.1);g.gain.exponentialRampToValueAtTime(0.15,t+0.135);g.gain.exponentialRampToValueAtTime(2.8,t+0.17);g.gain.exponentialRampToValueAtTime(0.0001,t+0.42);
+    m.connect(g).connect(master);o.start(t);o.stop(t+0.45)},
+  wood(){burst(0.12,420,0.9,0.7,'lowpass');burst(0.06,1300,2,0.35)},
+  crackle(v){burst(0.012+Math.random()*0.03,R(1800,5200),2.2,v);if(Math.random()<0.3)burst(0.06,R(300,600),1,v*0.8,'lowpass')},
   click(){tone(1800,1600,0.04,0.15,'square')},
   pick(){tone(700,1300,0.09,0.22,'triangle');burst(0.08,2600,1,0.15)},
   cam(){burst(0.05,4000,1,0.15)},
   glass(){burst(0.25,5200,1.2,0.6);burst(1.1,420,0.5,0.7,'lowpass');tone(90,40,0.6,0.5,'sine')},
-  groan(vol,pan){if(!AC)return;const t=AC.currentTime,dur=R(0.9,1.6),o=AC.createOscillator();o.type='sawtooth';const base=R(60,105);o.frequency.setValueAtTime(base,t);o.frequency.linearRampToValueAtTime(base*R(0.7,1.3),t+dur);
-    const lf=AC.createOscillator();lf.frequency.value=R(5,9);const lg=AC.createGain();lg.gain.value=8;lf.connect(lg).connect(o.frequency);
-    const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=R(400,700);const g=AC.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.15);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-    let n=o.connect(f).connect(g);if(AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=clamp(pan,-1,1);n=n.connect(p)}n.connect(master);o.start(t);lf.start(t);o.stop(t+dur);lf.stop(t+dur)}
+  groan(vol,pan){if(!AC)return;const t=AC.currentTime,dur=R(0.8,1.5),o=AC.createOscillator();o.type='sawtooth';const base=R(95,150);o.frequency.setValueAtTime(base,t);o.frequency.linearRampToValueAtTime(base*R(0.7,1.2),t+dur);
+    const lf=AC.createOscillator();lf.frequency.value=R(5,9);const lg=AC.createGain();lg.gain.value=10;lf.connect(lg).connect(o.frequency);
+    const f1=AC.createBiquadFilter();f1.type='bandpass';f1.frequency.value=R(480,700);f1.Q.value=3;const f2=AC.createBiquadFilter();f2.type='bandpass';f2.frequency.value=R(950,1400);f2.Q.value=4;
+    const m=AC.createGain();o.connect(f1).connect(m);o.connect(f2).connect(m);
+    const g=AC.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(0.001,vol*3.2),t+0.15);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    let n=m.connect(g);if(AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=clamp(pan,-1,1);n=n.connect(p)}n.connect(master);o.start(t);lf.start(t);o.stop(t+dur);lf.stop(t+dur);
+    burst(dur*0.8,R(700,1000),1.5,vol*0.6,'bandpass',pan)}
 };
 
 /* ---------- environment presets ---------- */
@@ -782,13 +804,14 @@ const P={};const stats={};let TR=[],wpI=0;
 let WP=WP1,part=1;
 function resetGame(p=1,keep=false){
   part=p;const am=keep?[P.ammo,P.res]:[7,7],hp0=keep&&P.hp>0?P.hp:100,st0=keep&&P.st>0?P.st:100,inv0=keep&&P.inv?P.inv:{lays:0,noodle:0,water:0,band:0,para:0},mol0=p===2?3:keep?P.mol||0:0;
-  Object.assign(P,{x:0,z:1.5,rot:PI,hp:hp0,st:st0,crouch:false,run:false,moving:false,atkT:0,atkCd:0,gunCd:0,ammo:am[0],res:am[1],reload:0,flash:true,hitPend:null,stepT:0,safe:0,dead:false,wep:'knife',aim:false,eye:1.55,ph:0,recoil:0,swap:0,mol:mol0,inv:inv0,molCd:0,throwT:0,fireT:0});
-  if(!keep)Object.assign(stats,{kills:0,stealth:0,shots:0,heads:0,mols:0,time:0,loot:0});
+  Object.assign(P,{x:0,z:1.5,rot:PI,hp:hp0,st:st0,crouch:false,run:false,moving:false,atkT:0,atkCd:0,gunCd:0,ammo:am[0],res:am[1],reload:0,flash:true,hitPend:null,stepT:0,safe:0,dead:false,wep:'knife',aim:false,eye:1.55,ph:0,recoil:0,swap:0,mol:mol0,inv:inv0,carry:false,placeT:0,molCd:0,throwT:0,fireT:0});
+  if(!keep)Object.assign(stats,{kills:0,stealth:0,shots:0,heads:0,mols:0,time:0,loot:0,fence:0});
   roll=0;wpI=0;pitch=-0.03;clearMols();
-  if(p===3){P.x=S3X+8;P.z=S3Z-1.3;yaw=0;WP=[];setNav([[S3X+2,S3Z-2],[S3X+14,S3Z-2]]);fireHome.set(S3X+8,2,S3Z-120)}
+  if(p===4){P.x=OX+32.4;P.z=OZ-36.2;yaw=-PI/2;WP=[PILE];setNav(PL2);fireHome.set(OX+30,2,OZ+8)}
+  else if(p===3){P.x=S3X+8;P.z=S3Z-1.3;yaw=0;WP=[];setNav([[S3X+2,S3Z-2],[S3X+14,S3Z-2]]);fireHome.set(S3X+8,2,S3Z-120)}
   else if(p===2){P.x=OX+2.4;P.z=OZ-3;yaw=-PI/2;WP=WP2;setNav(PL2);fireHome.set(OX+30,2,OZ+8)}else{yaw=0;WP=WP1;setNav(PL1);fireHome.set(50,2,-136)}
   fireL.position.copy(fireHome);spawnAll(p);setupTriggers(p);
-  setObj(p===3?'โกยของในร้านให้ได้มากที่สุด!':p===2?'ข้ามตึก ลงตรอก ไปบ้านเพื่อนพี่เตย':'ไปบ้านเพื่อนพี่เตย · ตามสี่เหลี่ยมนำทาง');resetShop(p);closeBag();
+  setObj(p===4?'เอาไม้แปรรูปหลังบ้านมาเสริมรั้วรอบบ้าน':p===3?'โกยของในร้านให้ได้มากที่สุด!':p===2?'ข้ามตึก ลงตรอก ไปบ้านเพื่อนพี่เตย':'ไปบ้านเพื่อนพี่เตย · ตามสี่เหลี่ยมนำทาง');resetShop(p);resetFort(p);closeBag();
   $('#fade').style.opacity=0;$('#bCrouch').classList.remove('on');$('#bRun').classList.remove('on');if(p===3)P.flash=false;$('#bFlash').classList.toggle('on',P.flash);$('#bAim').classList.remove('on');$('#bMol').classList.toggle('ghost',p!==2);runT=false;
   subQ=[];subT=0;$('#sub').style.opacity=0;
 }
@@ -802,6 +825,7 @@ function setupTriggers(p){if(p===2){const lx=()=>P.x-OX,lz=()=>P.z-OZ;TR=[
   {c:()=>lz()<-13,f:()=>say([['เต้','ข้างล่างซอมบี้เยอะเหมือนกัน… ใช้ระเบิดขวดดีกว่า'],['','ขว้างใส่กลุ่มซอมบี้ ไฟจะเผาพวกมันทั้งกลุ่ม · อย่าเดินเข้าไฟเอง']])},
   {c:()=>lx()<17&&lz()<-28,f:()=>say([['เต้','ตรงไปอีกนิด แล้วเลี้ยวขวา']])},
   {c:()=>lz()<-39&&lx()>34.5,f:()=>playCut(ARRIVE,()=>playCut(MEET,enterShop))}];return}
+  if(p===4){TR=[{c:()=>true,f:()=>say([['พี่ผิง','ไม้อยู่หลังบ้าน แบกมาทีละแผ่นนะ'],['','ไปที่กองไม้หลังบ้านแล้วกดปุ่ม หยิบไม้ · เดินไปที่กรอบสีส้มบนรั้วแล้วกดปุ่ม กั้นรั้ว'],['พี่เตย','พี่กับผิงช่วยอีกแรง เร็วเข้า!']])}];return}
   if(p===3){TR=[{c:()=>true,f:()=>say([['พี่เตย','30 วินาทีนะ หยิบเท่าที่หยิบได้!'],['','หยิบของ: หันไปที่ของแล้วกด E (มือถือ: ปุ่ม หยิบ) · กินหรือใช้ของได้ในกระเป๋า'],['พี่ผิง','เอาของกินกับยาก่อนนะ']])}];return}
   TR=[
   {c:()=>true,f:()=>say([['เต้','ซอยรัตนาเงียบผิดปกติ… ต้องไปรับพี่เตยที่บ้านเพื่อนอีกฝั่งถนนใหญ่']])},
@@ -813,7 +837,7 @@ function setupTriggers(p){if(p===2){const lx=()=>P.x-OX,lz=()=>P.z-OZ;TR=[
 ]}
 function endChapter(){state='end';exitLock();closeBag();
   const m=Math.floor(stats.time/60),s=Math.floor(stats.time%60);
-  $('#stats').innerHTML=[[stats.kills,'ซอมบี้ที่ฆ่า'],[stats.stealth,'ลอบฆ่า'],[stats.heads,'เฮดช็อต'],[stats.shots,'นัดที่ยิง'],[stats.mols,'ระเบิดขวด'],[stats.loot||0,'ของที่โกยได้'],[m+':'+String(s).padStart(2,'0'),'เวลา']].map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('');
+  $('#stats').innerHTML=[[stats.kills,'ซอมบี้ที่ฆ่า'],[stats.stealth,'ลอบฆ่า'],[stats.heads,'เฮดช็อต'],[stats.shots,'นัดที่ยิง'],[stats.mols,'ระเบิดขวด'],[stats.loot||0,'ของที่โกยได้'],[stats.fence||0,'รั้วที่เสริม'],[m+':'+String(s).padStart(2,'0'),'เวลา']].map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('');
   show('end')}
 function show(id){if(id)closeBag();for(const s of['title','pause','dead','end'])$('#'+s).classList.toggle('hide',s!==id);const play=!id&&state==='play';$('#hud').classList.toggle('hide',!play&&id!=='pause');$('#touch').classList.toggle('hide',!(play&&isTouch))}
 
@@ -934,23 +958,44 @@ const ARRIVE=[
     cam:k=>[OX+L(31.4,31.8,k),L(1.9,4.3,ease(k*1.7)),OZ-L(42.6,42.2,k),tae.root.position.x,tae.root.position.y+1,tae.root.position.z],
     lines:[[0.2,'เต้','ครับพี่!'],[3.4,'พี่เตย','เข้าบ้านมาเร็ว!']]}];
 
+// climb over a wall that stands halfway between (ax,az) and (bx,bz); t in seconds from the start of the climb
+function climbOver(h,t,ax,az,bx,bz,H,zb){const mx=(ax+bx)/2,mz=(az+bz)/2,dl=Math.hypot(bx-ax,bz-az),ux=(bx-ax)/dl,uz=(bz-az)/dl;h.root.rotation.y=Math.atan2(ux,uz);
+  const p1x=mx-ux*0.36,p1z=mz-uz*0.36,p2x=mx+ux*0.36,p2z=mz+uz*0.36;let x=ax,z=az,y=0;
+  if(t<=0){pose(h,zb?{af:1}:{})}
+  else if(t<1){const f=ease(t/0.6);x=L(ax,p1x,f);z=L(az,p1z,f);y=H*ease(clamp((t-0.25)/0.75,0,1));pose(h,{lean:-0.1});h.armL.rotation.x=h.armR.rotation.x=-2.9+Math.sin(t*12)*0.2;h.legL.rotation.x=-0.7*Math.max(0,Math.sin(t*7));h.kneeL.rotation.x=1.1}
+  else if(t<1.5){const f=(t-1)/0.5;x=L(p1x,p2x,f);z=L(p1z,p2z,f);y=H;pose(h,{c:0.8,lean:0.5});h.armL.rotation.x=h.armR.rotation.x=-0.6}
+  else if(t<1.9){const f=(t-1.5)/0.4;x=L(p2x,bx,f);z=L(p2z,bz,f);y=H*(1-f*f);pose(h,{c:0.4})}
+  else{x=bx;z=bz;pose(h,zb?{af:1}:{c:Math.max(0,0.4-(t-1.9)*1.2)})}
+  h.root.position.set(x,y,z)}
 const MEET=[
   {dur:7,env:'night',enter(){$('#cineFade').style.opacity=0;tae.root.visible=true;tae.knife.visible=true;tae.gun.visible=false;tae.body.rotation.x=0;tae.root.position.set(OX+35.3,0,OZ-35.9);tae.root.rotation.y=PI/2;
-      tey.root.visible=tFr.root.visible=true;tey.pack.visible=tFr.pack.visible=false;tey.root.position.set(OX+36.5,0,OZ-35.7);tey.root.rotation.y=-PI/2;tFr.root.position.set(OX+37.5,0,OZ-35.0);tFr.root.rotation.y=-PI/2-0.5;
+      tey.root.visible=tFr.root.visible=true;tey.pack.visible=tFr.pack.visible=false;tey.plank.visible=tFr.plank.visible=false;tey.root.position.set(OX+36.5,0,OZ-35.7);tey.root.rotation.y=-PI/2;tFr.root.position.set(OX+37.5,0,OZ-35.0);tFr.root.rotation.y=-PI/2-0.5;
       key(OX+36.4,3.4,OZ-37.6,OX+36,1.2,OZ-35.6,1.6,0.75)},
     upd(k,t){pose(tae,{});pose(tey,{});pose(tFr,{});if(t<3.2){tey.armL.rotation.x=tey.armR.rotation.x=-1.2;tey.armL.rotation.z=0.25;tey.armR.rotation.z=-0.25}else{tey.armR.rotation.x=-0.5+Math.sin(t*3)*0.2}
       tae.head.rotation.x=0.1;if(t>3.4)tae.armR.rotation.x=-0.4+Math.sin(t*4)*0.15},
     cam:k=>[OX+L(36.1,35.9,k),1.5,OZ-L(38.1,37.9,k),OX+36,1.25,OZ-35.7],
-    lines:[[0.3,'พี่เตย','เต้! มาคนเดียวแบบนี้ได้ยังไง อันตรายมากนะ'],[3.4,'เต้','ก็โทรหาพี่ไม่ติด สัญญาณหายหมด เต้เป็นห่วงพี่']]},
-  {dur:7,env:'night',enter(){key(OX+35,3.2,OZ-37,OX+37.5,1.3,OZ-35,1.6,0.7)},
-    upd(k,t){pose(tae,{});pose(tey,{});pose(tFr,{});tFr.armL.rotation.x=-0.7+Math.sin(t*2.5)*0.15;tFr.head.rotation.y=t>3.4?-0.5:0;if(t>3.6){tey.armR.rotation.x=-1.4;tey.armR.rotation.z=0.5}},
+    lines:[[0.3,'พี่เตย','เต้! มาคนเดียวแบบนี้ได้ยังไง อันตรายมากนะ'],[3.4,'เต้','ก็เป็นห่วงพี่เตยไง โทรศัพท์ก็ไม่มีสัญญาณ']]},
+  {dur:3.6,env:'night',enter(){key(OX+37,3,OZ-37.5,OX+35.3,1.4,OZ-35.9,1.6,0.6)},
+    upd(k,t){pose(tae,{});pose(tey,{});pose(tFr,{});tae.armR.rotation.x=-0.9;tae.armR.rotation.z=0.5;tae.head.rotation.y=-0.15},
+    cam:k=>[OX+L(36.3,36.1,k),1.55,OZ-L(37.5,37.3,k),OX+35.3,1.45,OZ-35.9],
+    lines:[[0.2,'เต้','แต่ก็รอดมาได้แล้ว ไม่ตายง่าย ๆ หรอก']]},
+  {dur:8.6,env:'night',enter(){key(OX+35,3.2,OZ-37,OX+37.5,1.3,OZ-35,1.6,0.7)},
+    upd(k,t){pose(tae,{});pose(tey,{});pose(tFr,{});tFr.armL.rotation.x=-0.7+Math.sin(t*2.5)*0.15;tFr.head.rotation.y=t>2.2&&t<5.4?-0.6:0;if(t>2.2&&t<5.4){tFr.armR.rotation.x=-1.4;tFr.armR.rotation.z=0.7}},
     cam:k=>[OX+L(35.9,36.1,k),1.6,OZ-L(37.6,37.4,k),OX+37.4,1.4,OZ-35.1],
-    lines:[[0.3,'พี่ผิง','ในบ้านไม่มีของกินเหลือแล้ว… แต่ร้านขายของชำข้าง ๆ ยังไม่มีใครเข้าไปเลย'],[3.7,'พี่เตย','งั้นไปโกยของกัน เร็ว ๆ นะ ก่อนซอมบี้จะได้ยิน']]},
-  {dur:5,env:'shop',enter(){shopL.intensity=1.05;tey.pack.visible=tFr.pack.visible=true;key(S3X+8,2.8,S3Z-3,S3X+8,1,S3Z-1,1.2,0.8)},
+    lines:[[0.3,'พี่ผิง','เต้มาถึงได้ก็ดีแล้ว'],[2.2,'พี่ผิง','จากนี้เราไปเอาเสบียงจากร้านขายของชำข้าง ๆ มาตุนไว้ก่อนดีไหม'],[5.6,'พี่ผิง','ก่อนซอมบี้จะพังร้านซะหมด']]},
+  {dur:3.2,env:'night',enter(){key(OX+37,3,OZ-37.5,OX+35.3,1.4,OZ-35.9,1.6,0.6)},
+    upd(k,t){pose(tae,{});pose(tey,{});pose(tFr,{});tae.head.rotation.y=0.3},
+    cam:k=>[OX+L(36.2,36.4,k),1.5,OZ-L(37.4,37.5,k),OX+35.3,1.45,OZ-35.9],
+    lines:[[0.2,'เต้','นั่นสิครับ ต้องรีบแล้ว']]},
+  {dur:5.8,env:'night',enter(){tey.pack.visible=tFr.pack.visible=true;key(OX+34.6,4,OZ-35,OX+31.2,1,OZ-35.5,1.8,0.7)},
+    upd(k,t){climbOver(tFr,t,OX+31.95,OZ-34.9,OX+30.15,OZ-34.9,2.05);climbOver(tey,t-0.9,OX+31.95,OZ-35.5,OX+30.15,OZ-35.5,2.05);climbOver(tae,t-1.8,OX+31.95,OZ-36.1,OX+30.15,OZ-36.1,2.05);$('#cineFade').style.opacity=k>0.9?1:0},
+    cam:k=>[OX+L(36.4,36.1,k),2.4,OZ-L(34.35,34.45,k),OX+31.2,2.5,OZ-35.5],
+    lines:[[0.2,'พี่ผิง','ปีนกำแพงข้างบ้าน ข้ามไปทางข้างร้านกัน'],[2.6,'พี่เตย','ระวังนะเต้']]},
+  {dur:5,env:'shop',enter(){$('#cineFade').style.opacity=0;shopL.intensity=1.05;tey.pack.visible=tFr.pack.visible=true;key(S3X+8,2.8,S3Z-3,S3X+8,1,S3Z-1,1.2,0.8)},
     upd(k,t){const f=ease(clamp(t/3,0,1));const W=(h,x0,x1,ph)=>{h.root.position.set(S3X+x0+(x1-x0)*f*0.15,0,S3Z+L(0.6,-2.2-(x1-x0)*0.1,f));h.root.rotation.y=PI;pose(h,{ph:t*8+ph,amp:f<1?0.5:0});h.head.rotation.y=f>=1?Math.sin(t*1.5+ph)*0.6:0};
       W(tey,7.3,6,0);W(tFr,8.7,10,1.5);W(tae,8,8,3);tae.root.position.z=S3Z+L(1.2,-1.4,f)},
     cam:k=>[S3X+L(9.6,9.2,k),1.7,S3Z-L(6.4,6,k),S3X+8,1.2,S3Z-1],
-    lines:[[0.3,'พี่ผิง','ประตูหลังร้านไม่ได้ล็อก… เข้ามาเลย'],[2.6,'เต้','ของยังเต็มร้านเลย!']]}];
+    lines:[[0.3,'พี่เตย','ร้านโดนกวาดไปเยอะแล้ว… แต่ยังพอมีของเหลืออยู่'],[2.8,'เต้','รีบหยิบเท่าที่เจอ!']]}];
 const OUT=[
   {dur:4.2,env:'shop',enter(){$('#cineFade').style.opacity=0;shopL.intensity=1.05;tae.root.visible=true;tae.root.position.set(P.x,0,P.z);tae.root.rotation.y=PI;for(const h of shopZ)h.root.visible=true;key(S3X+8,2.8,S3Z-7,S3X+8,0.6,S3Z-12,1.6,0.8)},
     upd(k,t){shutter.position.y=L(0,1.05,ease(clamp((t-0.6)/2.4,0,1)));shutter.position.x=S3X+8+Math.sin(t*40)*0.03*(1-k);shutter.rotation.x=Math.sin(t*23)*0.02;
@@ -963,16 +1008,48 @@ const OUT=[
       if(d<l1){px=x;pz=z+d;ry=0}else{const f=Math.min(1,(d-l1)/Math.hypot(2,2.4));px=L(x,8,f);pz=L(-2,0.4,f);ry=Math.atan2(8-x,2.4)}h.root.position.set(S3X+px,0,S3Z+pz);h.root.rotation.y=ry;pose(h,{ph:t*11+z,amp:0.9,lean:0.25})}
       shopZ.forEach((h,i)=>{h.root.position.z=S3Z+L(-12.3,-10.5,ease(clamp(t/4,0,1)));pose(h,{ph:t*6+i,amp:0.5,af:1,lean:0.35})});$('#cineFade').style.opacity=k>0.8?1:0},
     cam:k=>[S3X+L(10,10.1,k),1.9,S3Z-L(9.8,9.4,k),S3X+L(10,9,k),1.1,S3Z-L(4,0.5,k)],
-    lines:[[0.2,'พี่เตย','หมดเวลาแล้ว! ออกทางหลังร้าน เร็ว!'],[2.4,'เต้','ไปเลย!']]}];
+    lines:[[0.2,'พี่เตย','หมดเวลาแล้ว! ออกทางข้างร้าน เร็ว!'],[2.4,'เต้','ไปเลย!']]}];
+const BACK=[
+  {dur:5.6,env:'night',enter(){$('#cineFade').style.opacity=0;shopL.intensity=0;for(const h of shopZ)h.root.visible=false;tae.root.visible=tey.root.visible=tFr.root.visible=true;tey.pack.visible=tFr.pack.visible=true;tae.knife.visible=true;tae.gun.visible=false;
+      key(OX+34.6,4,OZ-35,OX+31.2,1,OZ-35.5,1.8,0.7);if(AC)sfx.groan(0.3,-0.6)},
+    upd(k,t){climbOver(tey,t,OX+30.15,OZ-34.9,OX+31.95,OZ-34.9,2.05);climbOver(tFr,t-0.8,OX+30.15,OZ-35.5,OX+31.95,OZ-35.5,2.05);climbOver(tae,t-1.6,OX+30.15,OZ-36.1,OX+31.95,OZ-36.1,2.05)},
+    cam:k=>[OX+L(36.1,36.4,k),2.3,OZ-L(34.45,34.35,k),OX+31.3,2.2,OZ-35.5],
+    lines:[[0.2,'พี่เตย','ซอมบี้ได้ยินเสียงแล้ว… มันตามมาแน่!']]},
+  {dur:6.4,env:'night',enter(){key(OX+35,3.4,OZ-38,OX+35,1.2,OZ-35.6,1.6,0.7);
+      tae.root.position.set(OX+34.1,0,OZ-36.0);tae.root.rotation.y=PI-0.5;tey.root.position.set(OX+35.0,0,OZ-35.3);tey.root.rotation.y=PI;tFr.root.position.set(OX+36.0,0,OZ-36.1);tFr.root.rotation.y=PI+0.5},
+    upd(k,t){pose(tae,{});pose(tey,{});pose(tFr,{});if(t<3.2){tFr.armR.rotation.x=-2.4;tFr.armR.rotation.z=0.3;tFr.head.rotation.y=0.9}tae.head.rotation.y=t<3.2?-0.6:0},
+    cam:k=>[OX+L(35.2,34.9,k),1.55,OZ-L(38.2,38,k),OX+35,1.3,OZ-35.6],
+    lines:[[0.2,'พี่ผิง','หลังบ้านมีไม้แปรรูปกองอยู่ เอามาเสริมรั้วรอบบ้านเร็ว!'],[3.4,'เต้','ได้ครับ! ต้องให้ทันก่อนมันมาถึง']]}];
+const FORT_OK=[
+  {dur:5.4,env:'night',enter(){tae.root.visible=tey.root.visible=tFr.root.visible=true;tey.plank.visible=tFr.plank.visible=false;tae.root.position.set(OX+36.0,0,OZ-36.2);tae.root.rotation.y=PI;tey.root.position.set(OX+35,0,OZ-35.6);tey.root.rotation.y=PI;tFr.root.position.set(OX+37.4,0,OZ-35.4);tFr.root.rotation.y=PI;
+      shopZ.forEach((h,i)=>{h.root.visible=true;h.root.position.set(OX+35.2+i*0.9,0,OZ-40.15);h.root.rotation.y=0});key(OX+36.5,3.6,OZ-36,OX+36.5,1,OZ-39.5,1.8,0.7)},
+    upd(k,t){shopZ.forEach((h,i)=>{pose(h,{af:1,lean:0.3});h.armL.rotation.x=-1.5+Math.abs(Math.sin(t*6+i))*0.6;h.armR.rotation.x=-1.5+Math.abs(Math.cos(t*6+i))*0.6});
+      if(Math.random()<0.06&&AC)gateBang();pose(tae,{});pose(tey,{});pose(tFr,{})},
+    cam:k=>[OX+L(38.8,38.5,k),1.6,OZ-L(35.3,35.6,k),OX+36.5,1.1,OZ-39.3],
+    lines:[[0.3,'พี่เตย','รั้วแน่นหนาแล้ว… มันเข้ามาไม่ได้'],[2.9,'เต้','ทันพอดีเลย']]},
+  {dur:5,env:'night',enter(){key(OX+36.5,3.6,OZ-38,OX+36.5,1,OZ-34.5,1.6,0.7)},
+    upd(k,t){const f=ease(clamp(t/3.2,0,1));for(const[h,x,z]of[[tae,36,-36.2],[tey,35,-35.6],[tFr,37.4,-35.4]]){h.root.position.set(OX+L(x,36.5,f),0,OZ+L(z,-34.3,f));h.root.rotation.y=Math.atan2(36.5-x,-34.3-z);pose(h,{ph:t*8+x,amp:f<1?0.5:0})}
+      shopZ.forEach((h,i)=>{pose(h,{af:1,lean:0.3})});$('#cineFade').style.opacity=k>0.82?1:0},
+    cam:k=>[OX+36.5,1.7,OZ-L(38.1,38.3,k),OX+36.5,1.4,OZ-34.5],
+    lines:[[0.3,'พี่ผิง','เข้าบ้านกันเถอะ คืนนี้ผลัดกันเฝ้านะ']]}];
+let failS=null;
+function failCam(sp){if(Math.abs(sp.ax-sp.x)>0.1)return[sp.ax+(sp.ax-sp.x)*0.2,1.7,sp.z+(sp.z<OZ-30?3.6:-3.6),sp.x,1.3,sp.z];return[sp.x+1.2,1.6,sp.az+(sp.az-sp.z)*3.2,sp.x,1.3,sp.z]}
+const FORT_FAIL=[
+  {dur:4.4,env:'night',enter(){const sp=failS;tae.root.visible=false;const z=shopZ[0];z.root.visible=true;for(let i=1;i<shopZ.length;i++)shopZ[i].root.visible=false;
+      const c=failCam(sp);key(c[0],3.2,c[2],sp.x,1.2,sp.z,1.8,0.7)},
+    upd(k,t){const sp=failS,ox=sp.x+(sp.x-sp.ax)*1.1,oz=sp.z+(sp.z-sp.az)*1.1;climbOver(shopZ[0],t-0.3,ox,oz,sp.ax,sp.az,2.05,true);if(t>2.3){const h=shopZ[0];h.armL.rotation.x=h.armR.rotation.x=-1.4}$('#cineFade').style.opacity=k>0.85?1:0},
+    cam:k=>failCam(failS),
+    lines:[[0.4,'พี่เตย','มันข้ามรั้วเข้ามาแล้ว!'],[2.6,'เต้','ไม่ทันแล้ว…']]}];
+
 
 /* ---------- shop phase: timer, NPC looting, pickups, save point ---------- */
 const SHOP_T=30;let shopT=0,shopEv=0,bangT=0,pickT=null,bumpCd=0;
 const NPCS=[{h:tey,who:'พี่เตย'},{h:tFr,who:'พี่ผิง'}];
 const SPOTS=[[2.1,-4,-PI/2],[2.1,-8.5,-PI/2],[2.1,-6.3,PI/2],[6,-5,-PI/2],[6,-8,PI/2],[10,-4.2,-PI/2],[10,-7.4,PI/2],[13.9,-5,PI/2],[13.9,-8.4,-PI/2],[4,-1.5,0],[12.2,-1.5,0]];
 function resetShop(p){const on=p===3;shopT=SHOP_T;shopEv=0;bangT=0;pickT=null;bumpCd=0;shutter.position.set(S3X+8,0,S3Z-12.02);shutter.rotation.x=0;
-  shopL.intensity=on?1.05:0;for(const h of shopZ){h.root.visible=false;h.root.position.z=S3Z-13.2}
+  shopL.intensity=on?1.05:0;shopZ.forEach((h,i)=>{h.root.visible=false;h.root.position.set(S3X+5.5+i*1.7,0,S3Z-13.2);h.root.rotation.y=0})
   for(const it of LOOT){it.taken=false;it.g.visible=true;it.g.scale.setScalar(1)}
-  tey.root.visible=tFr.root.visible=on;tey.pack.visible=tFr.pack.visible=on;
+  tey.root.visible=tFr.root.visible=p>=3;tey.pack.visible=tFr.pack.visible=on;tey.plank.visible=tFr.plank.visible=false;
   NPCS[0].x=S3X+6.6;NPCS[0].z=S3Z-1.6;NPCS[1].x=S3X+9.4;NPCS[1].z=S3Z-1.6;
   for(const n of NPCS){n.path=[];n.grab=0;n.wait=0.4+Math.random();n.spot=-1;n.ph=0;n.face=PI;n.h.root.position.set(n.x,0,n.z)}
   $('#timer').classList.toggle('hide',!on);$('#pick').classList.add('hide')}
@@ -987,14 +1064,7 @@ function updNPC(n,dt){const h=n.h;let moving=false;
     if(d<0.12){n.path.shift();n.stuck=0;if(!n.path.length)n.grab=2.2+Math.random()*1.6}else{n.x+=dx/d*Math.min(d,sp*dt);n.z+=dz/d*Math.min(d,sp*dt);h.root.rotation.y=Math.atan2(dx,dz);moving=true;n.spd=sp}
     n.ph+=dt*sp*3;pose(h,{ph:n.ph,amp:0.55,lean:0.15})}
   else{n.wait-=dt;pose(h,{});if(n.wait<=0)npcGo(n)}
-  // make way for the player: when Tae walks into them they step aside
-  const dx=n.x-P.x,dz=n.z-P.z,d=Math.hypot(dx,dz)||0.01,R0=0.78;
-  if(d<R0){const fx=-Math.sin(yaw),fz=-Math.cos(yaw);let ux=dx/d,uz=dz/d;const side=fx*uz-fz*ux>0?1:-1;ux+=-fz*side*0.8;uz+=fx*side*0.8;const ul=Math.hypot(ux,uz);
-    const push=Math.min(R0-d,dt*5)+(R0-d)*0.5;n.x+=ux/ul*push;n.z+=uz/ul*push;
-    if(bumpCd<=0&&P.moving){bumpCd=7;say([[n.who,Math.random()<0.5?'ขอโทษ ๆ หลบให้แล้ว':'เต้ ผ่านไปก่อนเลย']])}
-    if(n.grab>0&&d<0.6)n.grab=Math.min(n.grab,0.2)}
-  const o=NPCS.find(m=>m!==n),ox=n.x-o.x,oz=n.z-o.z,od=Math.hypot(ox,oz);if(od<0.6&&od>0.001){n.x+=ox/od*(0.6-od)*0.5;n.z+=oz/od*(0.6-od)*0.5}
-  const q={x:n.x,z:n.z};resolve(q,0.28);n.x=q.x;n.z=q.z;h.root.position.set(n.x,0,n.z);
+  const yd=npcYield(n,dt);if(n.grab>0&&yd<0.6)n.grab=Math.min(n.grab,0.2);npcSep(n);
   if(moving){if(Math.hypot(n.x-n.lx,n.z-n.lz)<n.spd*dt*0.3)n.stuck=(n.stuck||0)+dt;else n.stuck=0;if(n.stuck>1.2){n.stuck=0;n.spot=-1;npcGo(n)}}n.lx=n.x;n.lz=n.z}
 function findPick(){camera.getWorldDirection(camDir);let best=null,bd=0.8;const o=camera.position;
   for(const it of LOOT){if(it.taken)continue;const p=it.g.position,dx=p.x-o.x,dy=p.y-o.y,dz=p.z-o.z,h=Math.hypot(dx,dz);if(h>2.1)continue;const l=Math.hypot(h,dy);const dot=(dx*camDir.x+dy*camDir.y+dz*camDir.z)/l;if(dot>bd){bd=dot;best=it}}
@@ -1009,9 +1079,76 @@ function updShop(dt){shopT-=dt;bumpCd-=dt;for(const n of NPCS)updNPC(n,dt);
   if(left<20){bangT-=dt;if(bangT<=0){bangT=left<9?0.8:1.8;if(AC){burst(0.35,140,0.7,0.9,'lowpass');if(Math.random()<0.5)sfx.groan(0.3,0)}shake=Math.max(shake,0.08)}}
   const sk=Math.max(0,bangT-(left<9?0.5:1.5))*4;shutter.position.z=S3Z-12.02+Math.sin(tNow*50)*0.02*sk;
   pickT=findPick();for(const it of LOOT)if(!it.taken)it.g.scale.setScalar(it===pickT?1.15+Math.sin(tNow*8)*0.06:1);
-  const pk=$('#pick');if(pickT){pk.innerHTML='';const b=document.createElement('b');b.textContent=isTouch?'หยิบ':'[E] หยิบ';pk.append(b,' '+(pickT.k==='ammo'?'กล่องกระสุน ('+pickT.n+' นัด)':ITEM[pickT.k].n));pk.classList.remove('hide')}else pk.classList.add('hide');
+  const pk=$('#pick');if(pickT){pk.innerHTML='';const b=document.createElement('b');b.textContent=pickT.k==='ammo'?'กล่องกระสุน ('+pickT.n+' นัด)':ITEM[pickT.k].n;pk.append(b);if(!isTouch)pk.append(' · กด E');pk.classList.remove('hide')}else pk.classList.add('hide');
   const lab=pickT?'หยิบ':P.wep==='gun'?'ยิง':'แทง';if($('#bAtk').textContent!==lab)$('#bAtk').textContent=lab;
-  if(shopT<=0){closeBag();$('#pick').classList.add('hide');$('#timer').classList.add('hide');playCut(OUT,endChapter)}}
+  if(shopT<=0){closeBag();$('#pick').classList.add('hide');$('#timer').classList.add('hide');playCut(OUT,()=>playCut(BACK,()=>startPart(4,true)))}}
+/* ---------- part 4: reinforce the fence around Ping's house with planks ---------- */
+const FORT_T=50;let fortT=0,fortEnd=false,fortLeft=0,SNAP=null;
+const FS=[[36.5,-38.3,'x',0,1],[31.35,-37,'z',1,0],[31.35,-33,'z',1,0],[31.35,-28.8,'z',1,0],[41.75,-37,'z',-1,0],[41.75,-33,'z',-1,0],[41.75,-28.8,'z',-1,0],[34.2,-20.85,'x',0,-1],[39.2,-20.85,'x',0,-1]].map(([x,z,ax,nx,nz])=>{
+  const sx=OX+x,sz=OZ+z,ghost=add(bx(ax==='x'?1.9:0.06,1.4,ax==='x'?0.06:1.9),new THREE.MeshBasicMaterial({color:0xe8a33a,transparent:true,opacity:0.35,depthWrite:false}),sx,1.0,sz);ghost.visible=false;
+  const pl=new THREE.Group();pl.position.set(sx,0,sz);scene.add(pl);for(const[y,r]of[[0.45,0],[1.45,0],[0.95,0.55]]){const b=add(bx(2,0.18,0.06),mat('#b08a5a'),0,y,0,pl);b.rotation.z=r}if(ax==='z')pl.rotation.y=PI/2;pl.visible=false;
+  return{x:sx,z:sz,ax:sx+nx*0.8,az:sz+nz*0.8,ghost,pl,done:false,claim:null}});
+const RING=[[32.05,-36.2],[32.05,-23.3],[41.2,-23.3],[41.2,-36.2]].map(([x,z])=>[OX+x,OZ+z]);
+function hitsHouse(ax,az,bx,bz){for(let i=0;i<=24;i++){const t=i/24,x=ax+(bx-ax)*t,z=az+(bz-az)*t;if(x>OX+32.15&&x<OX+40.85&&z>OZ-34.35&&z<OZ-25.65)return true}return false}
+function ringPath(ax,az,bx,bz){if(!hitsHouse(ax,az,bx,bz))return[[bx,bz]];
+  const near=(x,z)=>{let bi=0,bd=1e9;RING.forEach(([rx,rz],i)=>{const d=Math.hypot(rx-x,rz-z)+(hitsHouse(x,z,rx,rz)?100:0);if(d<bd){bd=d;bi=i}});return bi};
+  const i=near(ax,az),j=near(bx,bz),n=RING.length,f=[],b=[];for(let k=i;;k=(k+1)%n){f.push(RING[k]);if(k===j)break}for(let k=i;;k=(k+n-1)%n){b.push(RING[k]);if(k===j)break}
+  const len=q=>q.reduce((a,c,k)=>k?a+Math.hypot(c[0]-q[k-1][0],c[1]-q[k-1][1]):a,0);return[...(len(f)<=len(b)?f:b),[bx,bz]]}
+function resetFort(p){const on=p===4;fortT=FORT_T;fortEnd=false;failS=null;
+  for(const sp of FS){sp.done=false;sp.claim=null;sp.ghost.visible=on;sp.pl.visible=false}fortLeft=FS.length;
+  tey.plank.visible=tFr.plank.visible=false;
+  if(on){NPCS[0].x=OX+34.6;NPCS[0].z=OZ-35.4;NPCS[1].x=OX+35.2;NPCS[1].z=OZ-36.8;
+    NPCS.forEach((n,i)=>{n.st='wait';n.t=1.2+i*1.6;n.path=[];n.carry=false;n.spot=null;n.ph=0;n.h.root.position.set(n.x,0,n.z);n.h.root.visible=true;n.lx=n.x;n.lz=n.z});
+    shopZ.forEach((h,i)=>{h.root.visible=true;const sx=OX+47+i*1.7,sz=OZ-42.6+(i%2)*1.3;h.root.position.set(sx,0,sz);h.root.userData.a=[sx,sz];h.root.userData.b=[OX+35.2+i*0.9,OZ-40.15];h.root.userData.ph=Math.random()*6});
+    $('#timer').classList.remove('hide');setObj('เสริมรั้วรอบบ้าน · เหลือ '+fortLeft+' จุด')}}
+function doneSpot(sp){if(sp.done)return;sp.done=true;sp.ghost.visible=false;sp.pl.visible=true;fortLeft--;stats.fence=(stats.fence||0)+1;setObj('เสริมรั้วรอบบ้าน · เหลือ '+fortLeft+' จุด');
+  if(fortLeft<=0&&!fortEnd){fortEnd=true;$('#timer').classList.add('hide');$('#pick').classList.add('hide');pop('เสริมรั้วครบแล้ว!','#9fe0a0');setTimeout(()=>{if(state==='play'&&part===4)playCut(FORT_OK,endChapter)},900)}}
+function fortTarget(){if(P.placeT>0)return null;if(!P.carry)return Math.hypot(P.x-PILE[0],P.z-PILE[1])<2.3?{pile:true}:null;
+  let best=null,bd=1.8;for(const sp of FS){if(sp.done)continue;const d=Math.hypot(P.x-sp.ax,P.z-sp.az);if(d<bd){bd=d;best=sp}}return best?{spot:best}:null}
+function fortAct(){if(part!==4||fortEnd)return false;const a=fortTarget();if(!a)return false;
+  if(a.pile){P.carry=true;sfx.wood();pop('แบกไม้แปรรูป','#e8c890');return true}
+  P.placeT=1.2;P.placeS=a.spot;P.hamT=0;return true}
+function npcYield(n,dt){const dx=n.x-P.x,dz=n.z-P.z,d=Math.hypot(dx,dz)||0.01,R0=0.78;
+  if(d<R0){const fx=-Math.sin(yaw),fz=-Math.cos(yaw);let ux=dx/d,uz=dz/d;const side=fx*uz-fz*ux>0?1:-1;ux+=-fz*side*0.8;uz+=fx*side*0.8;const ul=Math.hypot(ux,uz);
+    const push=Math.min(R0-d,dt*5)+(R0-d)*0.5;n.x+=ux/ul*push;n.z+=uz/ul*push;
+    if(bumpCd<=0&&P.moving){bumpCd=7;say([[n.who,Math.random()<0.5?'ขอโทษ ๆ หลบให้แล้ว':'เต้ ผ่านไปก่อนเลย']])}return d}return 9}
+function npcSep(n){const o=NPCS.find(m=>m!==n),ox=n.x-o.x,oz=n.z-o.z,od=Math.hypot(ox,oz);if(od<0.6&&od>0.001){n.x+=ox/od*(0.6-od)*0.5;n.z+=oz/od*(0.6-od)*0.5}
+  const q={x:n.x,z:n.z};resolve(q,0.28);n.x=q.x;n.z=q.z;n.h.root.position.set(n.x,0,n.z)}
+function fortPickSpot(n){let best=null,bd=1e9;for(const sp of FS){if(sp.done||(sp.claim&&sp.claim!==n))continue;const d=Math.hypot(sp.ax-n.x,sp.az-n.z);if(d<bd){bd=d;best=sp}}
+  if(n.spot&&n.spot.claim===n)n.spot.claim=null;n.spot=best;if(best){best.claim=n;n.path=ringPath(n.x,n.z,best.ax,best.az);n.st='toSpot'}else{n.st='idle';n.path=[]}}
+function updFortNPC(n,dt){const h=n.h;h.plank.visible=n.carry;
+  if(n.st==='wait'||n.st==='idle'){n.t-=dt;pose(h,{});if(n.carry){h.armL.rotation.x=h.armR.rotation.x=-1.0}if(n.st==='wait'&&n.t<=0){n.st='toPile';n.path=ringPath(n.x,n.z,PILE[0]+(n===NPCS[0]?-0.7:0.7),PILE[1]-0.9)}}
+  else if(n.st==='take'||n.st==='place'){n.t-=dt;n.ph+=dt;pose(h,{c:n.st==='take'?0.5:0.2});
+    if(n.st==='place'){h.root.rotation.y=Math.atan2(n.spot.x-n.x,n.spot.z-n.z);h.armL.rotation.x=-1.2;h.armR.rotation.x=-1.7+Math.abs(Math.sin(n.ph*8))*0.9;if(Math.sin(n.ph*8)*Math.sin((n.ph-dt)*8)<0&&Math.random()<0.5)hammer(Math.hypot(n.x-P.x,n.z-P.z))}
+    else{h.root.rotation.y=Math.atan2(PILE[0]-n.x,PILE[1]-n.z);h.armL.rotation.x=h.armR.rotation.x=-0.9}
+    if(n.t<=0){if(n.st==='take'){n.carry=true;fortPickSpot(n)}else{if(!n.spot.done)doneSpot(n.spot);n.spot.claim=null;n.spot=null;n.carry=false;n.st='toPile';n.path=ringPath(n.x,n.z,PILE[0]+(n===NPCS[0]?-0.7:0.7),PILE[1]-0.9)}}}
+  else{if(n.st==='toSpot'&&n.spot&&n.spot.done){fortPickSpot(n)}
+    if(n.path.length){const[tx,tz]=n.path[0];const dx=tx-n.x,dz=tz-n.z,d=Math.hypot(dx,dz);const near=Math.hypot(P.x-n.x,P.z-n.z);const sp=(n.carry?1.35:1.75)*(near<1.5?0.6:1);
+      if(d<0.12){n.path.shift();if(!n.path.length){if(n.st==='toPile'){n.st='take';n.t=1.1}else if(n.st==='toSpot'){n.st='place';n.t=3.6;n.ph=0}}}
+      else{n.x+=dx/d*Math.min(d,sp*dt);n.z+=dz/d*Math.min(d,sp*dt);h.root.rotation.y=Math.atan2(dx,dz)}
+      n.ph+=dt*sp*3;pose(h,{ph:n.ph,amp:0.5,lean:0.1});if(n.carry){h.armL.rotation.x=h.armR.rotation.x=-1.0}}}
+  npcYield(n,dt);npcSep(n)}
+function hammer(d){if(!AC)return;const v=clamp(1-d/22,0.08,1);burst(0.04,2200,2.5,0.55*v);tone(260,170,0.07,0.22*v,'square')}
+function gateBang(){if(!AC)return;tone(330,300,0.2,0.16,'square');burst(0.25,900,3,0.45);burst(0.2,160,0.7,0.6,'lowpass')}
+function updFort(dt){if(fortEnd)return;fortT-=dt;bumpCd-=dt;const left=Math.max(0,fortT),el=$('#timer');el.textContent='เหลือเวลา '+Math.ceil(left)+' วิ';el.classList.toggle('low',left<=12);
+  for(const n of NPCS)updFortNPC(n,dt);
+  for(const sp of FS)if(!sp.done)sp.ghost.material.opacity=0.25+Math.sin(tNow*5)*0.12;
+  if(P.placeT>0){P.placeT-=dt;P.hamT-=dt;if(P.hamT<=0){P.hamT=0.36;hammer(0)}
+    if(P.placeS.done){P.placeT=0}else if(P.placeT<=0){doneSpot(P.placeS);P.carry=false;P.placeS=null}}
+  // zombies come down the alley toward the gate
+  const el2=FORT_T-fortT;shopZ.forEach((h,i)=>{const[a,b]=[h.root.userData.a,h.root.userData.b];const f=clamp((el2-8-i*2)/30,0,1);h.root.position.set(L(a[0],b[0],f),0,L(a[1],b[1],f));
+    if(f<1){h.root.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1]);h.root.userData.ph+=dt*4;pose(h,{ph:h.root.userData.ph,amp:f>0?0.5:0.05,af:1,lean:0.35})}else{h.root.rotation.y=0;pose(h,{af:1,lean:0.3});h.armL.rotation.x=-1.5+Math.abs(Math.sin(tNow*6+i))*0.6;h.armR.rotation.x=-1.5+Math.abs(Math.cos(tNow*6+i))*0.6}
+    if(f>0&&Math.random()<dt*0.25&&AC){const d=Math.hypot(h.root.position.x-P.x,h.root.position.z-P.z);sfx.groan(clamp(0.3-d*0.012,0.04,0.3),0)}});
+  if(el2>40&&Math.random()<dt*1.2)gateBang();
+  if(el2>30&&!TR.find(t=>t.id==='z')){TR.push({id:'z',c:()=>true,f:()=>say([['พี่เตย','ซอมบี้มาถึงหน้าบ้านแล้ว! เร็วเข้า!']])})}
+  // marker + prompt + action button
+  let tx=PILE[0],tz=PILE[1];if(P.carry){let bd=1e9;for(const sp of FS){if(sp.done)continue;const d=Math.hypot(sp.ax-P.x,sp.az-P.z)+(sp.claim?6:0);if(d<bd){bd=d;tx=sp.ax;tz=sp.az}}}
+  WP=[[tx,tz]];wpI=0;
+  const a=fortTarget(),pk=$('#pick');if(a){pk.innerHTML='';const b=document.createElement('b');b.textContent=a.pile?'กองไม้แปรรูป':'รั้วตรงนี้ยังไม่ได้เสริม';pk.append(b);if(!isTouch)pk.append(' · กด E');pk.classList.remove('hide')}else pk.classList.add('hide');
+  const lab=P.placeT>0?'ตอก…':a?(a.pile?'หยิบไม้':'กั้นรั้ว'):P.carry?'แบกไม้':P.wep==='gun'?'ยิง':'แทง';if($('#bAtk').textContent!==lab)$('#bAtk').textContent=lab;
+  if(fortT<=0){fortEnd=true;$('#timer').classList.add('hide');pk.classList.add('hide');failS=FS.find(sp=>!sp.done);
+    playCut(FORT_FAIL,()=>{state='dead';exitLock();$('#deadT').textContent='ไม่ทันเวลา ซอมบี้ข้ามรั้วเข้ามาได้ · ลองวิ่งแบกไม้ให้เร็วขึ้น';show('dead')})}}
+function retryPart(){if(part>=3&&SNAP){P.inv=null;resetGame(part,false);Object.assign(P,{hp:SNAP.hp,st:SNAP.st,ammo:SNAP.ammo,res:SNAP.res,mol:SNAP.mol,inv:{...SNAP.inv}});Object.assign(stats,SNAP.stats);const sn=SNAP;startPart(part,true);SNAP=sn}else startPart(part)}
 // save point (after meeting Tey): kept in memory, and in localStorage when the page allows it
 let SAVE=null;try{SAVE=JSON.parse(localStorage.getItem('undeadNon_save')||'null')}catch(e){}
 function writeSave(){SAVE={part:3,hp:P.hp,st:P.st,ammo:P.ammo,res:P.res,mol:P.mol,inv:{...P.inv},stats:{...stats}};try{localStorage.setItem('undeadNon_save',JSON.stringify(SAVE))}catch(e){}updSaveBtns()}
@@ -1048,6 +1185,7 @@ addEventListener('keydown',e=>{keys[e.code]=true;
   if(e.code==='KeyI'||e.code==='Tab'){toggleBag();e.preventDefault();return}
   if(e.code==='Escape'&&bagOpen){closeBag();return}
   if(e.code==='KeyE'&&part===3&&pickT){takeItem(pickT);return}
+  if(e.code==='KeyE'&&part===4){fortAct();return}
   if(e.code==='KeyC'||e.code==='ControlLeft')toggleCrouch();
   if(e.code==='KeyF')toggleFlash();
   if(e.code==='KeyJ'||e.code==='Space'){attack();e.preventDefault()}
@@ -1093,11 +1231,11 @@ function toggleCrouch(){P.crouch=!P.crouch;$('#bCrouch').classList.toggle('on',P
 function toggleFlash(){P.flash=!P.flash;$('#bFlash').classList.toggle('on',P.flash);sfx.click()}
 function pauseGame(){if(state!=='play')return;closeBag();state='pause';exitLock();show('pause')}
 function resume(){state='play';show(null);last=performance.now()}
-function startPart(p=1,keep=false){resetGame(p,keep);state='play';tae.root.position.y=0;tae.bottle.visible=false;tae.root.visible=false;vm.visible=true;camera.fov=72;camera.updateProjectionMatrix();setEnv(p===3?ENV.shop:ENV.night);show(null);last=performance.now();$('#bAtk').textContent='แทง';renderBag()}
+function startPart(p=1,keep=false){resetGame(p,keep);if(p>=3)SNAP={hp:P.hp,st:P.st,ammo:P.ammo,res:P.res,mol:P.mol,inv:{...P.inv},stats:{...stats}};state='play';tae.root.position.y=0;tae.bottle.visible=false;tae.root.visible=false;vm.visible=true;camera.fov=72;camera.updateProjectionMatrix();setEnv(p===3?ENV.shop:ENV.night);show(null);last=performance.now();$('#bAtk').textContent='แทง';renderBag()}
 function start(cine){initAudio();if(AC&&AC.state==='suspended')AC.resume();
   if(isTouch){try{const el=document.documentElement;el.requestFullscreen&&el.requestFullscreen().catch(()=>{})}catch(e){}}
   if(cine){resetGame(1);playCut(INTRO,()=>startPart(1))}else startPart(1)}
-$('#bStart').onclick=()=>start(true);$('#bQuick').onclick=()=>start(false);$('#bResume').onclick=resume;$('#bRestart').onclick=()=>start(false);$('#bRetry').onclick=()=>startPart(part);$('#bAgain').onclick=()=>loadSave();$('#bNew').onclick=()=>start(false);$('#bCont').onclick=()=>loadSave();$('#bLoad').onclick=()=>loadSave();$('#bReplay').onclick=()=>start(true);
+$('#bStart').onclick=()=>start(true);$('#bQuick').onclick=()=>start(false);$('#bResume').onclick=resume;$('#bRestart').onclick=()=>start(false);$('#bRetry').onclick=()=>retryPart();$('#bAgain').onclick=()=>loadSave();$('#bNew').onclick=()=>start(false);$('#bCont').onclick=()=>loadSave();$('#bLoad').onclick=()=>loadSave();$('#bReplay').onclick=()=>start(true);
 if(isTouch)$('#ctrT').innerHTML='ถือแนวนอน · จอยซ้ายเดิน · ลากจอฝั่งขวาเพื่อหัน<br>ปุ่ม แทง/ยิง · สลับอาวุธ · เล็ง · รีโหลด · ย่อ · วิ่ง · ไฟฉาย · กระเป๋า';
 updSaveBtns();
 
@@ -1111,7 +1249,7 @@ function rayZ(){camera.getWorldDirection(camDir);const o=camera.position,dx=camD
 function findTarget(range,ang){let best=null,bd=1e9;const fx=Math.sin(P.rot),fz=Math.cos(P.rot);
   for(const z of Z){if(z.dead)continue;const dx=z.x-P.x,dz=z.z-P.z,d=Math.hypot(dx,dz);if(d>range)continue;const dot=(dx*fx+dz*fz)/(d||1);
     if((dot>Math.cos(ang)||d<0.9)&&d<bd){bd=d;best=z}}return best}
-function attack(){if(part===3&&pickT)return takeItem(pickT);if(P.wep==='gun')shoot();else knifeAtk()}
+function attack(){if(part===3&&pickT)return takeItem(pickT);if(part===4){if(fortAct()||P.carry)return}if(P.wep==='gun')shoot();else knifeAtk()}
 function knifeAtk(){if(P.atkCd>0||P.dead)return;P.atkCd=0.5;P.atkT=0.32;sfx.knife();
   const z=findTarget(1.9,0.8);if(z)P.hitPend={z,t:0.1}}
 function applyKnife(z){if(z.dead)return;const dx=P.x-z.x,dz=P.z-z.z,d=Math.hypot(dx,dz);if(d>2.3)return;
@@ -1152,18 +1290,18 @@ function updPlayer(dt){
   P.run=P.moving&&(keys.ShiftLeft||keys.ShiftRight||runT)&&P.st>3&&!P.crouch&&!P.aim;
   if(P.run)P.st=Math.max(0,P.st-dt*20);else P.st=Math.min(100,P.st+dt*14);
   if(P.st<=3&&runT){runT=false;$('#bRun').classList.remove('on')}
-  let sp=P.crouch?1.7:P.run?5.2:3.1;sp*=Math.min(1,l*1.2);if(P.aim)sp*=0.6;if(P.atkT>0)sp*=0.5;
+  let sp=P.crouch?1.7:P.run?5.2:3.1;sp*=Math.min(1,l*1.2);if(P.aim)sp*=0.6;if(P.atkT>0)sp*=0.5;if(P.placeT>0)sp=0;
   P.rot=Math.atan2(-Math.sin(yaw),-Math.cos(yaw));
   if(P.moving){const fx=-Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=-Math.sin(yaw);const dx=fx*my+rx*mx,dz=fz*my+rz*mx,dl=Math.hypot(dx,dz)||1;
     P.x+=dx/dl*sp*dt;P.z+=dz/dl*sp*dt;P.ph+=dt*sp*2.4;
-    P.stepT-=dt*sp;if(P.stepT<=0){P.stepT=1.15;sfx.step(P.crouch?0.02:P.run?0.14:0.06)}}
+    P.stepT-=dt*sp;if(P.stepT<=0){P.stepT=1.15;sfx.step(P.crouch?0.03:P.run?0.13:0.08)}}
   resolve(P,0.32);
   P.atkCd-=dt;P.gunCd-=dt;P.atkT-=dt;P.swap-=dt;P.recoil=Math.max(0,P.recoil-dt*6);
   if(P.reload>0){P.reload-=dt;if(P.reload<=0){const n=Math.min(7-P.ammo,P.res);P.ammo+=n;P.res-=n}}
   if(P.hitPend){P.hitPend.t-=dt;if(P.hitPend.t<=0){applyKnife(P.hitPend.z);P.hitPend=null}}
   P.safe+=dt;if(P.safe>8&&P.hp<100)P.hp=Math.min(100,P.hp+dt*2);
   // viewmodel
-  const gunOn=P.wep==='gun',ads=gunOn&&P.aim;vKnife.visible=!gunOn;vGun.visible=gunOn;vmL.visible=gunOn&&ads;
+  const gunOn=P.wep==='gun',ads=gunOn&&P.aim;vKnife.visible=!gunOn;vGun.visible=gunOn;vmL.visible=gunOn&&ads;vmArm.visible=!P.carry;vPlank.visible=!!P.carry;
   const bob=P.moving?Math.sin(P.ph)*(P.run?0.03:0.015):Math.sin(tNow*1.5)*0.004;
   const tx=ads?0:0.24,ty=(ads?-0.215:-0.25)+bob*(ads?0.3:1)-Math.max(0,P.swap)*1.2-(P.reload>0?Math.sin(clamp(P.reload/1.5,0,1)*PI)*0.18:0),tz=ads?-0.36:-0.42;
   const kk=Math.min(1,dt*14);vm.position.x+=(tx-vm.position.x)*kk;vm.position.y+=(ty-vm.position.y)*kk;vm.position.z+=(tz-vm.position.z)*kk;
@@ -1266,11 +1404,22 @@ function updEnv(dt){
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t-=dt;p.vy-=dt*9;p.m.position.x+=p.vx*dt;p.m.position.y=Math.max(0.03,p.m.position.y+p.vy*dt);p.m.position.z+=p.vz*dt;if(p.t<=0){scene.remove(p.m);parts.splice(i,1)}}
   if(popT>0){popT-=dt;if(popT<=0)$('#pop').style.opacity=0}
 }
+// ambient: night insects outdoors, fire crackle near flames
+let crickets=[0.5,1.3,2.1],crkPan=[-0.7,0.4,0.9];
+function chirp(pan,vol){if(!AC)return;const t0=AC.currentTime,f=R(4200,4800),n=2+(Math.random()*3|0);
+  for(let i=0;i<n;i++){const t=t0+i*0.06,o=AC.createOscillator();o.frequency.value=f;const g=AC.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t+0.04);
+    let nd=o.connect(g);if(AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=pan;nd=nd.connect(p)}nd.connect(master);o.start(t);o.stop(t+0.05)}}
+function updAudio(dt){if(!AC||state!=='play')return;
+  if(part!==3)for(let i=0;i<crickets.length;i++){crickets[i]-=dt;if(crickets[i]<=0){crickets[i]=R(0.35,1.4)*(Math.random()<0.15?3:1);chirp(crkPan[i]+R(-0.2,0.2),R(0.02,0.045))}}
+  let fd=1e9;for(const f of fzs)fd=Math.min(fd,Math.hypot(f.x-P.x,f.z-P.z));for(const z of Z)if(!z.dead&&z.burn>0)fd=Math.min(fd,Math.hypot(z.x-P.x,z.z-P.z));
+  if(part===1)fd=Math.min(fd,Math.hypot(50-P.x,-136-P.z));
+  if(fd<26){const v=clamp(1-fd/26,0,1);if(Math.random()<dt*(6+22*v))sfx.crackle(0.05+0.4*v*v)}}
+const unlockA=()=>{if(AC&&AC.state==='suspended')AC.resume()};addEventListener('pointerdown',unlockA);addEventListener('touchend',unlockA);addEventListener('keydown',unlockA);
 let last=performance.now();
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(0.05,(now-last)/1000);last=now;tNow+=dt;
   if(state==='play'||state==='dying'){
-    if(state==='play'){stats.time+=dt;updPlayer(dt);for(const t of TR)if(!t.done&&t.c()){t.done=true;t.f();if(state!=='play')break}if(part===3&&state==='play')updShop(dt)}else updPlayer(dt);
-    if(state==='play'||state==='dying'){updMols(dt);updZombies(dt);updCamera(dt);updHUD();updSub(dt)}}
+    if(state==='play'){stats.time+=dt;updPlayer(dt);for(const t of TR)if(!t.done&&t.c()){t.done=true;t.f();if(state!=='play')break}if(part===3&&state==='play')updShop(dt);if(part===4&&state==='play')updFort(dt)}else updPlayer(dt);
+    if(state==='play'||state==='dying'){updMols(dt);updZombies(dt);updCamera(dt);updHUD();updSub(dt);updAudio(dt)}}
   else if(state==='cut'){updCut(dt)}
   else if(state==='title'){const t=tNow*0.12;camera.position.set(Math.sin(t)*1.4,2.2+Math.sin(t*0.7)*0.2,3.2);camera.lookAt(0,1.3,-14);updZombies(0);key(0.3,1.6,1.2,0,0.3,-6,2.3,0.45)}
   if(camera.position.x>100&&camera.position.x<230)updCity(dt);updEnv(dt);renderer.render(scene,camera)}
