@@ -55,6 +55,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#ffffff45}
 #btns{position:absolute;right:max(16px,3vw);bottom:max(14px,5vh);display:grid;grid-template-columns:repeat(4,auto);gap:10px;align-items:end;pointer-events:auto}
 .tb{width:60px;height:60px;border-radius:50%;background:#000a;border:2px solid #fff6;color:#fff;font:600 14px Kanit,sans-serif;display:grid;place-items:center;padding:0;touch-action:none}
+.tb.ghost{visibility:hidden}
 .tb.on{background:var(--acc);color:#140f08;border-color:var(--acc)}
 .tb.big{width:80px;height:80px;font-size:17px;background:#7a1a12cc;border-color:#ff8a70}
 #bPause{position:absolute;right:14px;top:96px;pointer-events:auto;width:44px;height:44px;font-size:16px}
@@ -79,6 +80,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .stats div{font-size:13px;opacity:.85}.stats b{display:block;font-size:28px;color:var(--acc)}
 #rot{position:fixed;inset:0;background:#0f0d0b;display:none;place-items:center;text-align:center;padding:30px;z-index:9;font-size:20px}
 @media (orientation:portrait) and (pointer:coarse){#rot{display:grid}}
+@media (pointer:coarse){#sub{bottom:auto;top:26%;font-size:16px}#pop{top:18%}}
 @media (max-width:760px),(max-height:480px){.panel{grid-template-columns:1fr}.story{max-height:none}.scr{place-items:start center}#hint{display:none}#obj{font-size:13px}}
 #load{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:18px;opacity:.8}
 </style>
@@ -107,7 +109,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <div id="joy"><div id="knob"></div></div>
   <button class="tb" id="bPause">II</button>
   <div id="btns">
-    <button class="tb hide" id="bMol">ขวด</button>
+    <button class="tb ghost" id="bMol">ขวด</button>
     <button class="tb" id="bFlash">ไฟฉาย</button>
     <button class="tb" id="bRun">วิ่ง</button>
     <button class="tb" id="bCrouch">ย่อ</button>
@@ -591,8 +593,8 @@ car(OX+6,OZ+9,0.4,'#c8c8c8');car(OX+18,OZ+18,PI/2+0.3,'#8a1a1a');car(OX+30,OZ+8,
 const cityFires=[[OX+30,OZ+8],[OX+10,OZ+22]];for(const[fx,fz2]of cityFires)for(let i=0;i<6;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:fireTex,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,fog:false}));s.position.set(fx+R(-1,1),R(0.6,1.8),fz2+R(-1,1));scene.add(s);fires.push({s,ph:R(0,6),b:s.position.y})}
 const civs=[],szs=[];
 for(let i=0;i<16;i++){const h=makeHuman({skin:pick(['#b07a52','#c8a080','#9a6a48','#a0643c']),shirt:pick(['#d0a040','#3a4a6a','#e8e0d0','#6a3a3a','#2a5a4a','#c84a8a']),pants:pick(['#2a2a30','#1f2a44','#3a3428']),longPants:rnd()<0.5,mask:rnd()<0.5});scene.add(h.root);
-  civs.push({h,x:OX+R(0,40),z:OZ+R(4,24),tx:OX+R(0,40),tz:OZ+R(4,24),sp:R(3.6,5.6),ph:R(0,6)})}
-for(let i=0;i<7;i++){const h=makeZombie();scene.add(h.root);szs.push({h,x:OX+R(0,40),z:OZ+R(4,24),ph:R(0,6)})}
+  const c={h,x:OX+R(0,40),z:OZ+R(4,24),tx:OX+R(0,40),tz:OZ+R(4,24),sp:R(3.6,5.6),ph:R(0,6)};h.root.position.set(c.x,0,c.z);civs.push(c)}
+for(let i=0;i<7;i++){const h=makeZombie();scene.add(h.root);const zz={h,x:OX+R(0,40),z:OZ+R(4,24),ph:R(0,6)};h.root.position.set(zz.x,0,zz.z);szs.push(zz)}
 function updCity(dt){for(const c of civs){const dx=c.tx-c.x,dz=c.tz-c.z,d=Math.hypot(dx,dz);if(d<0.8){c.tx=OX+R(-2,42);c.tz=OZ+R(3,25)}else{c.x+=dx/d*c.sp*dt;c.z+=dz/d*c.sp*dt;c.h.root.rotation.y=Math.atan2(dx,dz)}
     c.ph+=dt*c.sp*2.6;c.h.root.position.set(c.x,0,c.z);pose(c.h,{ph:c.ph,amp:0.9,lean:0.25});if(c.sp>5){c.h.armL.rotation.x=-2.6;c.h.armR.rotation.x=-2.5}}
   for(const z of szs){let b=null,bd=1e9;for(const c of civs){const d=Math.hypot(c.x-z.x,c.z-z.z);if(d<bd){bd=d;b=c}}const dx=b.x-z.x,dz=b.z-z.z;if(bd>1){z.x+=dx/bd*2.2*dt;z.z+=dz/bd*2.2*dt}z.h.root.rotation.y=Math.atan2(dx,dz);z.ph+=dt*6;z.h.root.position.set(z.x,0,z.z);pose(z.h,{ph:z.ph,amp:0.6,af:1,lean:0.35})}}
@@ -674,7 +676,7 @@ function resetGame(p=1,keep=false){
   if(p===2){P.x=OX+2.4;P.z=OZ-3;yaw=-PI/2;WP=WP2;setNav(PL2);fireHome.set(OX+30,2,OZ+8)}else{yaw=0;WP=WP1;setNav(PL1);fireHome.set(50,2,-136)}
   fireL.position.copy(fireHome);spawnAll(p);setupTriggers(p);
   setObj(p===2?'ข้ามตึก ลงตรอก ไปบ้านเพื่อนพี่เตย':'ไปบ้านเพื่อนพี่เตย · ตามสี่เหลี่ยมนำทาง');
-  $('#fade').style.opacity=0;$('#bCrouch').classList.remove('on');$('#bRun').classList.remove('on');$('#bFlash').classList.add('on');$('#bAim').classList.remove('on');$('#bMol').classList.toggle('hide',p!==2);runT=false;
+  $('#fade').style.opacity=0;$('#bCrouch').classList.remove('on');$('#bRun').classList.remove('on');$('#bFlash').classList.add('on');$('#bAim').classList.remove('on');$('#bMol').classList.toggle('ghost',p!==2);runT=false;
   subQ=[];subT=0;$('#sub').style.opacity=0;
 }
 function setObj(t){$('#objT').textContent=t}
