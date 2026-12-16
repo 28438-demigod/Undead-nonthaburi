@@ -467,8 +467,16 @@ function spawnZ(x,z,rot,state,horde){
   h.root.position.set(x,0,z);scene.add(h.root);
   const o={h,mk,x,z,rot,state,hx:x,hz:z,hp:100,sus:0,lx:x,lz:z,atk:0,atkA:0,stag:0,kx:0,kz:0,ph:R(0,6),los:false,losT:R(0,0.3),nolos:0,wt:R(1,4),tx:x,tz:z,horde:!!horde,dead:false,dt:0,groan:R(2,8),limp:R(0.5,1),spd:horde?R(2.4,2.9):R(2.1,2.6),eatPh:R(0,6),sc:h.body.scale.x};
   Z.push(o);return o}
+// soldier zombie: helmet stops the first headshot, the vest soaks body shots, no silent knife kill
+function makeSoldierZ(o){const h=o.h,ol=mat('#4a5236'),vm=mat('#2f3526'),hm=mat('#3e4630',{shininess:30});
+  h.torso.children[0].material=ol;h.hips.children[0].material=mat('#454a34');for(const a of[h.armL,h.armR])a.children[0].material=ol;
+  add(bx(0.46,0.44,0.32),vm,0,0.31,0,h.torso);for(const x of[-0.12,0,0.12])add(bx(0.1,0.12,0.06),mat('#3a4230'),x,0.2,0.18,h.torso);add(bx(0.2,0.08,0.05),mat('#22261a'),0.08,0.46,0.17,h.torso);
+  const hg=new THREE.Group();add(bx(0.29,0.13,0.31),hm,0,0.21,0,hg);add(bx(0.34,0.035,0.36),hm,0,0.15,0,hg);add(bx(0.08,0.05,0.03),mat('#1a1a1a'),0,0.23,0.16,hg);h.head.add(hg);
+  o.helmet=hg;o.armor=true;o.hp=240;o.spd=R(2.4,2.7);o.popT=0;return o}
+function armorPop(z,t,c){if(tNow-(z.popT||0)>1.4){z.popT=tNow;pop(t,c||'#ffd27a')}}
+function clang(){if(AC){tone(2400,1500,0.12,0.18,'square');tone(900,600,0.18,0.12,'triangle')}}
 const SPAWNS=[[1.2,-15,PI,'idle'],[-1.6,-29.2,PI/2,'eat'],[1.5,-44,PI,'wander'],[-0.5,-58,0.6,'idle'],[13,-63.6,PI/2,'idle'],[24,-62,-PI/2,'wander'],[33.5,-64.5,PI/2+0.4,'eat'],[40,-76,PI,'idle'],[39,-89,0,'wander'],[41.5,-96,PI+0.5,'idle'],[41.5,-124.5,PI,'idle']];
-function spawnAll(p){for(const z of Z)scene.remove(z.h.root);Z.length=0;seed=p===2?321:99;if(p===5){for(const[x,z,r,st]of SPAWNS5)spawnZ(OX+x,OZ+z,r,st);return}if(p===9||p===10){for(const[x,z,r,st]of(p===9?SPAWNS9:SPAWNS10))spawnZ((p===9?GK:MK).ox+x,z,r,st);return}if(p===8){for(const[x,z,r,st]of SPAWNS8){const o=spawnZ(HX+x,HZ+z,r,st);o.h.root.position.y=gY(o.x,o.z)}return}if(p>=3)return;
+function spawnAll(p){for(const z of Z)scene.remove(z.h.root);Z.length=0;seed=p===2?321:99;if(p===5){for(const[x,z,r,st]of SPAWNS5)spawnZ(OX+x,OZ+z,r,st);return}if(p===9||p===10){for(const[x,z,r,st,kind]of(p===9?SPAWNS9:SPAWNS10)){const o=spawnZ((p===9?GK:MK).ox+x,z,r,st);if(kind==='soldier')makeSoldierZ(o)}return}if(p===8){for(const[x,z,r,st]of SPAWNS8){const o=spawnZ(HX+x,HZ+z,r,st);o.h.root.position.y=gY(o.x,o.z)}return}if(p>=3)return;
   if(p===2){for(const[x,z,r,st]of SPAWNS2)spawnZ(OX+x,OZ+z,r,st);return}
   for(const s of SPAWNS)spawnZ(...s);
   for(let i=0;i<20;i++)spawnZ(R(16,70),R(-144,-131),R(-PI,PI),rnd()<0.6?'wander':'idle',true)}{const c1=makeHuman({skin:'#a07a5a',shirt:'#3a6a9a',pants:'#333'});c1.body.rotation.x=-PI/2;c1.root.position.set(-1.0,0.12,-29.4);c1.root.rotation.y=PI/2;scene.add(c1.root);
@@ -850,7 +858,7 @@ function setupTriggers(p){if(p===2){const lx=()=>P.x-OX,lz=()=>P.z-OZ;TR=[
   if(p===5){TR=[{c:()=>true,f:()=>say([['เต้','รถจอดอยู่ซอยหลังบ้านนี่แหละ… ไปทางขวาแล้วเลี้ยวซ้าย'],['','หนีไปขึ้นรถ · ยิ่งช้า ซอมบี้ยิ่งมาเพิ่ม · พี่เตยกับพี่ผิงจะเดินตามเต้'],['พี่เตย','เงียบ ๆ นะเต้ อย่าให้มันรู้ตัว']])}];return}
   if(p===9){TR=[{c:()=>true,f:()=>say([['พี่เตย','พี่กับผิงถือแกลลอนรออยู่ที่รถนะ'],['','เดินไปที่รถที่จอดทิ้งไว้ แล้วกดปุ่ม ดูดน้ำมัน · ระหว่างดูดจะขยับไม่ได้ ระวังซอมบี้รอบปั๊ม']])}];return}
   if(p===10){const lx=()=>P.x-MK.ox,lz=()=>P.z-MK.oz;TR=[{c:()=>true,f:()=>say([['','เข้าไปหากล่องวิทยุสื่อสารในร้านอิเล็กทรอนิกส์ · จอนเฝ้ารถอยู่']])},
-    {c:()=>lx()>6.2&&lz()<-22&&lz()>-32,f:()=>say([['เต้','ข้างในมืดชะมัด… เปิดไฟฉายดีกว่า']])},{c:()=>lx()>16.2,f:()=>say([['เต้','ห้องซ่อม… ระวังตัวไว้']])},{c:()=>lx()>24.6,f:()=>say([['เต้','โกดังยาวขนาดนี้… ซอมบี้เพียบเลย เตรียมปืนไว้']])},{c:()=>lx()>48.2,f:()=>say([['เต้','ห้องเก็บของ… กล่องน่าจะอยู่แถวนี้']])}];return}
+    {c:()=>lx()>6.2&&lz()<-22&&lz()>-32,f:()=>say([['เต้','ข้างในมืดชะมัด… เปิดไฟฉายดีกว่า']])},{c:()=>lx()>16.2,f:()=>say([['เต้','ห้องซ่อม… ระวังตัวไว้']])},{c:()=>lx()>24.6,f:()=>say([['เต้','โกดังยาวขนาดนี้… ซอมบี้เพียบเลย เตรียมปืนไว้'],['เต้','เดี๋ยวนะ… นั่นมันซอมบี้ทหารนี่! ใส่หมวกใส่เกราะด้วย'],['','ซอมบี้ทหาร: ยิงตัวไม่ค่อยเข้า แทงไม่เข้า · ยิงหมวกให้หลุดก่อน แล้วยิงหัวซ้ำ']])},{c:()=>lx()>48.2,f:()=>say([['เต้','ห้องเก็บของ… กล่องน่าจะอยู่แถวนี้']])}];return}
   if(p===8){const lx=()=>P.x-HX,lz=()=>P.z-HZ;TR=[
     {c:()=>true,f:()=>say([['จอน','มืดชิบ… เต้นำไปเลย เดี๋ยวกูเดินตามหลังพวกผู้หญิงเอง'],['','เคลียร์ซอมบี้ทางขึ้นไปชั้น 3 · จอน พี่เตย พี่ผิงจะเดินตามเต้ · ไฟฉาย: F'],['พี่เตย','เงียบ ๆ นะเต้ ปืนเสียงดัง ซอมบี้ทั้งตึกจะได้ยิน']])},
     {c:()=>lx()>12&&lz()<-6,f:()=>say([['เต้','ทางหนีไฟอยู่ตรงนี้… ขึ้นบันไดไปชั้น 2']])},
@@ -2287,7 +2295,7 @@ const M10={got:false,done:false,box:null};
   for(let k=0;k<6;k++){const a=R(0,PI*2),r=R(0.2,0.9),sz=R(0.05,0.13);const m=add(bx(sz,sz*0.6,sz*R(0.8,1.4)),goreM[k%goreM.length],hp.x+Math.cos(a)*r,0.03,hp.z+Math.sin(a)*r,mkG);m.rotation.y=R(0,PI)}}
  K.car(-2.6,-44,0.2,'#5a6a7a');K.car(2.4,-58,-0.15,'#d8d0c0');bags(1905.3,-38);bags(1897,-20)}
 colRot(1900+2.2,-27,1.9,4.3,0,false);
-const SPAWNS10=[[-12,-30,1,'wander'],[-2,-40,0,'wander'],[2.4,-48,PI,'idle'],[-1.5,-62,0.5,'wander'],[8.4,-29.4,-PI/2,'idle'],[12.6,-24.6,PI,'wander'],[14.8,-27.6,PI/2,'idle'],[18.4,-26.4,-PI/2,'eat'],[21.6,-29.6,0,'idle'],[22.4,-24.2,PI,'wander'],[26.8,-26.4,PI/2,'idle'],[29.8,-23.8,-PI/2,'wander'],[33.4,-27.2,-PI/2,'idle'],[33.2,-30.5,0,'eat'],[37.2,-27.6,PI/2,'wander'],[40.4,-24.2,-PI/2,'idle'],[40.4,-30.5,PI,'idle'],[44,-26.8,-PI/2,'wander'],[46.6,-29.8,PI/2,'idle'],[50.4,-25.2,-PI/2,'idle'],[51.6,-29,PI,'idle']];
+const SPAWNS10=[[-12,-30,1,'wander'],[-2,-40,0,'wander'],[2.4,-48,PI,'idle'],[-1.5,-62,0.5,'wander'],[8.4,-29.4,-PI/2,'idle'],[12.6,-24.6,PI,'wander'],[14.8,-27.6,PI/2,'idle'],[18.4,-26.4,-PI/2,'eat'],[21.6,-29.6,0,'idle'],[22.4,-24.2,PI,'wander'],[26.8,-26.4,PI/2,'idle'],[29.8,-23.8,-PI/2,'wander'],[33.4,-27.2,-PI/2,'idle'],[33.2,-30.5,0,'eat'],[37.2,-27.6,PI/2,'idle','soldier'],[40.4,-24.2,-PI/2,'idle'],[40.4,-30.5,PI,'idle'],[44,-26.8,-PI/2,'wander'],[46.6,-29.8,PI/2,'idle'],[50.4,-25.2,-PI/2,'idle'],[51.6,-29,PI,'idle','soldier']];
 const inShop=(x,z)=>{const lx=x-MK.ox,lz=z-MK.oz;return lx>6.1&&lx<54&&lz>-32&&lz<-22};
 let envK=0;
 function resetMkt(p){const on=p===10;mkG.visible=on;M10.got=false;M10.done=false;M10.box.visible=true;envK=0;if(!on)return;carAt(MK,2.2,-27,PI);putT(MK,jon,0.4,-24.2,0.6);jon.band.visible=true;jon.cut.visible=false;jon.bruise.visible=stats.choice==='tie';tae.knife.visible=true}
@@ -2447,6 +2455,7 @@ function knifeAtk(){if(P.atkCd>0||P.dead)return;P.atkCd=0.5;P.atkT=0.32;sfx.knif
 function applyKnife(z){if(z.dead)return;const dx=P.x-z.x,dz=P.z-z.z,d=Math.hypot(dx,dz);if(d>2.3)return;
   const behind=(Math.sin(z.rot)*dx+Math.cos(z.rot)*dz)/(d||1)<-0.15;
   sfx.hit();bleed(z.x,1.3,z.z,12);shake=0.1;
+  if(z.armor){z.hp-=30;z.stag=0.4;clang();if(z.hp<=0)killZ(z,false);else{alertZ(z);armorPop(z,'แทงไม่เข้า! เกราะหนาเกิน')}return}
   if(z.state!=='chase'&&(behind||z.state==='eat'||P.crouch&&z.sus<0.5)){killZ(z,true);pop('ลอบฆ่า!');return}
   z.hp-=50;z.stag=0.55;z.kx=-dx/d*3;z.kz=-dz/d*3;if(z.hp<=0)killZ(z,false);else alertZ(z)}
 function killZ(z,sneak){z.dead=true;if(z.fl)z.fl.visible=false;z.dt=0;z.mk.visible=false;stats.kills++;if(sneak)stats.stealth++;blood(z.x,z.z,1.1).position.y+=gY(z.x,z.z);noise(z.x,z.z,sneak?1.5:4,false)}
@@ -2460,7 +2469,9 @@ function shoot(){if(P.gunCd>0||P.dead||P.reload>0||P.swap>0)return;
   flashL.position.set(P.x+Math.sin(P.rot)*0.8,1.4,P.z+Math.cos(P.rot)*0.8);flashL.intensity=4;muzzle.visible=true;setTimeout(()=>muzzle.visible=false,50);
   const h=rayZ();
   if(h){const z=h.z;bleed(z.x,h.head?1.65:1.2,z.z,h.head?22:14);sfx.hit();
-    if(h.head){stats.heads++;killZ(z,false);pop('เฮดช็อต!')}else{z.hp-=60;z.stag=0.4;const d=Math.hypot(z.x-P.x,z.z-P.z)||1;z.kx=(z.x-P.x)/d*2;z.kz=(z.z-P.z)/d*2;if(z.hp<=0)killZ(z,false);else alertZ(z)}}
+    if(z.armor&&h.head&&z.helmet.visible){z.helmet.visible=false;z.stag=0.6;clang();alertZ(z);pop('หมวกกระเด็น! ยิงหัวอีกที!','#ffd27a')}
+    else if(z.armor&&!h.head){z.hp-=25;z.stag=0.25;clang();if(z.hp<=0)killZ(z,false);else{alertZ(z);armorPop(z,'เกราะกันกระสุน! เล็งหัว!')}}
+    else if(h.head){stats.heads++;killZ(z,false);pop('เฮดช็อต!')}else{z.hp-=60;z.stag=0.4;const d=Math.hypot(z.x-P.x,z.z-P.z)||1;z.kx=(z.x-P.x)/d*2;z.kz=(z.z-P.z)/d*2;if(z.hp<=0)killZ(z,false);else alertZ(z)}}
   noise(P.x,P.z,48,true);
   if(!gunHint){gunHint=true;setTimeout(()=>pop('เสียงปืนดังไปทั่วซอย!','#ff6a4a'),350)}
   if(P.ammo===0&&P.res>0)setTimeout(startReload,400)}
