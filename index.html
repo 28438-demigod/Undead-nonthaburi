@@ -178,7 +178,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 <div class="scr hide" id="pause"><div class="mid"><h2>หยุดเกม</h2><p>ซอมบี้ยังรออยู่ในความมืด</p><button class="main" id="bResume">เล่นต่อ</button><button class="ghost hide" id="bLoad">กลับจุดเซฟ</button><button class="ghost" id="bRestart">เริ่มบทใหม่</button></div></div>
 <div class="scr hide" id="dead"><div class="mid"><h2 style="color:var(--red)">เต้ไม่รอด…</h2><p id="deadT">พี่เตยยังรออยู่ ลองอีกครั้ง</p><button class="main" id="bRetry">ลองใหม่</button></div></div>
-<div class="scr hide" id="end"><div class="mid"><h2>บทที่ 1 · ยังไม่จบ</h2><p>เต้พาพี่เตยกับพี่ผิงหนีออกทางหลังบ้าน ขับรถฝ่าซอมบี้ไปตามถนนใหญ่ เจอโจรดักปล้น แล้วได้จอนเพื่อนสนิทมาช่วยไว้… ตอนนี้ทุกคนกำลังมุ่งหน้าไปบางม่วง</p><div class="stats" id="stats"></div><p style="opacity:.7;font-size:14px">โปรดติดตามตอนต่อไป</p><button class="main" id="bAgain">เล่นต่อจากจุดเซฟ</button><button class="ghost" id="bNew">เริ่มใหม่ตั้งแต่ต้น</button><button class="ghost" id="bReplay">ดูคัทซีนตั้งแต่ต้น</button></div></div>
+<div class="scr hide" id="end"><div class="mid"><h2>บทที่ 1 · จบวันแรก</h2><p>เต้พาพี่เตยกับพี่ผิงหนีออกทางหลังบ้าน ขับรถฝ่าซอมบี้ เจอโจรดักปล้น แล้วได้จอนมาช่วยไว้… ระหว่างทางไปบางม่วง จอนง่วงจนขับต่อไม่ไหว ทุกคนจึงแวะโรงแรมลับที่ซ่อนอยู่หลังต้นไม้ เคลียร์ซอมบี้ขึ้นไปห้องสวีทชั้น 3 แล้วดันตู้มาขวางประตูไว้ ได้พักกันเสียที</p><div class="stats" id="stats"></div><p style="opacity:.7;font-size:14px">โปรดติดตามตอนต่อไป</p><button class="main" id="bAgain">เล่นต่อจากจุดเซฟ</button><button class="ghost" id="bNew">เริ่มใหม่ตั้งแต่ต้น</button><button class="ghost" id="bReplay">ดูคัทซีนตั้งแต่ต้น</button></div></div>
 <div id="xf"></div><div id="cine" class="hide"><div id="card" class="hide"></div><div id="cineFade"></div><div id="cap"></div><button id="bSkip">ข้ามคัทซีน ▶▶</button></div>
 <div id="qte" class="hide"><div class="qb"><div id="qtT">แตะจอรัว ๆ !</div><div class="qbar"><i id="qtB"></i></div><small><span>◀ โจรแย่งได้</span><span>เต้แย่งคืน ▶</span></small></div></div>
 <div id="rot">หมุนโทรศัพท์เป็นแนวนอน<br>เพื่อเล่นเกม</div>
@@ -466,7 +466,7 @@ function spawnZ(x,z,rot,state,horde){
   const o={h,mk,x,z,rot,state,hx:x,hz:z,hp:100,sus:0,lx:x,lz:z,atk:0,atkA:0,stag:0,kx:0,kz:0,ph:R(0,6),los:false,losT:R(0,0.3),nolos:0,wt:R(1,4),tx:x,tz:z,horde:!!horde,dead:false,dt:0,groan:R(2,8),limp:R(0.5,1),spd:horde?R(2.4,2.9):R(2.1,2.6),eatPh:R(0,6),sc:h.body.scale.x};
   Z.push(o);return o}
 const SPAWNS=[[1.2,-15,PI,'idle'],[-1.6,-29.2,PI/2,'eat'],[1.5,-44,PI,'wander'],[-0.5,-58,0.6,'idle'],[13,-63.6,PI/2,'idle'],[24,-62,-PI/2,'wander'],[33.5,-64.5,PI/2+0.4,'eat'],[40,-76,PI,'idle'],[39,-89,0,'wander'],[41.5,-96,PI+0.5,'idle'],[41.5,-124.5,PI,'idle']];
-function spawnAll(p){for(const z of Z)scene.remove(z.h.root);Z.length=0;seed=p===2?321:99;if(p===5){for(const[x,z,r,st]of SPAWNS5)spawnZ(OX+x,OZ+z,r,st);return}if(p>=3)return;
+function spawnAll(p){for(const z of Z)scene.remove(z.h.root);Z.length=0;seed=p===2?321:99;if(p===5){for(const[x,z,r,st]of SPAWNS5)spawnZ(OX+x,OZ+z,r,st);return}if(p===8){for(const[x,z,r,st]of SPAWNS8){const o=spawnZ(HX+x,HZ+z,r,st);o.h.root.position.y=gY(o.x,o.z)}return}if(p>=3)return;
   if(p===2){for(const[x,z,r,st]of SPAWNS2)spawnZ(OX+x,OZ+z,r,st);return}
   for(const s of SPAWNS)spawnZ(...s);
   for(let i=0;i<20;i++)spawnZ(R(16,70),R(-144,-131),R(-PI,PI),rnd()<0.6?'wander':'idle',true)}{const c1=makeHuman({skin:'#a07a5a',shirt:'#3a6a9a',pants:'#333'});c1.body.rotation.x=-PI/2;c1.root.position.set(-1.0,0.12,-29.4);c1.root.rotation.y=PI/2;scene.add(c1.root);
@@ -570,7 +570,7 @@ const pm2=at2(makePM(),SX+0.5,-402.4,0.3);add(bx(0.05,0.11,0.02),mat('#111'),0,-
 
 /* ---------- chapter 1 part 2: rooftops + back alley (offset OX,OZ) ---------- */
 const OX=140,OZ=-30,UPY=3.2;
-function gY(x,z){const lx=x-OX,lz=z-OZ;if(lx>-0.5&&lx<30.5){if(lz>-10.4&&lz<0.4&&(lx<14.4||lx>19.6||(lz>-3.6&&lz<-2.4)))return UPY;if(lx>25.9&&lx<30.1&&lz<=-10.4&&lz>-18)return UPY*(lz+18)/7.6}return 0}
+function gY(x,z){if(x>995){const y=hotelY(x-HX,z-HZ);if(y!==null)return y}const lx=x-OX,lz=z-OZ;if(lx>-0.5&&lx<30.5){if(lz>-10.4&&lz<0.4&&(lx<14.4||lx>19.6||(lz>-3.6&&lz<-2.4)))return UPY;if(lx>25.9&&lx<30.1&&lz<=-10.4&&lz>-18)return UPY*(lz+18)/7.6}return 0}
 const C2=(a,b,c,d,t=true)=>addCol(OX+a,OX+b,OZ+c,OZ+d,t);
 const V2=(w,h,d,m,x,y,z)=>add(bx(w,h,d),typeof m==='string'?wallMat(m):m,OX+x,y,OZ+z);
 const F2=(w,d,c,x,y,z)=>{const m=add(pg(w,d),mat(c),OX+x,y,OZ+z);m.rotation.x=-PI/2;return m};
@@ -768,7 +768,7 @@ function clearMols(){for(const m of mols)scene.remove(m.g);mols.length=0;for(con
 
 /* ---------- particles ---------- */
 const parts=[];const pGeo=bx(0.06,0.06,0.06);
-function bleed(x,y,z,n=14){for(let i=0;i<n;i++){const m=add(pGeo,basic('#7a0a06'),x,y,z);parts.push({m,vx:R(-2,2),vy:R(0.5,3.5),vz:R(-2,2),t:R(0.5,0.9)})}}
+function bleed(x,y,z,n=14){for(let i=0;i<n;i++){const m=add(pGeo,basic('#7a0a06'),x,y,z);parts.push({m,vx:R(-2,2),vy:R(0.5,3.5),vz:R(-2,2),t:R(0.5,0.9),fy:gY(x,z)+0.03})}}
 
 /* ---------- audio ---------- */
 let AC=null,master=null,nbuf=null;
@@ -808,7 +808,7 @@ const sfx={
 };
 
 /* ---------- environment presets ---------- */
-const ENV={night:[FOGC,0.042,0.62,0.28],press:[0x0e1420,0.012,1.2,0.5],dusk:[0x2c2636,0.03,0.85,0.4],morning:[0x9a7652,0.045,1.3,0.8],grave:[0x101418,0.045,0.6,0.55],room:[0x120f0c,0.02,0.75,0.3],horde:[FOGC,0.011,0.8,0.35],shop:[0x141412,0.018,0.55,0.08],drive:[0x181c26,0.016,0.95,0.45]};
+const ENV={night:[FOGC,0.042,0.62,0.28],press:[0x0e1420,0.012,1.2,0.5],dusk:[0x2c2636,0.03,0.85,0.4],morning:[0x9a7652,0.045,1.3,0.8],grave:[0x101418,0.045,0.6,0.55],room:[0x120f0c,0.02,0.75,0.3],horde:[FOGC,0.011,0.8,0.35],shop:[0x141412,0.018,0.55,0.08],drive:[0x181c26,0.016,0.95,0.45],hotel:[0x07080a,0.05,0.5,0.1],hotelOut:[0x121620,0.028,0.75,0.4]};
 function setEnv(e){scene.fog.color.setHex(e[0]);scene.background.setHex(e[0]);scene.fog.density=e[1];hemi.intensity=e[2];moon.intensity=e[3]}
 function key(px,py,pz,tx,ty,tz,i,ang){flash.position.set(px,py,pz);flash.target.position.set(tx,ty,tz);flash.intensity=i;flash.angle=ang||0.7;flash.distance=30}
 
@@ -821,13 +821,14 @@ function resetGame(p=1,keep=false){
   Object.assign(P,{x:0,z:1.5,rot:PI,hp:hp0,st:st0,crouch:false,run:false,moving:false,atkT:0,atkCd:0,gunCd:0,ammo:am[0],res:am[1],reload:0,flash:true,hitPend:null,stepT:0,safe:0,dead:false,wep:'knife',aim:false,eye:1.55,ph:0,recoil:0,swap:0,mol:mol0,inv:inv0,carry:false,placeT:0,molCd:0,throwT:0,fireT:0});
   if(!keep)Object.assign(stats,{kills:0,stealth:0,shots:0,heads:0,mols:0,time:0,loot:0,fence:0});
   roll=0;wpI=0;pitch=-0.03;clearMols();
-  if(p>=6){P.x=DX;P.z=0;yaw=0;WP=[];setNav([[DX,0],[DX,-10]]);fireHome.set(DX,-50,0)}
+  if(p===8){P.x=HX+7;P.z=HZ-1.6;yaw=0;WP=WP8;setNav(PL8);fireHome.set(HX-300,-50,HZ)}
+  else if(p>=6){P.x=DX;P.z=0;yaw=0;WP=[];setNav([[DX,0],[DX,-10]]);fireHome.set(DX,-50,0)}
   else if(p===5){P.x=OX+34.5;P.z=OZ-17.5;yaw=-PI/2;WP=WP5;setNav(PL5);fireHome.set(OX+30,2,OZ+8)}
   else if(p===4){P.x=OX+32.4;P.z=OZ-36.2;yaw=-PI/2;WP=[PILE];setNav(PL2);fireHome.set(OX+30,2,OZ+8)}
   else if(p===3){P.x=S3X+8;P.z=S3Z-1.3;yaw=0;WP=[];setNav([[S3X+2,S3Z-2],[S3X+14,S3Z-2]]);fireHome.set(S3X+8,2,S3Z-120)}
   else if(p===2){P.x=OX+2.4;P.z=OZ-3;yaw=-PI/2;WP=WP2;setNav(PL2);fireHome.set(OX+30,2,OZ+8)}else{yaw=0;WP=WP1;setNav(PL1);fireHome.set(50,2,-136)}
   fireL.position.copy(fireHome);spawnAll(p);setupTriggers(p);
-  setObj(p>=6?'ขับหนีออกจากซอย · หลบสิ่งกีดขวาง อย่าให้หมาซอมบี้ตามทัน':p===5?'หนีไปขึ้นรถหลังบ้าน · พาพี่เตยกับพี่ผิงไปด้วย':p===4?'เอาไม้แปรรูปหลังบ้านมาเสริมรั้วรอบบ้าน':p===3?'โกยของในร้านให้ได้มากที่สุด!':p===2?'ข้ามตึก ลงตรอก ไปบ้านเพื่อนพี่เตย':'ไปบ้านเพื่อนพี่เตย · ตามสี่เหลี่ยมนำทาง');resetShop(p);resetFort(p);resetEsc(p);resetDrive(p);closeBag();
+  setObj(p===8?'เคลียร์ทางขึ้นไปห้องที่หรูที่สุด ชั้น 3 (ชั้นบนสุด)':p>=6?'ขับหนีออกจากซอย · หลบสิ่งกีดขวาง อย่าให้หมาซอมบี้ตามทัน':p===5?'หนีไปขึ้นรถหลังบ้าน · พาพี่เตยกับพี่ผิงไปด้วย':p===4?'เอาไม้แปรรูปหลังบ้านมาเสริมรั้วรอบบ้าน':p===3?'โกยของในร้านให้ได้มากที่สุด!':p===2?'ข้ามตึก ลงตรอก ไปบ้านเพื่อนพี่เตย':'ไปบ้านเพื่อนพี่เตย · ตามสี่เหลี่ยมนำทาง');resetShop(p);resetFort(p);resetEsc(p);resetDrive(p);resetHotel(p);closeBag();
   $('#fade').style.opacity=0;$('#bCrouch').classList.remove('on');$('#bRun').classList.remove('on');if(p===3)P.flash=false;$('#bFlash').classList.toggle('on',P.flash);$('#bAim').classList.remove('on');$('#bMol').classList.toggle('ghost',p!==2);runT=false;
   subQ=[];subT=0;$('#sub').style.opacity=0;
 }
@@ -842,7 +843,12 @@ function setupTriggers(p){if(p===2){const lx=()=>P.x-OX,lz=()=>P.z-OZ;TR=[
   {c:()=>lx()<17&&lz()<-28,f:()=>say([['เต้','ตรงไปอีกนิด แล้วเลี้ยวขวา']])},
   {c:()=>lz()<-39&&lx()>34.5,f:()=>playCut(ARRIVE,()=>playCut(MEET,enterShop))}];return}
   if(p===5){TR=[{c:()=>true,f:()=>say([['เต้','รถจอดอยู่ซอยหลังบ้านนี่แหละ… ไปทางขวาแล้วเลี้ยวซ้าย'],['','หนีไปขึ้นรถ · ยิ่งช้า ซอมบี้ยิ่งมาเพิ่ม · พี่เตยกับพี่ผิงจะเดินตามเต้'],['พี่เตย','เงียบ ๆ นะเต้ อย่าให้มันรู้ตัว']])}];return}
-  if(p>=6){TR=[{c:()=>true,f:()=>say([['พี่ผิง','หมาซอมบี้ตามมาข้างหลัง! ออกรถเร็วเต้!'],['',isTouch?'จอยซ้ายเลี้ยว · ค้างปุ่ม เร่ง · ปุ่ม เบรก (ค้างไว้เพื่อถอย) · ชนซอมบี้ได้ แต่อย่าชนรถพังหรือเสา':'W เร่ง · S เบรก/ถอย · A D เลี้ยว · ชนซอมบี้ได้ แต่อย่าชนรถพังหรือเสา']])}];return}
+  if(p===8){const lx=()=>P.x-HX,lz=()=>P.z-HZ;TR=[
+    {c:()=>true,f:()=>say([['จอน','มืดชิบ… เต้นำไปเลย เดี๋ยวกูเดินตามหลังพวกผู้หญิงเอง'],['','เคลียร์ซอมบี้ทางขึ้นไปชั้น 3 · จอน พี่เตย พี่ผิงจะเดินตามเต้ · ไฟฉาย: F'],['พี่เตย','เงียบ ๆ นะเต้ ปืนเสียงดัง ซอมบี้ทั้งตึกจะได้ยิน']])},
+    {c:()=>lx()>12&&lz()<-6,f:()=>say([['เต้','ทางหนีไฟอยู่ตรงนี้… ขึ้นบันไดไปชั้น 2']])},
+    {c:()=>lx()>23&&lz()>-16,f:()=>say([['พี่ผิง','ประตูห้องเปิดค้างไว้หลายห้องเลย ระวังนะเต้'],['จอน','ได้ยินเสียงเคาะจากห้องที่ปิดอยู่ด้วย… อย่าไปเปิดนะ']])},
+    {c:()=>lx()>45&&lz()<-10,f:()=>say([['เต้','บันไดขึ้นชั้น 3 อยู่นี่']])}];return}
+  if(p===6||p===7){TR=[{c:()=>true,f:()=>say([['พี่ผิง','หมาซอมบี้ตามมาข้างหลัง! ออกรถเร็วเต้!'],['',isTouch?'จอยซ้ายเลี้ยว · ค้างปุ่ม เร่ง · ปุ่ม เบรก (ค้างไว้เพื่อถอย) · ชนซอมบี้ได้ แต่อย่าชนรถพังหรือเสา':'W เร่ง · S เบรก/ถอย · A D เลี้ยว · ชนซอมบี้ได้ แต่อย่าชนรถพังหรือเสา']])}];return}
   if(p===4){TR=[{c:()=>true,f:()=>say([['พี่ผิง','ไม้อยู่หลังบ้าน แบกมาทีละแผ่นนะ'],['','ไปที่กองไม้หลังบ้านแล้วกดปุ่ม หยิบไม้ · เดินไปที่กรอบสีส้มบนรั้วแล้วกดปุ่ม กั้นรั้ว'],['พี่เตย','พี่กับผิงช่วยอีกแรง เร็วเข้า!']])}];return}
   if(p===3){TR=[{c:()=>true,f:()=>say([['พี่เตย','30 วินาทีนะ หยิบเท่าที่หยิบได้!'],['','หยิบของ: หันไปที่ของแล้วกด E (มือถือ: ปุ่ม หยิบ) · กินหรือใช้ของได้ในกระเป๋า'],['พี่ผิง','เอาของกินกับยาก่อนนะ']])}];return}
   TR=[
@@ -865,7 +871,7 @@ const capEl=$('#cap'),cardEl=$('#card');
 function xfade(d=0.45){const e=$('#xf');if(!e)return;e.style.transition='none';e.style.opacity=1;void e.offsetWidth;e.style.transition='opacity '+d+'s ease-out';e.style.opacity=0}
 function playCut(shots,onEnd){closeBag();xfade(0.4);$('#cineFade').style.opacity=0;$('#cineFade').style.background='#000';cut={shots,i:-1,t:0,onEnd,li:-1};state='cut';exitLockSoft();show(null);$('#hud').classList.add('hide');$('#touch').classList.add('hide');$('#cine').classList.remove('hide');vm.visible=false;dash.visible=false;camera.fov=45;camera.updateProjectionMatrix();nextShot()}
 function nextShot(){const c=cut;c.i++;c.t=0;c.li=-1;capEl.textContent='';capEl.style.opacity=0;if(c.i>=c.shots.length)return endCut();const s=c.shots[c.i];setEnv(ENV[s.env||'night']);cardEl.textContent=s.card||'';cardEl.classList.toggle('hide',!s.card);s.enter&&s.enter()}
-function endCut(){const c=cut;if(!c)return;cut=null;xfade(0.45);$('#cine').classList.add('hide');cardEl.classList.add('hide');setEnv(part===3?ENV.shop:part>=6?ENV.drive:ENV.night);flashL.intensity=0;camFl.forEach(f=>f.visible=false);c.onEnd()}
+function endCut(){const c=cut;if(!c)return;cut=null;xfade(0.45);$('#cine').classList.add('hide');cardEl.classList.add('hide');setEnv(part===3?ENV.shop:part===8?ENV.hotel:part>=6?ENV.drive:ENV.night);flashL.intensity=0;camFl.forEach(f=>f.visible=false);c.onEnd()}
 function updCut(dt){const c=cut,s=c.shots[c.i];c.t+=dt;const k=Math.min(1,c.t/s.dur);s.upd&&s.upd(k,c.t,dt);
   if(s.cam){const ke=L(k,k*k*(3-2*k),0.55),a=s.cam(ke,c.t),T=c.t+c.i*7.3,hx=Math.sin(T*0.9)*0.014+Math.sin(T*2.3)*0.005,hy=Math.sin(T*1.3+1)*0.01;
     camera.position.set(a[0]+hx,a[1]+hy,a[2]+hx*0.6);camera.rotation.z=0;camera.lookAt(a[3]+hx*0.4,a[4]+hy*0.5,a[5])}
@@ -1381,7 +1387,7 @@ function genTread(){const D=DRV;
     genSideM(0,cz);genSideM(1,cz);
     while(D.lampZ>cz-170){const g=LAMPS[lampI++%LAMPS.length],s=lampI%2?1:-1;if(s<0&&Math.abs(D.lampZ-ZA)<6)g.visible=false;else{g.visible=true;g.position.set(DX+s*8.7,0,D.lampZ);g.rotation.y=s>0?PI:0}D.lampZ-=30}
     while(D.dashZ>cz-170){for(const x of[0,-4,4]){const m=DASH[dashI++%DASH.length];m.visible=true;m.position.set(DX+x,0.02,D.dashZ)}D.dashZ-=8}}}
-function resetDrive(p){const on=p===6;dGrp.visible=p>=6;engSet(false,0);
+function resetDrive(p){const on=p===6;dGrp.visible=p===6||p===7;engSet(false,0);
   if(p!==6&&p!==7){dash.visible=false;return}
   if(!on)return;
   Object.assign(DRV,{x:XA0,z:ZA-2,cy:-PI/2,v:0,hp:100,gap:26,hitCd:0,wallCd:0,phase:0,rowA:45,rowZ:-(D1+40),bA:[-15,-15],bM:[-D1+60,-D1+60],lampZ:-D1+50,dashZ:-D1+50,end:false,steer:0,dogT:0,bark:0,warnT:0,flat:false,freeL:null,aSide:1,gapX:0,kx:0,kz:0,yr:0,d:0,seg:0,hint:0,wrongT:0});smokeStop();wreck(false);
@@ -1527,7 +1533,7 @@ function qte1(){part=7;qStage=1;posQ1();startQte({rate:0.3,
 function qte2(){part=7;qStage=2;posQ2();startQte({rate:0.36,ramp:0.035,p:0.45,
   upd(t,p){tug(tae,rob1,t,p,1.1,5.6,1.85,5.6);ROBS.slice(1).forEach((h,i)=>{pose(h,{});h.body.rotation.x=0});pose(jon,{c:0.2});jon.armL.rotation.x=jon.armR.rotation.x=-0.9},
   cam:(t,p)=>[...A(1.5,8.4).flatMap((v,i)=>i?[1.5,v]:[v]),...A(1.5,5.6).flatMap((v,i)=>i?[1.25,v]:[v])],
-  win:()=>playCut(WIN2,()=>playCut(TALK,()=>playCut(LEAVE,endChapter))),lose:()=>playCut(LOSE2,()=>qDead('ปืนลั่นใส่เต้… ลองแตะให้รัวกว่านี้'))})}
+  win:()=>playCut(WIN2,()=>playCut(TALK,()=>playCut(LEAVE,toHotel))),lose:()=>playCut(LOSE2,()=>qDead('ปืนลั่นใส่เต้… ลองแตะให้รัวกว่านี้'))})}
 function ambRetry(){ambSetup();if(qStage===2)qte2();else qte1()}
 function posQ1(){at3(tae,1.9,2.4,PI/2);at3(rob1,2.65,2.4,-PI/2);at3(tey,0.6,1.2,PI/2);at3(tFr,0.7,3.3,PI/2);rob2.root.visible=rob3.root.visible=jon.root.visible=false;rob1.bruise.visible=false}
 function posQ2(){at3(tae,1.1,5.6,PI/2);at3(rob1,1.85,5.6,-PI/2);rob1.bruise.visible=true;at3(rob2,1.4,1.2,0.5);at3(rob3,1.6,3.6,2.5);at3(jon,3.6,5.0,-1.9);at3(tey,0.2,2.6,0.6);at3(tFr,0.1,4.2,1.6);gunP.visible=true}
@@ -1730,15 +1736,241 @@ const BOARD=[
     cam:k=>[OX+L(44.2,44.6,k),1.3,OZ-L(5.2,5.6,k),CARP[0]+L(0.5,6,k),0.9,CARP[1]],
     lines:[[0.9,'','เต้เหยียบคันเร่งสุดแรง รถพุ่งออกไป!']]}];
 
+/* ---------- part 8: the hidden hotel. Floors sit side by side (not stacked) so gY() can give each its height ---------- */
+const HX=1000,HZ=0,FH=3.4;
+function hotelY(lx,lz){if(lx<-1||lx>51||lz>0.6||lz<-29)return null;
+  if(lx>=14&&lx<22&&lz<-6.5&&lz>-9.5)return FH*clamp((lx-14)/8,0,1);
+  if(lx>=46&&lx<=49.5&&lz<=-9.5&&lz>-17.5)return FH+FH*clamp((-9.5-lz)/8,0,1);
+  if(lz<=-16)return lx>=19.5?FH*2:0;
+  return lx>=22?FH:0}
+const hG=new THREE.Group();scene.add(hG);
+const hwM=wallMat('#7e7466'),hwC=wallMat('#625a50'),hwS=wallMat('#86775f'),doorM=mat('#5a3a24',{shininess:20}),goldM=mat('#c9a45a',{shininess:80});
+const ha=(g,m,x,y,z)=>add(g,m,HX+x,y,HZ+z,hG);
+function HB(x1,x2,z1,z2,y0,h,m,col=true,tall=true){ha(bx(x2-x1,h,z2-z1),m||hwM,(x1+x2)/2,y0+h/2,(z1+z2)/2);if(col)addCol(HX+x1,HX+x2,HZ+z1,HZ+z2,tall)}
+// wall along x at fixed z (gaps = door openings, with a lintel over each)
+function WX(z,x1,x2,y0,gaps=[],h=FH,m){let a=x1;for(const[g1,g2]of[...gaps,[x2,x2]]){if(g1>a)HB(a,g1,z-0.1,z+0.1,y0,h,m);if(g2>g1)HB(g1,g2,z-0.1,z+0.1,y0+2.25,h-2.25,m,false);a=g2}}
+function WZ(x,z1,z2,y0,gaps=[],h=FH,m){let a=z1;for(const[g1,g2]of[...gaps,[z2,z2]]){if(g1>a)HB(x-0.1,x+0.1,a,g1,y0,h,m);if(g2>g1)HB(x-0.1,x+0.1,g1,g2,y0+2.25,h-2.25,m,false);a=g2}}
+function HF(x1,x2,z1,z2,y,c,down){const m=ha(pg(x2-x1,z2-z1),typeof c==='string'?mat(c):c,(x1+x2)/2,y,(z1+z2)/2);m.rotation.x=down?PI/2:-PI/2;return m}
+// a door panel: closed (blocks) or swung open into the room
+function hDoor(x,z,alongX,y0,open,sgn=1){const g=new THREE.Group();g.position.set(HX+x,y0,HZ+z);hG.add(g);
+  const p=add(bx(alongX?1.0:0.07,2.15,alongX?0.07:1.0),doorM,0,1.075,0,g);add(bx(0.08,0.05,0.08),goldM,alongX?0.38:0,1.05,alongX?0:0.38,g).position[alongX?'z':'x']=0.06*sgn;
+  if(open){g.rotation.y=alongX?-1.35*sgn:1.35*sgn;p.position[alongX?'x':'z']=0.5;g.position[alongX?'x':'z']-=0.5}
+  else{if(alongX)addCol(HX+x-0.5,HX+x+0.5,HZ+z-0.08,HZ+z+0.08);else addCol(HX+x-0.08,HX+x+0.08,HZ+z-0.5,HZ+z+0.5)}return g}
+function hBed(x,z,ry,y0,big){const g=new THREE.Group();g.position.set(HX+x,y0,HZ+z);g.rotation.y=ry;hG.add(g);const w=big?2.2:1.5,l=big?2.4:2.1;
+  add(bx(w,0.35,l),mat('#3a2a20'),0,0.18,0,g);add(bx(w-0.06,0.22,l-0.08),mat(big?'#e8e0d0':'#cfc8bc'),0,0.46,0.02,g);add(bx(w-0.04,0.08,l*0.55),mat(big?'#7a1e24':'#5a6a7a'),0,0.6,0.25*l,g);
+  add(bx(w,big?1.4:1.0,0.12),big?goldM:mat('#3a2a20'),0,big?0.7:0.5,-l/2,g);for(const sx of[-0.45,0.45])add(bx(w*0.36,0.14,0.4),mat('#f4f0e6'),sx*w*0.9,0.64,-l/2+0.35,g);
+  const c=Math.abs(Math.cos(ry)),s=Math.abs(Math.sin(ry)),hw=(w*c+l*s)/2,hd=(w*s+l*c)/2;addCol(HX+x-hw,HX+x+hw,HZ+z-hd,HZ+z+hd,false);return g}
+function hBox(x,z,w,h,d,y0,c,col=true){ha(bx(w,h,d),typeof c==='string'?mat(c):c,x,y0+h/2,z);if(col)addCol(HX+x-w/2,HX+x+w/2,HZ+z-d/2,HZ+z+d/2,false)}
+function hCorpse(x,z,y0,ry,sh){const c=makeHuman({skin:'#9a7a5a',shirt:sh||'#e8e0d4',pants:'#2a2a30',longPants:true});c.body.rotation.x=-PI/2;c.root.position.set(HX+x,y0+0.12,HZ+z);c.root.rotation.y=ry;hG.add(c.root)}
+function hBlood(x,z,y0,s=1){const b=blood(HX+x,HZ+z,s);b.position.y+=y0;hG.attach(b)}
+function hSign(x,y,z,ry,txt,bg,fg,w=0.9,h=0.3){const t=ctex(256,86,(g,W,H)=>{g.fillStyle=bg;g.fillRect(0,0,W,H);g.fillStyle=fg;g.font='bold 46px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,W/2,H/2+2)});
+  const m=ha(pg(w,h),new THREE.MeshBasicMaterial({map:t}),x,y,z);m.rotation.y=ry;return m}
+const winCity=ctex(512,192,(g,W,H)=>{const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#05070d');gr.addColorStop(0.7,'#1a1c2a');gr.addColorStop(1,'#3a2418');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  for(let i=0;i<40;i++){g.fillStyle='rgba(255,255,255,'+(0.3+Math.random()*0.5)+')';g.fillRect(Math.random()*W,Math.random()*H*0.4,1.5,1.5)}
+  let x=0;while(x<W){const w=14+Math.random()*34,h=30+Math.random()*90;g.fillStyle='#07080c';g.fillRect(x,H-h,w,h);for(let k=0;k<4;k++)if(Math.random()<0.3){g.fillStyle='#c89a50';g.fillRect(x+3+Math.random()*(w-8),H-h+6+Math.random()*(h-12),3,4)}x+=w+1}
+  for(const fx of[0.22,0.71]){const r=g.createRadialGradient(W*fx,H-10,2,W*fx,H-10,60);r.addColorStop(0,'rgba(255,150,50,.85)');r.addColorStop(1,'rgba(255,80,0,0)');g.fillStyle=r;g.fillRect(0,0,W,H)}
+  g.strokeStyle='#2a2a2a';g.lineWidth=6;g.strokeRect(0,0,W,H);g.beginPath();g.moveTo(W/2,0);g.lineTo(W/2,H);g.stroke()});
+{
+ // exterior: grounds, road, trees that hide the building, the shell of the building itself
+ HF(-90,100,-40,40,0.005,'#1f261b');HF(-9,-0.3,-12,14.5,0.012,'#34342f');HF(-1,15,0,6,0.012,'#3a3832');HF(-60,110,14.5,21.5,0.014,'#2d2d2c');
+ for(let x=-56;x<110;x+=6){const m=HF(x,x+3,17.9,18.1,0.02,'#bbb08a')}
+ ha(new THREE.BoxGeometry(50.3,3*FH+0.6,28.3),wallMat('#a89c86'),24.85,(3*FH+0.6)/2,-14.15);
+ // facade: windows on floors 2 and 3, entrance canopy, the half-hidden sign
+ for(let f=1;f<3;f++)for(let x=3;x<49;x+=4.2){const w=ha(pg(1.4,1.2),winDarkM,x,f*FH+1.6,0.02);if(f===2&&x>40)w.material=winDarkM}
+ ha(bx(6,0.2,2.4),mat('#2a2622'),7,3.0,1.1);for(const sx of[4.3,9.7])ha(bx(0.18,3,0.18),mat('#2a2622'),sx,1.5,2.2);
+ hSign(7,3.45,1.2,0,'โรงแรมสวนลับ','#1a1410','#d8b060',3.2,0.7);
+ const trunk=mat('#3a2c20'),lf=[mat('#1f3320'),mat('#263d24'),mat('#1a2c1c')];
+ const tr=(x,z,s)=>{ha(new THREE.CylinderGeometry(0.15*s,0.22*s,2.6*s,6),trunk,x,1.3*s,z);for(let i=0;i<3;i++){const m=ha(new THREE.SphereGeometry(R(1.4,2)*s,7,6),pick(lf),x+R(-0.8,0.8)*s,R(2.6,3.8)*s,z+R(-0.6,0.6)*s);m.scale.y=R(0.8,1.1)}addCol(HX+x-0.3,HX+x+0.3,HZ+z-0.3,HZ+z+0.3)};
+ for(let x=-14;x<62;x+=R(2.6,3.8)){if(x>-9.5&&x<0.5)continue;const near=x>3&&x<11;tr(x,near?R(9.5,12.5):R(5,12.5),R(1.1,1.6))}
+ for(let z=-30;z<0;z+=R(3,4.5)){tr(R(-14,-10),z,R(1.1,1.5));tr(R(52,56),z,R(1.1,1.5))}
+ for(let i=0;i<14;i++){let x=R(-1,50);if(x>2.5&&x<12.5)x+=11;const m=ha(new THREE.SphereGeometry(R(0.6,1),6,5),pick(lf),x,0.4,R(2.5,5));m.scale.y=0.6}
+ hDoor(6.5,0,true,0,false);hDoor(7.5,0,true,0,false);
+
+ // ---- floor 1: lobby x0..14, z-10..0
+ HF(0,14,-10,0,0.02,'#6e685e');HF(0,14,-10,0,FH-0.02,'#3e3a34',true);
+ WX(0,0,14,0,[[6,8]],FH,hwS);WZ(0,-10,0,0,[],FH,hwS);WX(-10,0,14,0,[],FH,hwS);WZ(14,-10,0,0,[[-9.5,-6.5]],FH,hwS);
+ hBox(4,-6.1,4.4,1.1,0.8,0,'#4a3424');hBox(4,-6.1,4.6,0.06,1.0,1.1,goldM,false);hBox(4,-9.6,4,2.2,0.5,0,'#3a2a1e');
+ for(let i=0;i<8;i++)ha(bx(0.3,0.3,0.05),goldM,2.4+i*0.45,1.7,-9.33);
+ hSign(4,2.6,-9.85,0,'RECEPTION','#14100c','#c9a45a',1.6,0.35);
+ hBox(10.5,-3.2,3,0.45,0.9,0,'#5a2e2a');hBox(10.5,-3.6,3,0.9,0.2,0,'#5a2e2a');hBox(10.5,-1.6,1.2,0.4,0.7,0,'#3a2a1e');
+ hBox(1.0,-2.2,0.9,0.45,0.9,0,'#5a2e2a');hBox(1.0,-4.2,0.9,0.45,0.9,0,'#5a2e2a');
+ for(const[x,z]of[[0.7,-0.7],[13.3,-0.7],[13.3,-5.8]]){ha(new THREE.CylinderGeometry(0.3,0.22,0.5,8),mat('#6a4a2a'),x,0.25,z);ha(new THREE.SphereGeometry(0.5,6,5),mat('#2a3a22'),x,0.9,z)}
+ hBox(9,-8.4,0.6,0.45,0.8,0,'#2a3a5a',false);hBox(9.4,-7.9,0.5,0.4,0.7,0,'#6a2a2a',false);
+ hCorpse(4.4,-8.1,0,1.4,'#c8c0a8');hBlood(4.3,-7.8,0,1.4);hBlood(9,-5,0,0.9);hBlood(2,-1.5,0,0.7);
+ hSign(13.88,2.95,-8,-PI/2,'ทางหนีไฟ ↑','#0e5a2a','#e8ffe8',0.6,0.18);
+
+ // ---- stairs 1: x14..22 along z-9.5..-6.5, rising to floor 2
+ WX(-9.5,14,22,0,[],2*FH,hwC);WX(-6.5,14,22,0,[],2*FH,hwC);HF(14,22,-9.5,-6.5,2*FH-0.02,'#3e3a34',true);
+ for(let i=0;i<16;i++){const h=FH*(i+0.6)/16;ha(bx(0.5,h,2.8),mat(i%2?'#7a7062':'#6e665a'),14.25+i*0.5,h/2,-8)}
+ for(const z of[-9.32,-6.68]){const r=ha(bx(8.2,0.06,0.06),mat('#8a8a8a',{shininess:60}),18,FH/2+1,z);r.rotation.z=Math.atan2(FH,8)}
+
+ // ---- floor 2: corridor x22..49.5 z-9.5..-6.5, four rooms each side
+ HF(22,49.5,-15.5,-0.5,FH+0.01,'#5a4636');HF(22,49.5,-9.4,-6.6,FH+0.02,'#5a1e22');
+ HF(22,46,-15.5,-0.5,2*FH-0.02,'#3e3a34',true);HF(46,49.5,-9.5,-0.5,2*FH-0.02,'#3e3a34',true);
+ const RX=[22,27.5,33,38.5,44],dc=i=>(RX[i]+RX[i+1])/2;
+ WX(-6.5,22,49.5,FH,[0,1,2,3].map(i=>[dc(i)-0.5,dc(i)+0.5]));WX(-9.5,22,46,FH,[0,1,2,3].map(i=>[dc(i)-0.5,dc(i)+0.5]));
+ WX(-0.5,22,44,FH);WX(-15.5,22,44,FH);for(const x of RX){WZ(x,-6.5,-0.5,FH);WZ(x,-15.5,-9.5,FH)}
+ WZ(49.5,-17.5,-6.5,FH,[],2*FH,hwC);WZ(46,-17.5,-9.5,FH,[],2*FH,hwC);
+ const S2=[true,false,true,false],N2=[true,false,true,false];
+ for(let i=0;i<4;i++){hDoor(dc(i),-6.5,true,FH,S2[i],1);hDoor(dc(i),-9.5,true,FH,N2[i],-1);
+   hBed(dc(i)+1,-2.4,PI,FH,false);hBox(dc(i)-1.2,-1,0.5,0.55,0.45,FH,'#3a2a20');hBed(dc(i)+1,-13.6,0,FH,false);hBox(dc(i)-1.2,-15,0.5,0.55,0.45,FH,'#3a2a20');
+   hSign(dc(i)+0.9,FH+1.6,-6.62,PI,'20'+(i*2+1),'#2a2018','#c9a45a',0.36,0.16);hSign(dc(i)+0.9,FH+1.6,-9.38,0,'20'+(i*2+2),'#2a2018','#c9a45a',0.36,0.16)}
+ hCorpse(24.2,-3.6,FH,2.4,'#7a9ab8');hBlood(24.4,-3.4,FH,1.4);hBlood(31,-7.8,FH,1);hBlood(42,-8.3,FH,0.8);
+ {const t=new THREE.Group();t.position.set(HX+36.5,FH,HZ-7.2);t.rotation.y=0.3;hG.add(t);add(bx(1.1,0.06,0.6),goldM,0,0.35,0,t);for(const sx of[-0.5,0.5])add(bx(0.04,1.2,0.04),goldM,sx,0.95,0,t);add(bx(0.5,0.6,0.3),mat('#2a2a4a'),0.1,0.68,0,t)}
+ addCol(HX+35.9,HX+37.1,HZ-7.6,HZ-6.8,false);
+ hSign(47.75,FH+2.75,-9.62,0,'ทางหนีไฟ ↑','#0e5a2a','#e8ffe8',0.6,0.18);
+
+ // ---- stairs 2: x46..49.5 from z-9.5 (floor 2) to z-17.5 (floor 3)
+ HF(46,49.5,-17.5,-9.5,3*FH-0.02,'#3e3a34',true);
+ for(let i=0;i<16;i++){const h=FH*(i+0.6)/16;ha(bx(3.4,h,0.5),mat(i%2?'#7a7062':'#6e665a'),47.75,FH+h/2,-9.75-i*0.5)}
+
+ // ---- floor 3: corridor x31..49.5 z-20.5..-17.5, three rooms north, the suite at the west end
+ HF(19.5,49.5,-28,-16.5,2*FH+0.01,'#5a4636');HF(31,49.5,-20.4,-17.6,2*FH+0.02,'#5a1e22');HF(19.5,49.5,-28,-17.5,3*FH-0.02,'#3e3a34',true);
+ WX(-17.5,31,46,2*FH);WZ(49.5,-27,-17.5,2*FH);
+ const R3=[31,37,43,49.5],d3=i=>(R3[i]+R3[i+1])/2,O3=[true,false,true];
+ WX(-20.5,31,49.5,2*FH,[0,1,2].map(i=>[d3(i)-0.5,d3(i)+0.5]));WX(-27,31,49.5,2*FH);for(const x of[37,43])WZ(x,-27,-20.5,2*FH);
+ for(let i=0;i<3;i++){hDoor(d3(i),-20.5,true,2*FH,O3[i],-1);hBed(d3(i)+1.2,-25.6,0,2*FH,false);hSign(d3(i)+0.9,2*FH+1.6,-20.38,0,'30'+(i+1),'#2a2018','#c9a45a',0.36,0.16)}
+ hCorpse(34.6,-24.6,2*FH,0.8,'#d8c8a0');hBlood(34.4,-24.2,2*FH,1.3);hBlood(41,-19,2*FH,1);
+ // the suite: x20..31, z-28..-16.5, double doors facing the corridor
+ WZ(31,-28,-16.5,2*FH,[[-19.8,-18.2]],FH,hwS);WX(-16.5,19.5,31,2*FH,[],FH,hwS);WX(-28,19.5,31,2*FH,[],FH,hwS);WZ(20,-28,-16.5,2*FH,[],FH,hwS);
+ hSign(31.12,2*FH+2.5,-19,PI/2,'ROYAL SUITE','#1a1410','#e0c070',1.3,0.3);hSign(31.12,2*FH+2.1,-19,PI/2,'ห้องสวีท','#1a1410','#e0c070',0.8,0.22);
+ HF(21.5,29.5,-26,-18,2*FH+0.03,mat('#7a2a2a'));HF(22,29,-25.5,-18.5,2*FH+0.035,mat('#a0783a'));
+ hBed(24,-26.6,0,2*FH,true);for(const x of[22.4,25.6]){hBox(x,-27.5,0.5,0.55,0.5,2*FH,'#3a2a20');ha(new THREE.CylinderGeometry(0.12,0.16,0.35,8),basic('#e8d4a0'),x,2*FH+0.75,-27.5)}
+ hBox(27.5,-27.5,1.8,0.78,0.7,2*FH,'#4a3424');ha(bx(1.6,0.9,0.06),mat('#0a0a0c',{shininess:90}),27.5,2*FH+1.9,-27.94);
+ // sofa + coffee table + armchair by the big window
+ hBox(26.5,-17.15,2.6,0.45,0.9,2*FH,'#6a5a4a');hBox(26.5,-16.75,2.6,0.95,0.2,2*FH,'#6a5a4a',false);hBox(25.2,-17.2,0.2,0.65,0.9,2*FH,'#6a5a4a',false);hBox(27.8,-17.2,0.2,0.65,0.9,2*FH,'#6a5a4a',false);
+ hBox(26.5,-18.8,1.4,0.4,0.7,2*FH,'#3a2a20');ha(bx(1.5,0.03,0.8),new THREE.MeshPhongMaterial({color:0x8aa0b0,transparent:true,opacity:0.5,shininess:100}),26.5,2*FH+0.42,-18.8);
+ hBox(21.3,-21.8,0.9,0.45,0.9,2*FH,'#5a2e2a');hBox(21.75,-21.8,0.2,1.0,0.9,2*FH,'#5a2e2a',false);
+ ha(pg(6,2.1),new THREE.MeshBasicMaterial({map:winCity}),20.12,2*FH+1.75,-22).rotation.y=PI/2;
+ for(const z of[-25.4,-18.6])ha(bx(0.12,2.9,0.8),mat('#6a1a1e'),20.2,2*FH+1.5,z);
+ // chandelier
+ {const g=new THREE.Group();g.position.set(HX+25.5,3*FH-0.6,HZ-22);hG.add(g);const r=add(new THREE.TorusGeometry(0.55,0.04,6,18),goldM,0,0,0,g);r.rotation.x=PI/2;add(bx(0.04,0.6,0.04),goldM,0,0.3,0,g);
+  for(let i=0;i<10;i++){const a=i/10*PI*2;add(new THREE.SphereGeometry(0.05,5,4),basic('#e8f0ff'),Math.cos(a)*0.55,-0.12,Math.sin(a)*0.55,g)}}
+}
+// the heavy wardrobe (barricade) and a light chair (too light)
+const WARD={x:30.45,z:-25.4,z1:-19.0};
+const wardG=new THREE.Group();hG.add(wardG);
+{const wd=mat('#4a3020',{shininess:25});add(bx(0.9,2.3,1.8),wd,0,1.15,0,wardG);add(bx(0.02,2.0,0.02),mat('#1a120a'),-0.46,1.15,0,wardG);for(const s of[-1,1])add(bx(0.05,0.18,0.04),goldM,-0.47,1.2,s*0.12,wardG);
+ add(bx(0.96,0.1,1.86),wd,0,2.33,0,wardG);add(bx(0.96,0.12,1.86),wd,0,0.06,0,wardG)}
+const wardC=[HX+WARD.x-0.45,HX+WARD.x+0.45,HZ+WARD.z-0.9,HZ+WARD.z+0.9,false];cols.push(wardC);
+const chairG=new THREE.Group();hG.add(chairG);chairG.position.set(HX+27.5,2*FH,HZ-26.7);
+{const cm=mat('#6a4a2e');add(bx(0.5,0.06,0.5),cm,0,0.46,0,chairG);add(bx(0.5,0.6,0.06),cm,0,0.78,-0.22,chairG);for(const[sx,sz]of[[-1,-1],[1,-1],[-1,1],[1,1]])add(bx(0.05,0.46,0.05),cm,sx*0.21,0.23,sz*0.21,chairG)}
+const HN=[{h:jon,who:'จอน'},{h:tey,who:'พี่เตย'},{h:tFr,who:'พี่ผิง'}];
+const HTL={trail:[],phase:0,eT:0,knock:3,said:{}};
+const PL8=[[7,-2],[11,-8],[14,-8],[22,-8],[47.75,-8],[47.75,-19],[31,-19],[26,-22]].map(([x,z])=>[HX+x,HZ+z]);
+const WP8=[[12.5,-8],[22.5,-8],[47.75,-8.4],[47.75,-18.6],[32,-19],[27,-21.5]].map(([x,z])=>[HX+x,HZ+z]);
+const SPAWNS8=[[4.4,-7.5,0.2,'eat'],[10.2,-6,PI*0.85,'idle'],[12,-2.2,0,'wander'],[30,-7.7,PI/2,'idle'],[40,-8.3,PI/2+0.4,'wander'],[24.6,-3.2,0.2,'eat'],[35.5,-12.5,PI,'idle'],
+  [47.75,-14,PI,'idle'],[40,-19.2,PI/2,'idle'],[35,-18.8,-PI/2,'wander'],[34.8,-24.2,PI,'eat'],[24.8,-21,0.6,'idle'],[28.3,-23.6,-PI/2+0.3,'wander']];
+// emergency lights: one point light hops to whichever is nearest on the player's floor
+const ELP=[[7,2.9,-5],[18,FH+2.9,-8],[28,2*FH-0.5,-8],[41,2*FH-0.5,-8],[47.75,2*FH+1.2,-13],[40,3*FH-0.5,-19],[25.5,3*FH-0.8,-22]];
+for(const[x,y,z]of ELP.slice(0,6)){ha(bx(0.5,0.12,0.16),basic('#d8ffe4'),x,y+0.18,z)}
+function inSuite(x,z){const lx=x-HX,lz=z-HZ;return lx>20&&lx<31&&lz>-28&&lz<-16.5}
+function resetHotel(p){const on=p===8;hG.visible=on;HTL.trail.length=0;HTL.phase=0;HTL.said={};HTL.knock=3;HTL.doneB=false;HTL.near=null;
+  wardG.position.set(HX+WARD.x,2*FH,HZ+WARD.z);wardG.rotation.set(0,0,0);wardC[2]=HZ+WARD.z-0.9;wardC[3]=HZ+WARD.z+0.9;chairG.rotation.set(0,0,0);chairG.position.set(HX+27.5,2*FH,HZ-26.7);
+  if(!on)return;shopL.color.setHex(0xcfe8d8);shopL.distance=15;
+  [[7.9,-0.7],[6.1,-0.7],[8.8,-1.0]].forEach(([x,z],i)=>{const n=HN[i];n.x=HX+x;n.z=HZ+z;n.ph=0;n.wait=0;const h=n.h;h.root.visible=true;h.body.rotation.x=0;h.root.position.set(n.x,0,n.z);h.root.rotation.y=PI;pose(h,{});if(h.pack)h.pack.visible=true;if(h.plank)h.plank.visible=false});
+  escCar.visible=false;jonCar.visible=false;for(const r of ROBS)r.root.visible=false;gunP.visible=false}
+function hotelTarget(){if(HTL.phase<2||HTL.doneB)return null;const wx=HX+WARD.x-0.9,wz=HZ+WARD.z;
+  if(Math.hypot(P.x-wx,P.z-wz)<1.9)return'ward';if(Math.hypot(P.x-(HX+27.5),P.z-(HZ-26.4))<1.5)return'chair';if(Math.hypot(P.x-(HX+24),P.z-(HZ-25))<1.9)return'bed';return null}
+function hotelAct(){const a=hotelTarget();if(!a)return false;
+  if(a==='chair'){say([['เต้','เก้าอี้ตัวนี้เบาไป… ขวางประตูไม่อยู่หรอก']]);pop('เบาไป','#ddd');chairG.rotation.y+=0.4;if(AC)sfx.wood();return true}
+  if(a==='bed'){say([['เต้','เตียงใหญ่ขนาดนี้ ลากไปไม่ไหวหรอก']]);pop('หนักเกิน','#ddd');return true}
+  const nearZ=Z.find(z=>!z.dead&&(z.state==='chase'&&Math.hypot(z.x-P.x,z.z-P.z)<16||inSuite(z.x,z.z)));
+  if(nearZ){pop('ยังมีซอมบี้อยู่ใกล้ ๆ จัดการก่อน!','#ff6a4a');return true}
+  HTL.doneB=true;$('#pick').classList.add('hide');playCut(BARR,()=>playCut(REST,endChapter));return true}
+function updHotel(dt){bumpCd-=dt;
+  const tr=HTL.trail,lp=tr[tr.length-1];if(!lp||Math.hypot(P.x-lp[0],P.z-lp[1])>0.35){tr.push([P.x,P.z]);if(tr.length>110)tr.shift()}
+  const danger=Z.some(z=>!z.dead&&z.state==='chase'&&Math.hypot(z.x-P.x,z.z-P.z)<9);
+  HN.forEach((n,i)=>{const k=tr.length-1-(6+i*5),tg=k>=0?tr[k]:null,h=n.h;let mv=false;
+    if(tg&&!(danger&&Math.hypot(P.x-n.x,P.z-n.z)<14)){const dx=tg[0]-n.x,dz=tg[1]-n.z,d=Math.hypot(dx,dz),dp=Math.hypot(P.x-n.x,P.z-n.z);if(d>0.25&&dp>1.3){const sp=d>3?5.2:3.2;n.x+=dx/d*Math.min(d,sp*dt);n.z+=dz/d*Math.min(d,sp*dt);h.root.rotation.y=Math.atan2(dx,dz);n.ph+=dt*sp*2.6;mv=true}}
+    if(mv)pose(h,{ph:n.ph,amp:0.7,lean:0.2});else{pose(h,danger?{c:0.25}:{});h.root.rotation.y+=angDiff(h.root.rotation.y,Math.atan2(P.x-n.x,P.z-n.z))*Math.min(1,dt*3)}
+    const dx=n.x-P.x,dz=n.z-P.z,d=Math.hypot(dx,dz)||0.01;if(d<0.75){n.x=P.x+dx/d*0.75;n.z=P.z+dz/d*0.75;if(bumpCd<=0&&P.moving){bumpCd=7;say([[n.who,i===0?'เออ ๆ กูหลบให้':'ขอโทษ ๆ ผ่านไปก่อนเลย']])}}
+    for(const o of HN){if(o===n)continue;const ox=n.x-o.x,oz=n.z-o.z,od=Math.hypot(ox,oz);if(od<0.6&&od>0.001){n.x+=ox/od*(0.6-od)*0.5;n.z+=oz/od*(0.6-od)*0.5}}
+    resolve(n,0.25);h.root.position.set(n.x,gY(n.x,n.z),n.z)});
+  // nearest emergency light on this floor
+  const py=gY(P.x,P.z);let bl=null,bd=1e9;for(const e of ELP){const d=Math.hypot(HX+e[0]-P.x,HZ+e[2]-P.z)+Math.abs(e[1]-2.9-py)*6;if(d<bd){bd=d;bl=e}}
+  shopL.position.set(HX+bl[0],bl[1],HZ+bl[2]);shopL.intensity=(bl===ELP[6]?0.75:0.95)*(Math.sin(tNow*23)+Math.sin(tNow*7.7)>-1.6||Math.random()<0.6?1:0.25);
+  // knocking from behind the closed doors
+  HTL.knock-=dt;if(HTL.knock<=0){HTL.knock=R(3,7);if(AC&&py>1){const v=0.3;burst(0.16,420,1,v,'lowpass');setTimeout(()=>burst(0.16,420,1,v*0.8,'lowpass'),180)}}
+  // the suite: clear it, then find something heavy for the door
+  const inS=inSuite(P.x,P.z),suiteZ=Z.filter(z=>!z.dead&&inSuite(z.x,z.z)).length;
+  if(HTL.phase===0&&py>2*FH-0.2){HTL.phase=1;setObj('ไปห้องสวีทสุดทางเดินชั้น 3');say([['จอน','ชั้น 3 แล้ว! ห้องหรูสุดน่าจะเป็นห้องสุดทางเดินนั่น']])}
+  if(HTL.phase===1&&inS){if(suiteZ>0){if(!HTL.said.sz){HTL.said.sz=1;setObj('จัดการซอมบี้ในห้องสวีท')}}
+    else{HTL.phase=2;setObj('หาของหนัก ๆ มาขวางประตูห้องไว้');WP=[[HX+WARD.x-0.9,HZ+WARD.z]];wpI=0;say([['พี่ผิง','ห้องนี้แหละ! เร็วเต้ หาอะไรมาขวางประตูไว้'],['จอน','ข้างประตูมีตู้เสื้อผ้าใหญ่ ๆ อยู่ น่าจะหนักพอ']])}}
+  const a=hotelTarget(),pk=$('#pick');
+  if(a){pk.innerHTML='';const b=document.createElement('b');b.textContent=a==='ward'?'ตู้เสื้อผ้าไม้ (หนักมาก)':a==='chair'?'เก้าอี้':'เตียงคิงไซส์';pk.append(b);if(!isTouch)pk.append(' · กด E');pk.classList.remove('hide')}else pk.classList.add('hide');
+  const lab=a==='ward'?'ดันตู้':a==='chair'?'ยกเก้าอี้':a==='bed'?'ลากเตียง':P.wep==='gun'?'ยิง':'แทง';if($('#bAtk').textContent!==lab)$('#bAtk').textContent=lab}
+
+/* hotel cutscenes */
+const hPut=(h,x,z,ry,y)=>{h.root.position.set(HX+x,y===undefined?gY(HX+x,HZ+z):y,HZ+z);h.root.rotation.y=ry;h.root.visible=true;h.body.rotation.x=0};
+const hCam=(x,y,z)=>[HX+x,y,HZ+z];
+function hWalk(h,x0,z0,x1,z1,f,t,y){h.root.position.set(HX+L(x0,x1,f),y||0,HZ+L(z0,z1,f));if(f<1){h.root.rotation.y=Math.atan2(x1-x0,z1-z0);pose(h,{ph:t*8,amp:0.55,lean:0.08})}else pose(h,{})}
+const HOTEL_ARRIVE=[
+  {dur:2.4,card:'ตี 4 ครึ่ง · ระหว่างทางไปบางม่วง',env:'hotelOut',enter(){cut.hotel=true;resetGame(8,true);state='cut';for(const n of HN)n.h.root.visible=false;tae.root.visible=false;Z.forEach(z=>z.h.root.visible=false)}},
+  {dur:8.4,env:'hotelOut',enter(){jonCar.visible=true;jonCar.door.rotation.y=0;jonCar.beam.visible=true;jonCar.rotation.y=PI/2;jonCar.position.set(HX-70,0,HZ+18);
+      seatIn(jon,jonCar,-0.4,0.2);seatIn(tey,jonCar,-0.4,-0.82);seatIn(tFr,jonCar,0.4,-0.82);tey.pack.visible=tFr.pack.visible=false;tae.root.visible=false;
+      const kp=carW(jonCar,0.3,1.45,0.9),kt=carW(jonCar,-0.4,1.1,0.1);key(kp.x,kp.y,kp.z,kt.x,kt.y,kt.z,0.45,1)},
+    upd(k,t){jonCar.position.x=HX-70+t*7;for(const w of jonCar.wh)w.children[0].rotation.x-=0.35;engSet(true,4);
+      for(const[h,lx,lz]of[[jon,-0.4,0.2],[tey,-0.4,-0.82],[tFr,0.4,-0.82]])seatIn(h,jonCar,lx,lz);
+      jon.armL.rotation.x=jon.armR.rotation.x=-1.25;jon.armL.rotation.z=0.25;jon.armR.rotation.z=-0.25;
+      const y=t>0.3&&t<2.6;if(y){jon.armL.rotation.x=-2.3;jon.armL.rotation.z=0.6;jon.head.rotation.x=-0.35}else jon.head.rotation.x=t>2.6&&t<5.5?0.18+Math.sin(t*3)*0.06:0;
+      tey.head.rotation.z=0.3;tFr.head.rotation.y=-0.4;
+      const kp=carW(jonCar,0.3,1.45,0.9),kt=carW(jonCar,-0.4,1.1,0.1);key(kp.x,kp.y,kp.z,kt.x,kt.y,kt.z,0.45,1)},
+    cam:k=>{const a=carW(jonCar,L(0.72,0.66,k),1.3,L(1.0,0.92,k)),b=carW(jonCar,-0.36,1.1,0.0);return[a.x,a.y,a.z,b.x,b.y,b.z]},
+    lines:[[0.3,'จอน','เฮ้อออ… (หาว) กูไม่ไหวแล้วว่ะเต้ ง่วงจนตาจะปิดแล้ว'],[3.0,'พี่เตย','ขับมาทั้งคืนแล้วนะจอน จอดพักก่อนเถอะ'],[5.6,'เต้','ตรงนั้นมีตึกอยู่หลังต้นไม้ ลองไปจอดดูไหม']]},
+  {dur:8,env:'hotelOut',enter(){for(const n of HN)n.h.root.visible=false;key(...hCam(-12,7,22),...hCam(2,1.5,-2),1.3,0.7)},
+    upd(k,t){let x,z,ry;if(t<2.6){x=L(-34,-4,t/2.6);z=18;ry=PI/2}else if(t<3.8){const f=(t-2.6)/1.2;x=-4;z=L(18,12,f);ry=L(PI/2,PI,ease(f));x=L(-4.8,-4,ease(f))}else{const f=ease(clamp((t-3.8)/2.8,0,1));x=-4;z=L(12,-8,f);ry=PI}
+      jonCar.position.set(HX+x,0,HZ+z);jonCar.rotation.y=ry;if(t<6.6)for(const w of jonCar.wh)w.children[0].rotation.x-=0.3;engSet(t<6.8,t<6.6?3:0);jonCar.beam.visible=t<7.2},
+    cam:k=>[...hCam(L(-13,-10.5,k),L(1.8,2.3,k),L(25,23,k)),...hCam(L(-3,1.5,k),L(1.6,2.6,k),L(4,-2,k))],
+    lines:[[0.4,'จอน','ตึกนี่มัน… โรงแรมลับนี่หว่า ต้นไม้บังมิดเลย คนแถวนี้ยังไม่ค่อยรู้กัน'],[4.2,'พี่ผิง','ข้างในอาจจะมีซอมบี้อยู่นะ ระวังด้วย']]},
+  {dur:9.6,env:'hotelOut',enter(){jonCar.position.set(HX-4,0,HZ-8);jonCar.rotation.y=PI;jonCar.beam.visible=false;tae.knife.visible=true;tae.gun.visible=false;
+      hPut(tae,7.6,1.4,0.3,0);hPut(jon,6.3,2.4,2.2,0);hPut(tey,8.1,3.3,PI-0.3,0);hPut(tFr,6.9,3.5,PI-0.1,0);tey.pack.visible=tFr.pack.visible=true;key(...hCam(11.5,4,4.5),...hCam(7,1,2.2),1.5,0.8)},
+    upd(k,t){for(const h of[tae,jon,tey,tFr])pose(h,{});tae.armR.rotation.x=-0.5;
+      if(t<3.2){tae.root.rotation.y=0.3;tae.head.rotation.y=0}else{tae.root.rotation.y=-0.4}
+      if(t>3.2&&t<6.4){jon.armR.rotation.x=-1.2;jon.armR.rotation.z=-0.3}if(t>6.4&&t<8.4){tey.armL.rotation.x=-0.8}
+      if(t>8.4){const f=ease(clamp((t-8.4)/1.2,0,1));tae.root.position.z=HZ+L(1.4,0.5,f);tae.root.rotation.y=PI;pose(tae,{ph:t*8,amp:0.5})}$('#cineFade').style.opacity=k>0.9?1:0},
+    cam:k=>[...hCam(L(11.2,10.6,k),1.6,L(3.6,3.3,k)),...hCam(7.0,1.3,2.3)],
+    lines:[[0.3,'เต้','ผมจะเข้าไปเคลียร์ทางก่อน ห้องชั้นบนสุดน่าจะปลอดภัยที่สุด'],[3.3,'จอน','กูไปด้วย… เอาห้องที่หรูที่สุดเลยนะ คืนนี้ขอนอนให้สบายหน่อย'],[6.5,'พี่เตย','ระวังตัวด้วยนะเต้ พวกพี่จะเดินตามไปติด ๆ']]}];
+const BARR=[
+  {dur:6.8,env:'hotel',enter(){for(const z of Z)if(inSuite(z.x,z.z)||Math.hypot(z.x-P.x,z.z-P.z)<12)z.h.root.visible=false;tae.knife.visible=tae.gun.visible=false;
+      hPut(tey,25.6,-20.4,2.2);hPut(tFr,24.9,-21.1,2.0);hPut(jon,29.85,WARD.z-1.25,0);hPut(tae,30.55,WARD.z-1.25,0);
+      shopL.position.set(HX+25.5,3*FH-0.8,HZ-22);shopL.intensity=1;key(...hCam(24.5,2*FH+2.6,-20.5),...hCam(30.3,2*FH+1,-22.5),1.6,0.9);this.s=0},
+    upd(k,t){const f=ease(clamp((t-1.6)/4,0,1)),wz=L(WARD.z,WARD.z1,f);wardG.position.z=HZ+wz;wardG.rotation.y=Math.sin(f*PI)*0.06;
+      for(const[h,x]of[[jon,29.85],[tae,30.55]]){h.root.position.set(HX+x,2*FH,HZ+wz-1.25);pose(h,f>0&&f<1?{ph:t*6,amp:0.4,lean:0.45}:{lean:0.3});h.armL.rotation.x=h.armR.rotation.x=-1.45;h.root.rotation.y=0}
+      pose(tey,{});pose(tFr,{});tey.root.rotation.y=Math.atan2(30-25.6,wz+20.4);tFr.armR.rotation.x=t>2&&t<4?-0.9:0;
+      if(f>0&&f<1&&Math.random()<0.35&&AC)burst(0.12,R(300,700),1,0.35,'lowpass');if(f>=1&&!this.s){this.s=1;if(AC){sfx.thud();burst(0.4,200,0.6,0.8,'lowpass')}shake=0.2}},
+    cam:k=>[...hCam(L(26.0,26.6,k),2*FH+1.75,L(-27.3,-24.6,k)),...hCam(30.2,2*FH+1.0,L(-24.2,-20.2,k))],
+    lines:[[0.2,'จอน','ตู้นี้แหละ หนักดี! ช่วยกันดันเต้'],[1.5,'เต้','หนึ่ง… สอง… สาม!']]},
+  {dur:6.4,env:'hotel',enter(){wardG.position.z=HZ+WARD.z1;wardG.rotation.y=0;hPut(tae,29.0,-20.6,PI/2+0.3);hPut(jon,29.2,-17.9,PI/2-0.2);hPut(tey,27.4,-23.4,0.6);hPut(tFr,26.8,-23.9,0.7);for(const h of[tae,jon])pose(h,{});key(...hCam(25,2*FH+2.2,-19),...hCam(30.5,2*FH+1.2,-19),1.5,0.8)},
+    upd(k,t){for(const bt of[1.2,1.9,3.4,4.1])if(t>bt&&t-bt<0.05){if(AC)gateBang();wardG.position.x=HX+WARD.x+0.05}wardG.position.x+=(HX+WARD.x-wardG.position.x)*0.2;
+      pose(tae,{});pose(jon,{});jon.armL.rotation.x=jon.armR.rotation.x=t>1.2?-1.3:0;if(t>1.2&&Math.random()<0.04&&AC)sfx.groan(0.25,0.3)},
+    cam:k=>[...hCam(L(25.6,26.2,k),2*FH+1.55,L(-21.8,-21.2,k)),...hCam(30.4,2*FH+1.3,-19.1)],
+    lines:[[0.9,'พี่ผิง','มัน… มันตามมาถึงหน้าห้องแล้ว'],[3.0,'เต้','ตู้หนักขนาดนี้ มันดันเข้ามาไม่ได้หรอกครับ'],[5.0,'จอน','ปลอดภัยแล้ว… ขอกูนอนก่อนนะ']]}];
+const REST=[
+  {dur:8,env:'hotel',card:'',enter(){for(const z of Z)z.h.root.visible=false;for(const[h,x]of[[tey,23.5],[tFr,24.6]]){h.root.position.set(HX+x,2*FH+0.62,HZ-25.7);h.root.rotation.y=0;h.body.rotation.x=-PI/2;h.root.visible=true;pose(h,{});h.pack.visible=false}
+      jon.root.position.set(HX+26.2,2*FH+0.02,HZ-17.3);jon.root.rotation.y=PI;jon.body.rotation.x=0;sitPose(jon);tae.root.visible=false;
+      shopL.position.set(HX+25.5,3*FH-0.8,HZ-22);shopL.intensity=0.7;key(...hCam(27,2*FH+2.8,-20),...hCam(24,2*FH+0.4,-25),1.1,0.9);this.z=0},
+    upd(k,t){sitPose(jon);jon.head.rotation.x=0.5;jon.head.rotation.z=0.25;jon.armL.rotation.x=jon.armR.rotation.x=-0.3;tey.head.rotation.y=t>2.6&&t<5?0.4:0;tFr.head.rotation.y=t>5?-0.3:0;
+      if(Math.floor(t/1.6)!==this.z){this.z=Math.floor(t/1.6);if(AC)tone(70,52,0.6,0.12,'sawtooth')}},
+    cam:k=>[...hCam(L(24.4,26.4,k),2*FH+L(1.9,2.1,k),L(-20.6,-22.6,k)),...hCam(L(26.2,24.0,k),2*FH+L(1.0,0.6,k),L(-17.4,-26.0,k))],
+    lines:[[0.4,'จอน','ครอก… ฟี้…'],[2.6,'พี่เตย','ขอบใจนะเต้… ที่พาพวกพี่มาถึงตรงนี้ได้'],[5.2,'พี่ผิง','ขอบใจจอนด้วยนะ… ถึงจะหลับไปแล้วก็เถอะ']]},
+  {dur:8.4,env:'hotel',enter(){tae.root.position.set(HX+21.45,2*FH+0.02,HZ-21.8);tae.root.rotation.y=-PI/2;tae.root.visible=true;tae.body.rotation.x=0;tae.knife.visible=tae.gun.visible=false;sitPose(tae);
+      key(...hCam(23.4,2*FH+2.2,-20.4),...hCam(20.4,2*FH+1.2,-22.4),0.9,0.8)},
+    upd(k,t){sitPose(tae);tae.head.rotation.x=-0.05;tae.head.rotation.y=Math.sin(t*0.4)*0.15;tae.armL.rotation.x=tae.armR.rotation.x=-0.6;$('#cineFade').style.opacity=k>0.86?1:0},
+    cam:k=>[...hCam(L(23.6,22.8,k),2*FH+1.55,L(-20.1,-20.7,k)),...hCam(20.1,2*FH+1.55,L(-22.6,-22.2,k))],
+    lines:[[0.4,'เต้','วันนี้มันยาวนานจริง ๆ…'],[3.2,'เต้','พรุ่งนี้… เราต้องไปให้ถึงบางม่วงให้ได้']]},
+  {dur:3.4,card:'จบวันแรก',env:'hotel',enter(){$('#cineFade').style.opacity=0}}];
+
 // save point (after meeting Tey): kept in memory, and in localStorage when the page allows it
 let SAVE=null;try{SAVE=JSON.parse(localStorage.getItem('undeadNon_save')||'null')}catch(e){}
 function writeSave(p=3){SAVE={part:p,hp:P.hp,st:P.st,ammo:P.ammo,res:P.res,mol:P.mol,inv:{...P.inv},stats:{...stats}};try{localStorage.setItem('undeadNon_save',JSON.stringify(SAVE))}catch(e){}updSaveBtns()}
 function updSaveBtns(){$('#bCont').classList.toggle('hide',!SAVE);$('#bLoad').classList.toggle('hide',!SAVE);$('#bAgain').classList.toggle('hide',!SAVE)}
 function savedPop(p){setTimeout(()=>{if(part===p&&state==='play')pop('บันทึกจุดเซฟแล้ว','#9fe0a0')},200)}
+function toHotel(){writeSave(8);playCut(HOTEL_ARRIVE,()=>{startPart(8,true);savedPop(8)})}
 function enterShop(){startPart(3,true);writeSave(3);savedPop(3)}
 function loadSave(){if(!SAVE)return start(false);goFull();initAudio();if(AC&&AC.state==='suspended')AC.resume();
   const sp=SAVE.part||3;P.inv=null;resetGame(sp,false);Object.assign(P,{hp:SAVE.hp,st:SAVE.st,ammo:SAVE.ammo,res:SAVE.res,mol:SAVE.mol,inv:{...SAVE.inv}});Object.assign(stats,SAVE.stats);
-  startPart(sp,true);pop('เล่นต่อจากจุดเซฟ','#9fe0a0')}
+  const go=()=>{startPart(sp,true);pop('เล่นต่อจากจุดเซฟ','#9fe0a0')};if(sp===8)playCut(HOTEL_ARRIVE,go);else go()}
 // bag (does not pause the game)
 let bagOpen=false;
 function renderBag(){const n=Object.keys(P.inv||{}).reduce((a,k)=>a+P.inv[k],0);$('#bagN').textContent=n?String(n):'';if(!bagOpen)return;
@@ -1770,6 +2002,7 @@ addEventListener('keydown',e=>{keys[e.code]=true;
   if(e.code==='Escape'&&bagOpen){closeBag();return}
   if(e.code==='KeyE'&&part===3&&pickT){takeItem(pickT);return}
   if(e.code==='KeyE'&&part===4){fortAct();return}
+  if(e.code==='KeyE'&&part===8){hotelAct();return}
   if(e.code==='KeyC'||e.code==='ControlLeft')toggleCrouch();
   if(e.code==='KeyF')toggleFlash();
   if(e.code==='KeyJ'||e.code==='Space'){attack();e.preventDefault()}
@@ -1822,8 +2055,8 @@ function toggleCrouch(){P.crouch=!P.crouch;$('#bCrouch').classList.toggle('on',P
 function toggleFlash(){P.flash=!P.flash;$('#bFlash').classList.toggle('on',P.flash);sfx.click()}
 function pauseGame(){if(state!=='play')return;closeBag();gasT=brkT=false;$('#bGas').classList.remove('on');$('#bBrake').classList.remove('on');engSet(false,0);state='pause';exitLock();show('pause')}
 function resume(){goFull();state='play';show(null);last=performance.now()}
-function startPart(p=1,keep=false){resetGame(p,keep);if(p>=3)SNAP={hp:P.hp,st:P.st,ammo:P.ammo,res:P.res,mol:P.mol,inv:{...P.inv},stats:{...stats}};state='play';tae.root.position.y=0;tae.bottle.visible=false;tae.root.visible=false;const drv=p===6;vm.visible=!drv;dash.visible=drv;camera.fov=drv?74:72;camera.updateProjectionMatrix();setEnv(p===3?ENV.shop:drv?ENV.drive:ENV.night);
-  $('#btns').classList.toggle('hide',drv);$('#dbtns').classList.toggle('hide',!drv);$('#bBag').classList.toggle('hide',drv);$('#xh').classList.toggle('hide',drv);$('#tlN').textContent=drv?'สภาพรถ':'เต้';$('#loc').textContent='นนทบุรี · ม.ค. 2567 · '+(p>=5?'02:10 น.':'23:47 น.');$('#stb').classList.toggle('hide',drv);$('#hint').textContent=drv?'W เร่ง · S เบรก/ถอย · A D เลี้ยว · Esc หยุด':HINT0;gasT=brkT=false;show(null);last=performance.now();$('#bAtk').textContent='แทง';renderBag()}
+function startPart(p=1,keep=false){resetGame(p,keep);if(p>=3)SNAP={hp:P.hp,st:P.st,ammo:P.ammo,res:P.res,mol:P.mol,inv:{...P.inv},stats:{...stats}};state='play';tae.root.position.y=0;tae.bottle.visible=false;tae.root.visible=false;const drv=p===6;vm.visible=!drv;dash.visible=drv;camera.fov=drv?74:72;camera.updateProjectionMatrix();setEnv(p===3?ENV.shop:drv?ENV.drive:p===8?ENV.hotel:ENV.night);
+  $('#btns').classList.toggle('hide',drv);$('#dbtns').classList.toggle('hide',!drv);$('#bBag').classList.toggle('hide',drv);$('#xh').classList.toggle('hide',drv);$('#tlN').textContent=drv?'สภาพรถ':'เต้';$('#loc').textContent='นนทบุรี · ม.ค. 2567 · '+(p===8?'04:30 น.':p>=5?'02:10 น.':'23:47 น.');$('#stb').classList.toggle('hide',drv);$('#hint').textContent=drv?'W เร่ง · S เบรก/ถอย · A D เลี้ยว · Esc หยุด':HINT0;gasT=brkT=false;show(null);last=performance.now();$('#bAtk').textContent='แทง';renderBag()}
 function goFull(){if(!isTouch||document.fullscreenElement||document.webkitFullscreenElement)return;try{const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){const r=f.call(el);r&&r.catch&&r.catch(()=>{})}}catch(e){}}
 function start(cine){initAudio();if(AC&&AC.state==='suspended')AC.resume();
   goFull();
@@ -1842,7 +2075,7 @@ function rayZ(){camera.getWorldDirection(camDir);const o=camera.position,dx=camD
 function findTarget(range,ang){let best=null,bd=1e9;const fx=Math.sin(P.rot),fz=Math.cos(P.rot);
   for(const z of Z){if(z.dead)continue;const dx=z.x-P.x,dz=z.z-P.z,d=Math.hypot(dx,dz);if(d>range)continue;const dot=(dx*fx+dz*fz)/(d||1);
     if((dot>Math.cos(ang)||d<0.9)&&d<bd){bd=d;best=z}}return best}
-function attack(){if(part>=6)return;if(part===3&&pickT)return takeItem(pickT);if(part===4){if(fortAct()||P.carry)return}if(P.wep==='gun')shoot();else knifeAtk()}
+function attack(){if(part===6||part===7)return;if(part===8&&hotelAct())return;if(part===3&&pickT)return takeItem(pickT);if(part===4){if(fortAct()||P.carry)return}if(P.wep==='gun')shoot();else knifeAtk()}
 function knifeAtk(){if(P.atkCd>0||P.dead)return;P.atkCd=0.5;P.atkT=0.32;sfx.knife();
   const z=findTarget(1.9,0.8);if(z)P.hitPend={z,t:0.1}}
 function applyKnife(z){if(z.dead)return;const dx=P.x-z.x,dz=P.z-z.z,d=Math.hypot(dx,dz);if(d>2.3)return;
@@ -1850,7 +2083,7 @@ function applyKnife(z){if(z.dead)return;const dx=P.x-z.x,dz=P.z-z.z,d=Math.hypot
   sfx.hit();bleed(z.x,1.3,z.z,12);shake=0.1;
   if(z.state!=='chase'&&(behind||z.state==='eat'||P.crouch&&z.sus<0.5)){killZ(z,true);pop('ลอบฆ่า!');return}
   z.hp-=50;z.stag=0.55;z.kx=-dx/d*3;z.kz=-dz/d*3;if(z.hp<=0)killZ(z,false);else alertZ(z)}
-function killZ(z,sneak){z.dead=true;if(z.fl)z.fl.visible=false;z.dt=0;z.mk.visible=false;stats.kills++;if(sneak)stats.stealth++;blood(z.x,z.z,1.1);noise(z.x,z.z,sneak?1.5:4,false)}
+function killZ(z,sneak){z.dead=true;if(z.fl)z.fl.visible=false;z.dt=0;z.mk.visible=false;stats.kills++;if(sneak)stats.stealth++;blood(z.x,z.z,1.1).position.y+=gY(z.x,z.z);noise(z.x,z.z,sneak?1.5:4,false)}
 function alertZ(z){if(z.dead)return;if(z.state!=='chase'&&AC){const d=Math.hypot(z.x-P.x,z.z-P.z);sfx.groan(clamp(0.5-d*0.015,0.05,0.5),0)}z.state='chase';z.sus=1;z.lx=P.x;z.lz=P.z;z.nolos=0}
 function noise(x,y,r,toPlayer=true){for(const z of Z){if(z.dead||z.state==='chase')continue;const d=Math.hypot(z.x-x,z.z-y);if(d<r){if(toPlayer){z.state='chase';z.sus=1;z.lx=P.x;z.lz=P.z;z.nolos=0}else{z.sus=Math.max(z.sus,0.6);z.state='search';z.lx=x;z.lz=y}}}}
 function startReload(){if(P.reload>0||P.dead)return;if(P.ammo>=7){pop('กระสุนเต็มแล้ว','#fff');return}if(P.res<=0){pop('ไม่มีกระสุนสำรอง','#ff6a4a');return}P.reload=1.5;pop('รีโหลด…','#fff')}
@@ -1994,7 +2227,7 @@ function updEnv(dt){
   for(const f of fires){f.ph+=dt*3;const s=1.3+Math.sin(f.ph)*0.4;f.s.scale.set(s,s*1.5,1);f.s.position.y=f.b+Math.sin(f.ph*1.3)*0.2}
   candle.intensity=0.8+Math.sin(tNow*9)*0.12;
   flashL.intensity=Math.max(0,flashL.intensity-dt*40);
-  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t-=dt;p.vy-=dt*9;p.m.position.x+=p.vx*dt;p.m.position.y=Math.max(0.03,p.m.position.y+p.vy*dt);p.m.position.z+=p.vz*dt;if(p.t<=0){scene.remove(p.m);parts.splice(i,1)}}
+  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t-=dt;p.vy-=dt*9;p.m.position.x+=p.vx*dt;p.m.position.y=Math.max(p.fy||0.03,p.m.position.y+p.vy*dt);p.m.position.z+=p.vz*dt;if(p.t<=0){scene.remove(p.m);parts.splice(i,1)}}
   if(popT>0){popT-=dt;if(popT<=0)$('#pop').style.opacity=0}
 }
 // ambient: night insects outdoors, fire crackle near flames
@@ -2012,7 +2245,7 @@ let last=performance.now();
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(0.05,(now-last)/1000);last=now;tNow+=dt;
   if(part===6&&(state==='play'||state==='dying')){if(state==='play'){stats.time+=dt;for(const t of TR)if(!t.done&&t.c()){t.done=true;t.f()}updDrive(dt)}if(part===6&&state!=='cut'){updDriveCam(dt);updHUD();updSub(dt);updAudio(dt)}}
   else if(state==='play'||state==='dying'){
-    if(state==='play'){stats.time+=dt;updPlayer(dt);for(const t of TR)if(!t.done&&t.c()){t.done=true;t.f();if(state!=='play')break}if(part===3&&state==='play')updShop(dt);if(part===4&&state==='play')updFort(dt);if(part===5&&state==='play')updEsc(dt)}else updPlayer(dt);
+    if(state==='play'){stats.time+=dt;updPlayer(dt);for(const t of TR)if(!t.done&&t.c()){t.done=true;t.f();if(state!=='play')break}if(part===3&&state==='play')updShop(dt);if(part===4&&state==='play')updFort(dt);if(part===5&&state==='play')updEsc(dt);if(part===8&&state==='play')updHotel(dt)}else updPlayer(dt);
     if(state==='play'||state==='dying'){updMols(dt);updZombies(dt);updCamera(dt);updHUD();updSub(dt);updAudio(dt)}}
   else if(state==='cut'){if(cut)updCut(dt)}
   else if(state==='qte'){updQte(dt)}
