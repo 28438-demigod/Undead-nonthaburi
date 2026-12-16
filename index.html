@@ -825,7 +825,7 @@ function resetGame(p=1,keep=false){
   if(!keep)Object.assign(stats,{kills:0,stealth:0,shots:0,heads:0,mols:0,time:0,loot:0,fence:0});
   roll=0;wpI=0;pitch=-0.03;clearMols();
   if(p===9){P.x=GK.ox-0.4;P.z=GK.oz+1.2;yaw=-PI/2;WP=[];setNav([[-25,8],[0,8],[25,8],[25,-12],[0,-22]].map(([x,z])=>[GK.ox+x,GK.oz+z]));fireHome.set(GK.ox-300,-50,0)}
-  else if(p===10){P.x=MK.ox+3.9;P.z=MK.oz-22.8;yaw=-PI/2;WP=[[5.2,-25],[15,-27],[17.4,-27],[22.6,-24],[25.4,-24],[28,-28]].map(([x,z])=>[MK.ox+x,MK.oz+z]);setNav([[0,-70],[0,-25],[5.2,-25],[15,-27],[17.4,-27],[22.6,-24],[25.4,-24],[28,-28]].map(([x,z])=>[MK.ox+x,MK.oz+z]));fireHome.set(MK.ox-300,-50,0)}
+  else if(p===10){P.x=MK.ox+3.9;P.z=MK.oz-22.8;yaw=-PI/2;WP=[[5.2,-25],[15,-27],[17.4,-27],[22.6,-24],[25.4,-24],[27.4,-27],[37,-27],[47,-27],[49.4,-27],[52.2,-27]].map(([x,z])=>[MK.ox+x,MK.oz+z]);setNav([[0,-70],[0,-25],[5.2,-25],[15,-27],[17.4,-27],[22.6,-24],[25.4,-24],[27.4,-27],[47,-27],[52.2,-27]].map(([x,z])=>[MK.ox+x,MK.oz+z]));fireHome.set(MK.ox-300,-50,0)}
   else if(p===8){P.x=HX+7;P.z=HZ-1.6;yaw=0;WP=WP8;setNav(PL8);fireHome.set(HX-300,-50,HZ)}
   else if(p>=6){P.x=DX;P.z=0;yaw=0;WP=[];setNav([[DX,0],[DX,-10]]);fireHome.set(DX,-50,0)}
   else if(p===5){P.x=OX+34.5;P.z=OZ-17.5;yaw=-PI/2;WP=WP5;setNav(PL5);fireHome.set(OX+30,2,OZ+8)}
@@ -850,7 +850,7 @@ function setupTriggers(p){if(p===2){const lx=()=>P.x-OX,lz=()=>P.z-OZ;TR=[
   if(p===5){TR=[{c:()=>true,f:()=>say([['เต้','รถจอดอยู่ซอยหลังบ้านนี่แหละ… ไปทางขวาแล้วเลี้ยวซ้าย'],['','หนีไปขึ้นรถ · ยิ่งช้า ซอมบี้ยิ่งมาเพิ่ม · พี่เตยกับพี่ผิงจะเดินตามเต้'],['พี่เตย','เงียบ ๆ นะเต้ อย่าให้มันรู้ตัว']])}];return}
   if(p===9){TR=[{c:()=>true,f:()=>say([['พี่เตย','พี่กับผิงถือแกลลอนรออยู่ที่รถนะ'],['','เดินไปที่รถที่จอดทิ้งไว้ แล้วกดปุ่ม ดูดน้ำมัน · ระหว่างดูดจะขยับไม่ได้ ระวังซอมบี้รอบปั๊ม']])}];return}
   if(p===10){const lx=()=>P.x-MK.ox,lz=()=>P.z-MK.oz;TR=[{c:()=>true,f:()=>say([['','เข้าไปหากล่องวิทยุสื่อสารในร้านอิเล็กทรอนิกส์ · จอนเฝ้ารถอยู่']])},
-    {c:()=>lx()>6.2&&lz()<-22&&lz()>-32,f:()=>say([['เต้','ข้างในมืดชะมัด… เปิดไฟฉายดีกว่า']])},{c:()=>lx()>16.2,f:()=>say([['เต้','ห้องซ่อม… ระวังตัวไว้']])},{c:()=>lx()>24.2,f:()=>say([['เต้','ห้องเก็บของ… กล่องน่าจะอยู่แถวนี้']])}];return}
+    {c:()=>lx()>6.2&&lz()<-22&&lz()>-32,f:()=>say([['เต้','ข้างในมืดชะมัด… เปิดไฟฉายดีกว่า']])},{c:()=>lx()>16.2,f:()=>say([['เต้','ห้องซ่อม… ระวังตัวไว้']])},{c:()=>lx()>24.6,f:()=>say([['เต้','โกดังยาวขนาดนี้… ซอมบี้เพียบเลย เตรียมปืนไว้']])},{c:()=>lx()>48.2,f:()=>say([['เต้','ห้องเก็บของ… กล่องน่าจะอยู่แถวนี้']])}];return}
   if(p===8){const lx=()=>P.x-HX,lz=()=>P.z-HZ;TR=[
     {c:()=>true,f:()=>say([['จอน','มืดชิบ… เต้นำไปเลย เดี๋ยวกูเดินตามหลังพวกผู้หญิงเอง'],['','เคลียร์ซอมบี้ทางขึ้นไปชั้น 3 · จอน พี่เตย พี่ผิงจะเดินตามเต้ · ไฟฉาย: F'],['พี่เตย','เงียบ ๆ นะเต้ ปืนเสียงดัง ซอมบี้ทั้งตึกจะได้ยิน']])},
     {c:()=>lx()>12&&lz()<-6,f:()=>say([['เต้','ทางหนีไฟอยู่ตรงนี้… ขึ้นบันไดไปชั้น 2']])},
@@ -2239,10 +2239,10 @@ const M10={got:false,done:false,box:null};
    K.a(pg(3.4,2.6),shutM,x0+s*0.02,1.3,z-2).rotation.y=s>0?-PI/2:PI/2;K.a(bx(0.6,0.25,3.6),mat('#6a6258'),x0+s*0.3,2.75,z-2);
    for(const yy of[4.2,7.2])if(yy<h-1)K.a(pg(1.2,1),winDarkM,x0+s*0.02,yy,z-2).rotation.y=s>0?-PI/2:PI/2;
    if(rnd()<0.5)K.sign(x0+s*0.04,3.3,z-2,s>0?-PI/2:PI/2,pick(['ร้านทอง','ขายส่งผ้า','ร้านยา','ข้าวมันไก่','ของชำ','ร้านกาแฟ','ตัดผม']),pick(['#b02a1a','#1a4a8a','#2a6a3a','#e8c040']),'#fff',3,0.55)}
- K.box(11,-21,10,8,2,0,'#b8a890',true,true);K.box(23.1,-33,13.8,7,2,0,'#a89c88',true,true);K.box(23.1,-21,13.8,7,2,0,'#a89c88',true,true);K.box(31,-27,2,7,14,0,'#a89c88',true,true);
- // the electronics shop: showroom -> repair workshop -> storeroom, 24 m deep
- const ew=wallMat('#b8b0a0'),dk='#3a3a3e';K.plane(6,30,-32,-22,0.02,'#7a7870');K.plane(6,30,-32,-22,3.4,'#4a4844',true);K.box(18,-27,24.2,3.4,10.2,3.4,'#a8a8a0');
- K.wx(-32,6,30,3.4,ew);K.wx(-22,6,30,3.4,ew);K.wz(30,-32,-22,3.4,ew);K.wz(16,-32,-22,3.4,ew,[[-27.8,-26.2]]);K.wz(24,-32,-22,3.4,ew,[[-24.8,-23.1]]);
+ K.box(11,-21,10,8,2,0,'#b8a890',true,true);K.box(35.1,-33,37.8,7,2,0,'#a89c88',true,true);K.box(35.1,-21,37.8,7,2,0,'#a89c88',true,true);K.box(55,-27,2,7,14,0,'#a89c88',true,true);
+ // the electronics shop: showroom -> repair workshop -> long warehouse -> storeroom, 48 m deep
+ const ew=wallMat('#b8b0a0'),dk='#3a3a3e';K.plane(6,54,-32,-22,0.02,'#7a7870');K.plane(6,54,-32,-22,3.4,'#4a4844',true);K.box(30,-27,48.2,3.4,10.2,3.4,'#a8a8a0');
+ K.wx(-32,6,54,3.4,ew);K.wx(-22,6,54,3.4,ew);K.wz(54,-32,-22,3.4,ew);K.wz(48,-32,-22,3.4,ew,[[-28,-26]]);K.wz(16,-32,-22,3.4,ew,[[-27.8,-26.2]]);K.wz(24,-32,-22,3.4,ew,[[-24.8,-23.1]]);
  K.box(6.1,-27,0.1,1.1,9.4,2.3,shutM);for(const z of[-31.8,-22.2])K.box(6.15,z,0.3,3.4,0.4,0,'#8a8478',true,true);
  K.sign(6.0,3.0,-27,-PI/2,'เอกการช่าง อิเล็กทรอนิกส์','#1a3a7a','#ffd040',6.4,0.7);
  const tvs=(x,z,w,ax)=>{for(let i=0;i<Math.floor(w/1.1);i++){const o=-w/2+0.55+i*1.1;const px=ax?x+o:x,pz=ax?z:z+o;K.box(px,pz,ax?0.9:0.12,0.55,ax?0.12:0.9,1.95,'#111');K.box(px,pz,R(0.4,0.8),0.3,0.4,0.6,pick(['#d8d8d8','#2a2a2a','#8a8a8a','#c8a060']))}};
@@ -2253,10 +2253,15 @@ const M10={got:false,done:false,box:null};
  // workshop: benches along both walls, a table in the middle
  for(const z of[-31.3,-22.7]){K.box(20,z,6.6,0.95,0.8,0,'#6a5a48',true);for(let i=0;i<5;i++)K.box(17.6+i*1.2+R(-0.2,0.2),z+R(-0.15,0.15),R(0.3,0.6),R(0.2,0.45),0.4,0.95,pick(['#2a2a2a','#5a5a5a','#c8b48a','#8a3a2a']))}
  K.box(20.4,-28.2,2.2,0.9,1.2,0,'#6a5a48',true);for(let i=0;i<6;i++)K.box(R(17,23),R(-26,-24.6),R(0.3,0.5),R(0.2,0.35),R(0.3,0.5),0,pick(['#b8a07a','#2a2a2a','#a88a5a']));
- // storeroom: boxes stacked high, the walkie-talkies on the back table
- for(const z of[-31.5,-22.5])K.box(27,z,5.6,2.4,0.7,0,'#5a5a5a',true,true);for(let i=0;i<18;i++)K.box(24.6+R(0,4.8),R(0,1)<0.5?-31.5:-22.5,R(0.4,0.7),R(0.3,0.5),0.5,[0.05,0.85,1.65][i%3],pick(['#b8a07a','#a88a5a','#c8b48a']));
- K.box(29.4,-28,0.9,1.0,1.8,0,'#5a5a5a',true);for(let i=0;i<5;i++)K.box(R(25,28.4),R(-30.4,-25.6),R(0.5,0.7),R(0.4,0.6),R(0.5,0.7),0,pick(['#b8a07a','#a88a5a']),true);
- M10.box=new THREE.Group();add(bx(0.55,0.32,0.4),mat('#d4b070'),0,0.16,0,M10.box);add(bx(0.4,0.14,0.02),basic('#2a5aa8'),0,0.2,0.205,M10.box);M10.box.position.set(MK.ox+29.3,1.0,MK.oz-28);M10.box.rotation.y=-PI/2;mkG.add(M10.box);
+ // warehouse (x 24..48): pallets of boxed TVs in staggered stacks, long sightlines down the middle
+ const crate=['#b8a07a','#a88a5a','#c8b48a','#9a8060'];
+ for(const z of[-31.5,-22.5])for(let x=25;x<47.5;x+=2.4){const h=R(1.2,2.6);K.box(x+1,z,2,h,0.8,0,pick(crate),true,h>1.7)}
+ for(const[x,z,w,d]of[[28.4,-29.3,1.6,1.4],[31.6,-24.7,1.6,1.4],[35.2,-29.3,2,1.2],[38.8,-24.7,1.4,1.4],[42.2,-29.3,1.8,1.4],[45.4,-24.7,1.4,1.2]]){const h=R(1.1,2.2);K.box(x,z,w,h,d,0,pick(crate),true,h>1.7);K.box(x,z,w*0.8,0.06,d*0.8,h,'#8a7050')}
+ for(let i=0;i<10;i++)K.box(R(25,47),R(-30.6,-23.4),R(0.3,0.5),R(0.2,0.35),R(0.3,0.5),0,pick(['#b8a07a','#2a2a2a','#a88a5a']));
+ // storeroom (x 48..54): the walkie-talkies on the back table
+ for(const z of[-31.5,-22.5])K.box(51,z,5.6,2.4,0.7,0,'#5a5a5a',true,true);for(let i=0;i<18;i++)K.box(48.6+R(0,4.8),R(0,1)<0.5?-31.5:-22.5,R(0.4,0.7),R(0.3,0.5),0.5,[0.05,0.85,1.65][i%3],pick(crate));
+ K.box(53.4,-27,0.9,1.0,1.8,0,'#5a5a5a',true);
+ M10.box=new THREE.Group();add(bx(0.55,0.32,0.4),mat('#d4b070'),0,0.16,0,M10.box);add(bx(0.4,0.14,0.02),basic('#2a5aa8'),0,0.2,0.205,M10.box);M10.box.position.set(MK.ox+53.3,1.0,MK.oz-27);M10.box.rotation.y=-PI/2;mkG.add(M10.box);
  // ตลาดเจ้าพระยา: a long open-front market hall across the road from the shop
  {const roofM=mat('#9a9c98'),pil='#8a8c88';K.plane(-24,-6,-50,-8,0.02,'#5e5a52');K.plane(-6,-4.5,-52,-6,0.018,'#8a6a5a');
   K.box(-24,-29,0.3,4.4,42,0,wallMat('#a8a49a'),true,true);K.box(-15,-50,18,4.4,0.3,0,wallMat('#a8a49a'),true,true);K.box(-15,-8,18,4.4,0.3,0,wallMat('#a8a49a'),true,true);
@@ -2272,16 +2277,23 @@ const M10={got:false,done:false,box:null};
   for(const[y,dx]of[[8.25,-0.7],[8.25,0.7],[7.6,0]]){K.box(-5.0+dx,-30,0.03,0.03,80,y,'#1a1a1a')}
   K.box(-18,-58,24,8,12,0,wallMat('#c8c8c2'),true,true);K.sign(-5.94,6.6,-58,PI/2,'ตลาดเจ้าพระยา','#c8c8c2','#b0281e',8,1.1,60)}
  // the dead: heads smashed, left where they fell all around the market
- for(let i=0;i<28;i++){const x=R(-11,3.8),z=R(-62,12);if(x>0.6&&z>-31)continue;if(x>-7.4&&x<-7&&true)continue;const c=K.corpse(x,z,R(-PI,PI),true);const hp=carW(c.head,0,0,0);const b=blood(hp.x,hp.z,R(0.5,0.8));mkG.attach(b);b.material=basic('#2a0604',{transparent:true,opacity:0.9,depthWrite:false});c.head.scale.set(1.1,0.55,1.15)}
+ const goreM=['#5a0806','#3a0403','#7a1410','#c48888','#9a5a50'].map(c=>mat(c,{shininess:60})),poolM=basic('#6e0c0a',{transparent:true,opacity:0.93,depthWrite:false}),sprM=basic('#861612',{transparent:true,opacity:0.88,depthWrite:false});
+ for(let i=0;i<28;i++){const x=R(-11,3.8),z=R(-62,12);if(x>0.6&&z>-31)continue;if(x>-7.4&&x<-7)continue;const c=K.corpse(x,z,R(-PI,PI),true);
+  // head smashed flat: squashed skull, pulp on top, pieces and a wide pool around it
+  c.head.scale.set(1.7,1.25,0.16);add(bx(0.34,0.34,0.5),goreM[0],0,0.02,0.2,c.head);add(bx(0.14,0.13,0.5),goreM[3],R(-0.07,0.07),0.07,0.4,c.head);add(bx(0.1,0.1,0.5),goreM[3],R(-0.08,0.08),-0.06,0.42,c.head);add(bx(0.22,0.08,0.4),goreM[1],0.05,-0.13,0.3,c.head);
+  c.root.updateMatrixWorld(true);const hp=carW(c.head,0,0,0),skM=c.head.children[0].material;for(let k=0;k<4;k++){const a=R(0,PI*2),r=R(0.18,0.45),f=add(bx(R(0.06,0.11),0.03,R(0.05,0.09)),skM,hp.x+Math.cos(a)*r,0.05,hp.z+Math.sin(a)*r,mkG);f.rotation.y=R(0,PI)}
+  const b=blood(hp.x,hp.z,R(1.4,1.8));mkG.attach(b);b.material=poolM;b.position.y=0.03;c.gore=hp;
+  for(let k=0;k<3;k++){const s2=blood(hp.x+R(-0.8,0.8),hp.z+R(-0.8,0.8),R(0.3,0.55));mkG.attach(s2);s2.material=sprM;s2.position.y=0.034}
+  for(let k=0;k<6;k++){const a=R(0,PI*2),r=R(0.2,0.9),sz=R(0.05,0.13);const m=add(bx(sz,sz*0.6,sz*R(0.8,1.4)),goreM[k%goreM.length],hp.x+Math.cos(a)*r,0.03,hp.z+Math.sin(a)*r,mkG);m.rotation.y=R(0,PI)}}
  K.car(-2.6,-44,0.2,'#5a6a7a');K.car(2.4,-58,-0.15,'#d8d0c0');bags(1905.3,-38);bags(1897,-20)}
 colRot(1900+2.2,-27,1.9,4.3,0,false);
-const SPAWNS10=[[-12,-30,1,'wander'],[-2,-40,0,'wander'],[2.4,-48,PI,'idle'],[-1.5,-62,0.5,'wander'],[8.4,-29.4,-PI/2,'idle'],[12.6,-24.6,PI,'wander'],[14.8,-27.6,PI/2,'idle'],[18.4,-26.4,-PI/2,'eat'],[21.6,-29.6,0,'idle'],[22.4,-24.2,PI,'wander'],[26.4,-27.2,PI/2,'idle'],[27.8,-24.4,-PI/2,'idle']];
-const inShop=(x,z)=>{const lx=x-MK.ox,lz=z-MK.oz;return lx>6.1&&lx<30&&lz>-32&&lz<-22};
+const SPAWNS10=[[-12,-30,1,'wander'],[-2,-40,0,'wander'],[2.4,-48,PI,'idle'],[-1.5,-62,0.5,'wander'],[8.4,-29.4,-PI/2,'idle'],[12.6,-24.6,PI,'wander'],[14.8,-27.6,PI/2,'idle'],[18.4,-26.4,-PI/2,'eat'],[21.6,-29.6,0,'idle'],[22.4,-24.2,PI,'wander'],[26.8,-26.4,PI/2,'idle'],[29.8,-23.8,-PI/2,'wander'],[33.4,-27.2,-PI/2,'idle'],[33.2,-30.5,0,'eat'],[37.2,-27.6,PI/2,'wander'],[40.4,-24.2,-PI/2,'idle'],[40.4,-30.5,PI,'idle'],[44,-26.8,-PI/2,'wander'],[46.6,-29.8,PI/2,'idle'],[50.4,-25.2,-PI/2,'idle'],[51.6,-29,PI,'idle']];
+const inShop=(x,z)=>{const lx=x-MK.ox,lz=z-MK.oz;return lx>6.1&&lx<54&&lz>-32&&lz<-22};
 let envK=0;
 function resetMkt(p){const on=p===10;mkG.visible=on;M10.got=false;M10.done=false;M10.box.visible=true;envK=0;if(!on)return;carAt(MK,2.2,-27,PI);putT(MK,jon,0.4,-24.2,0.6);jon.band.visible=true;jon.cut.visible=false;jon.bruise.visible=stats.choice==='tie';tae.knife.visible=true}
 function mktTarget(){if(M10.got)return null;return Math.hypot(P.x-M10.box.position.x,P.z-M10.box.position.z)<1.7?'box':null}
 function mktAct(){if(mktTarget()!=='box')return false;M10.got=true;M10.box.visible=false;P.inv.radio=1;if(AC)sfx.pick();pop('ได้กล่องวิทยุสื่อสาร!','#9fe0a0');
-  setObj('เอากล่องวิทยุสื่อสารกลับไปที่รถ');say([['เต้','เจอแล้ว! วิทยุสื่อสารทั้งกล่องเลย… รีบกลับไปที่รถ']]);WP=[[25.4,-24],[22.6,-24],[17.4,-27],[15,-27],[5.2,-25],[4.2,-24.6]].map(([x,z])=>[MK.ox+x,MK.oz+z]);wpI=0;renderBag();return true}
+  setObj('เอากล่องวิทยุสื่อสารกลับไปที่รถ');say([['เต้','เจอแล้ว! วิทยุสื่อสารทั้งกล่องเลย…'],['','ตึง! ตึง! เสียงกล่องในโกดังล้มระเนระนาด…'],['เต้','ซอมบี้กรูออกมาจากโกดังเพียบ! ต้องยิงฝ่าออกไป!']]);for(const[x,z]of[[28,-30.6],[33,-23.4],[37,-27],[41,-30.6],[44,-23.4],[30.5,-27]]){const o=spawnZ(MK.ox+x,MK.oz+z,PI/2,'idle');o.spd=R(2.3,2.8);alertZ(o)}if(AC)burst(0.5,400,0.8,0.6,'lowpass');WP=[[47,-27],[27.4,-27],[25.4,-24],[22.6,-24],[17.4,-27],[15,-27],[5.2,-25],[4.2,-24.6]].map(([x,z])=>[MK.ox+x,MK.oz+z]);wpI=0;renderBag();return true}
 function updMkt(dt){
   const ins=inShop(P.x,P.z);envK+=((ins?1:0)-envK)*Math.min(1,dt*3);const a=ENV.day,b=ENV.dayIn;
   scene.fog.color.setHex(a[0]).lerp(tmpC.setHex(b[0]),envK);scene.background.copy(scene.fog.color);scene.fog.density=L(a[1],b[1],envK);hemi.intensity=L(a[2],b[2],envK);moon.intensity=L(a[3],b[3],envK);
