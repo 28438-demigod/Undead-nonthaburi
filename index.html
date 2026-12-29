@@ -44,6 +44,8 @@ body.ride #joy,body.ride #bRun,body.ride #bCrouch,body.ride #bSwap,body.ride #bM
 #mark:before{content:'';display:block;width:20px;height:20px;margin:0 auto 4px;border:3px solid var(--acc);box-shadow:0 0 8px #000a,inset 0 0 6px #000a;animation:pl 1.4s ease-in-out infinite}
 @keyframes pl{50%{transform:scale(1.25)}}@media(prefers-reduced-motion:reduce){#mark:before{animation:none}}
 #hint{position:absolute;left:14px;bottom:12px;font-size:13px;opacity:.7;line-height:1.6;max-width:60vw}
+#hud .shout{position:absolute;transform:translate(-50%,-100%);background:#000c;color:#ffd27a;font-size:13px;font-weight:700;padding:2px 9px;border-radius:9px;border:1px solid #ffd27a55;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;z-index:3}
+body.tch #hud .shout{font-size:11px}
 #hm{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;opacity:0;pointer-events:none;transition:opacity .1s,transform .1s}#hm i{position:absolute;width:9px;height:2.5px;background:#fff;box-shadow:0 0 3px #000a;border-radius:1px}#hm i:nth-child(1){left:0;top:4px;transform:rotate(45deg)}#hm i:nth-child(2){right:0;top:4px;transform:rotate(-45deg)}#hm i:nth-child(3){left:0;bottom:4px;transform:rotate(-45deg)}#hm i:nth-child(4){right:0;bottom:4px;transform:rotate(45deg)}#hm.kill,#hm.hd{transform:scale(1.4)}#hm.kill i{background:#ff3a2a}#hm.hd i{background:#ffd23a}
 #xh{position:absolute;left:50%;top:50%;width:0;height:0;--g:8px;--c:#fff}
 #xh i{position:absolute;background:var(--c);box-shadow:0 0 2px #000}
@@ -841,7 +843,7 @@ function key(px,py,pz,tx,ty,tz,i,ang){flash.position.set(px,py,pz);flash.target.
 let state='title',yaw=0,pitch=0,shake=0,tNow=0,roll=0;
 const P={};const stats={};let TR=[],wpI=0;
 let WP=WP1,part=1;
-function resetGame(p=1,keep=false){fxClearHoles();{const h=$('#deadH');if(h)h.textContent='เต้ไม่รอด…'}
+function resetGame(p=1,keep=false){jmPark();aiReset();fxClearHoles();{const h=$('#deadH');if(h)h.textContent='เต้ไม่รอด…'}
   part=p;const am=keep?[P.ammo,P.res]:[7,7],hp0=keep&&P.hp>0?P.hp:100,st0=keep&&P.st>0?P.st:100,inv0=keep&&P.inv?P.inv:{lays:0,noodle:0,water:0,band:0,para:0},mol0=p===2?3:keep?P.mol||0:0;
   Object.assign(P,{x:0,z:1.5,rot:PI,hp:hp0,st:st0,crouch:false,run:false,moving:false,atkT:0,atkCd:0,gunCd:0,ammo:am[0],res:am[1],reload:0,flash:true,hitPend:null,stepT:0,safe:0,dead:false,wep:'knife',aim:false,eye:1.55,ph:0,recoil:0,swap:0,mol:mol0,inv:inv0,carry:false,placeT:0,molCd:0,throwT:0,fireT:0});
   if(!keep)Object.assign(stats,{kills:0,stealth:0,shots:0,heads:0,mols:0,time:0,loot:0,fence:0});
@@ -911,7 +913,7 @@ function show(id){if(id)closeBag();for(const s of['title','pause','dead','end'])
 let cut=null;
 const capEl=$('#cap'),cardEl=$('#card');
 function xfade(d=0.45){const e=$('#xf');if(!e)return;e.style.transition='none';e.style.opacity=1;void e.offsetWidth;e.style.transition='opacity '+d+'s ease-out';e.style.opacity=0}
-function playCut(shots,onEnd){closeBag();xfade(0.4);$('#cineFade').style.opacity=0;$('#cineFade').style.background='#000';cut={shots,i:-1,t:0,onEnd,li:-1};state='cut';exitLockSoft();show(null);$('#hud').classList.add('hide');$('#touch').classList.add('hide');$('#cine').classList.remove('hide');vm.visible=false;dash.visible=false;camera.fov=45;camera.updateProjectionMatrix();nextShot()}
+function playCut(shots,onEnd){jmPark();aiHush();closeBag();xfade(0.4);$('#cineFade').style.opacity=0;$('#cineFade').style.background='#000';cut={shots,i:-1,t:0,onEnd,li:-1};state='cut';exitLockSoft();show(null);$('#hud').classList.add('hide');$('#touch').classList.add('hide');$('#cine').classList.remove('hide');vm.visible=false;dash.visible=false;camera.fov=45;camera.updateProjectionMatrix();nextShot()}
 function nextShot(){const c=cut;c.i++;c.t=0;c.li=-1;capEl.textContent='';capEl.style.opacity=0;if(c.i>=c.shots.length)return endCut();const s=c.shots[c.i];setEnv(ENV[s.env||'night']);cardEl.textContent=s.card||'';cardEl.classList.toggle('hide',!s.card);s.enter&&s.enter()}
 function endCut(){const c=cut;if(!c)return;cut=null;xfade(0.45);$('#cine').classList.add('hide');cardEl.classList.add('hide');setEnv(part===16?ENV.office:part>=14?ENV.eve:part===3?ENV.shop:part>=9?ENV.day:part===8?ENV.hotel:part>=6?ENV.drive:ENV.night);flashL.intensity=0;camFl.forEach(f=>f.visible=false);c.onEnd()}
 function updCut(dt){const c=cut,s=c.shots[c.i];c.t+=dt;const k=Math.min(1,c.t/s.dur);s.upd&&s.upd(k,c.t,dt);
@@ -2517,6 +2519,69 @@ function updBlobs(){let i=0;for(const z of Z){if(i>=40)break;if(z.dead||!z.h||!z
     if(!b){b=new THREE.Mesh(blobG,blobM);b.userData.dec=1;b.renderOrder=1;scene.add(b);BLOB.push(b)}
     const r=z.h.root.position,s=0.9*(z.sc||1);b.position.set(r.x,r.y+0.025,r.z);b.scale.set(s,1,s);b.visible=true;i++}
   for(;i<BLOB.length;i++)BLOB[i].visible=false}
+/* ---------- Jon fights: he runs at whatever is coming for Tae and cuts it down with his long knife ----------
+   follow parts (hotel, caught in the sneak): he leaves the line, fights, and carries on from where he stands.
+   guard parts (market, convoy road, warehouse yard / office): he leaves his spot to fight close threats, then walks back. */
+const JM={ign:new Map(),best:1e9,prog:0,ghost:false,st:'idle',x:0,z:0,ax:0,az:0,tg:null,cd:0,sw:0,hit:false,ph:0,lost:0,scan:0,react:0,say:-9,pm:false,pg:false,back:0};
+function jmCfg(){if(state!=='play'||P.dead||!jon.root.visible)return null;
+  if(part===8)return{mode:'follow',lea:14};
+  if(part===10)return{mode:'guard',lea:10};
+  if(part===13)return{mode:'guard',lea:10};
+  if(part===15||part===16)return{mode:'guard',lea:part===16?7:11};
+  if(part===17&&SNK.caught)return{mode:'follow',lea:16};
+  return null}
+function jmOk(z,c){if(!z||z.dead||z.boss||z.cover||!z.h.root.visible||z.wait>0)return false;
+  const dT=Math.hypot(z.x-P.x,z.z-P.z),dJ=Math.hypot(z.x-JM.x,z.z-JM.z);
+  if(!(z.state==='chase'||dT<2.4))return false;// never wakes a zombie or a guard Tae is sneaking past
+  if(c.mode==='guard'&&Math.hypot(z.x-JM.ax,z.z-JM.az)>c.lea)return false;
+  if((JM.ign.get(z)||0)>tNow)return false;
+  // only what threatens Tae, or comes at Jon: zombies near Tae, knife-men rushing him, gunmen who walk right up; Tae still does the shooting
+  if(z.human?(z.kind==='knife'?dT>8&&dJ>5:dT>4&&dJ>6):dT>10&&dJ>4.5)return false;
+  return dJ<16}
+function jmPick(c){let best=null,bs=1e9;for(const z of Z){if(!jmOk(z,c))continue;const dT=Math.hypot(z.x-P.x,z.z-P.z),dJ=Math.hypot(z.x-JM.x,z.z-JM.z);
+    if(!losX(JM.x,JM.z,z.x,z.z))continue;const s=dT+dJ*0.6+(z.human&&z.kind!=='knife'?3:0);if(s<bs){bs=s;best=z}}return best}
+function jmGrab(c){const r=jon.root.position;JM.x=r.x;JM.z=r.z;if(JM.st==='idle'){JM.ax=r.x;JM.az=r.z;JM.pm=jon.mach.visible;JM.pg=jonGun.visible}}
+function jmLetGo(){JM.ghost=false;JM.best=1e9;JM.prog=0;JM.st='idle';JM.tg=null;jon.mach.visible=JM.pm;jonGun.visible=JM.pg;jon.torso.rotation.x=0}
+// a cutscene or a new part takes Jon back where his part put him
+function jmPark(){if(JM.st==='idle')return;if(JM.mode==='guard')jon.root.position.set(JM.ax,gY(JM.ax,JM.az),JM.az);jmLetGo()}
+function jmSync(){if(part===8){const n=HN[0];n.x=JM.x;n.z=JM.z}else if(part===17){SNK.jx=JM.x;SNK.jz=JM.z}}
+function jmLine(a){if(!subQ.length&&tNow-JM.say>9&&Math.random()<0.45){JM.say=tNow;say([['จอน',pick(a)]])}}
+function jmStrike(z){const dx=z.x-JM.x,dz=z.z-JM.z,d=Math.hypot(dx,dz)||1;
+  if(AC){sfx.knife();setTimeout(()=>{if(AC)sfx.hit()},60)}bleed(z.x,1.25,z.z,z.human?12:16);
+  z.stag=0.45;z.kx=dx/d*2.6;z.kz=dz/d*2.6;
+  if(z.human){relPeek(z);z.hp-=z.vest?30:36;if(z.hp<=0){killZ(z,false);jmLine(['ล้มไปหนึ่ง!','กูจัดการเอง!','อีกคน!'])}else if(z.kind!=='knife'){z.mode='pick'}}
+  else{z.hp-=z.armor?30:55;if(z.hp<=0){killZ(z,false);jmLine(['ตายซะ!','กูเก็บเอง เต้!','อีกตัว!'])}else alertZ(z)}}
+function jmUpd(dt){const c=jmCfg();if(!c){if(JM.st!=='idle')jmPark();return}JM.mode=c.mode;JM.cd-=dt;
+  if(JM.st==='idle'){JM.scan-=dt;if(JM.scan>0)return;JM.scan=0.25;jmGrab(c);const t=jmPick(c);if(!t)return;
+    JM.tg=t;JM.st='chase';JM.react=R(0.2,0.45);JM.lost=0;JM.best=1e9;JM.prog=0;JM.ghost=false;jon.mach.visible=true;jonGun.visible=false;
+    if(Math.hypot(t.x-P.x,t.z-P.z)<3)jmLine(['ระวังข้างหลังมึงเต้!','กูช่วย!','หลบไป เต้!']);}
+  if(ALLY.on){ALLY.aim=0;ALLY.post=0;ALLY.t=Math.max(ALLY.t,0.5)}// his gun waits while he fights up close
+  const h=jon;let mv=0,vx=0,vz=0;
+  if(JM.st==='chase'){const z=JM.tg;
+    if(jmOk(z,c))JM.lost=losX(JM.x,JM.z,z.x,z.z)?0:JM.lost+dt;
+    if(!jmOk(z,c)||JM.lost>1.2){const nt=jmPick(c);JM.best=1e9;JM.prog=0;if(nt){JM.tg=nt;JM.lost=0}else{JM.st=c.mode==='guard'?'back':'done'}}
+    else{const dx=z.x-JM.x,dz=z.z-JM.z,d=Math.hypot(dx,dz);h.root.rotation.y=Math.atan2(dx,dz);
+      if(JM.react>0)JM.react-=dt;
+      else if(d>1.15){mv=Math.min(4.8,d*4);vx=dx/d;vz=dz/d;
+        // no closer for a while (a desk or a car in the way): give this one up and look again
+        if(d<JM.best-0.3){JM.best=d;JM.prog=0}else if((JM.prog+=dt)>1.6){JM.ign.set(z,tNow+4);JM.best=1e9;JM.prog=0;const nt=jmPick(c);if(nt)JM.tg=nt;else JM.st=c.mode==='guard'?'back':'done'}}
+      else if(JM.cd<=0){JM.cd=1.0;JM.sw=0.34;JM.hit=false}}}
+  if(JM.st==='back'){const dx=JM.ax-JM.x,dz=JM.az-JM.z,d=Math.hypot(dx,dz);const t=jmPick(c);
+    if(t){JM.tg=t;JM.st='chase';JM.lost=0;JM.best=1e9;JM.prog=0;JM.ghost=false}else if(d<0.15){JM.x=JM.ax;JM.z=JM.az;jon.root.position.set(JM.x,gY(JM.x,JM.z),JM.z);jmLetGo();return}
+    else{mv=Math.min(3.4,d*4+0.5);vx=dx/d;vz=dz/d;h.root.rotation.y=Math.atan2(dx,dz);
+      // walking back but caught on something low: step over it rather than stand there
+      if(d<JM.best-0.2){JM.best=d;JM.prog=0}else if((JM.prog+=dt)>1.2)JM.ghost=true}}
+  if(JM.st==='done'){jmSync();jmLetGo();return}
+  if(mv>0){if(!JM.ghost&&inCol(JM.x+vx*0.6,JM.z+vz*0.6,0.25)){for(const a of[0.7,-0.7,1.4,-1.4]){const cs=Math.cos(a),sn=Math.sin(a),nx=vx*cs-vz*sn,nz=vx*sn+vz*cs;if(!inCol(JM.x+nx*0.6,JM.z+nz*0.6,0.25)){vx=nx;vz=nz;break}}}
+    JM.x+=vx*mv*dt;JM.z+=vz*mv*dt;JM.ph+=dt*mv*2.6}
+  if(!JM.ghost){const o={x:JM.x,z:JM.z};resolve(o,0.25);JM.x=o.x;JM.z=o.z}
+  {const dx=JM.x-P.x,dz=JM.z-P.z,d=Math.hypot(dx,dz)||0.01;if(d<0.65){JM.x=P.x+dx/d*0.65;JM.z=P.z+dz/d*0.65}}
+  h.root.position.set(JM.x,gY(JM.x,JM.z),JM.z);h.body.rotation.x=0;
+  pose(h,mv>0?{ph:JM.ph,amp:mv>2?0.85:0.5,lean:mv>2?0.25:0.08}:{c:0.12});
+  if(JM.sw>0){JM.sw-=dt;const k=1-JM.sw/0.34;h.armR.rotation.x=-2.7+k*2.6;h.armR.rotation.z=-0.2;h.torso.rotation.x=0.15+k*0.25;
+    if(!JM.hit&&k>0.45){JM.hit=true;const z=JM.tg;if(z&&!z.dead&&Math.hypot(z.x-JM.x,z.z-JM.z)<1.7)jmStrike(z)}}
+  else{h.armR.rotation.x=mv>0?-0.9:-1.25;h.armR.rotation.z=0;h.torso.rotation.x=0}
+  jmSync()}
 /* ---------- the survivor shelter (cutscenes only) ---------- */
 const qG=new THREE.Group();scene.add(qG);const QK=kit(1600,0,qG);
 let qGate=[];
@@ -2711,7 +2776,7 @@ function buildCover(p){COVER.length=0;LC=[];const b=coverBounds(p);if(!b)return;
   for(const c of LC){if(c[4])continue;const w=c[1]-c[0],d=c[3]-c[2];if(w<0.5||d<0.5||w>9||d>9)continue;const cx=(c[0]+c[1])/2,cz=(c[2]+c[3])/2;if(cx<b[0]||cx>b[1]||cz<b[2]||cz>b[3])continue;
     for(const[x,z]of[[c[0]-0.5,cz],[c[1]+0.5,cz],[cx,c[2]-0.5],[cx,c[3]+0.5],[c[0]-0.45,c[2]-0.45],[c[1]+0.45,c[2]-0.45],[c[0]-0.45,c[3]+0.45],[c[1]+0.45,c[3]+0.45]])
       if(x>b[0]&&x<b[1]&&z>b[2]&&z<b[3]&&!inColL(x,z,0.3))COVER.push({x,z,by:null})}}
-function pickCover(z){const tx=z.los?P.x:z.lx,tz=z.los?P.z:z.lz,lo=z.boss?4.5:6,want=z.boss?9:12,cand=[];
+function pickCover(z){const tx=z.los?P.x:z.lx,tz=z.los?P.z:z.lz,lo=z.boss?4.5:z.hurtRun?9:6,want=z.boss?9:z.hurtRun?17:12,cand=[];
   for(const c of COVER){if(c.by&&c.by!==z&&!c.by.dead)continue;const dp=Math.hypot(c.x-tx,c.z-tz),de=Math.hypot(c.x-z.x,c.z-z.z);if(dp<lo||dp>22||de>16)continue;cand.push([de+Math.abs(dp-want)*0.6+rnd()*2.5,c])}
   cand.sort((a,b)=>a[0]-b[0]);for(let i=0;i<cand.length&&i<12;i++){const c=cand[i][1];if(lowL(c.x,c.z,tx,tz,1.9)&&losL(c.x,c.z,tx,tz))return c}return null}
 let PEEK=0;const peekMax=()=>part===16?2:3;
@@ -2757,14 +2822,14 @@ function updHuman(z,dt,dx,dz,d){const h=z.h;
   if(z.state!=='chase')return updGuard(z,dt,dx,dz,d);
   z.losT-=dt;if(z.losT<=0){z.los=d<40&&losX(z.x,z.z,P.x,P.z);z.losT=0.15+rnd()*0.1}
   if(z.los){z.lx=P.x;z.lz=P.z;z.nolos=0}else z.nolos+=dt;
-  let mvx=0,mvz=0,spd=0,fm=false;const face=Math.atan2(dx,dz),gun=z.kind!=='knife';
+  let mvx=0,mvz=0,spd=0,fm=false;const face=Math.atan2(dx,dz),gun=z.kind!=='knife';if(!P.dead&&!(z.wait>0))aiMan(z,d,dt);
   if(z.stag>0){z.stag-=dt;z.x+=z.kx*dt;z.z+=z.kz*dt;z.kx*=0.85;z.kz*=0.85;if(z.pk){relPeek(z);z.duck=!!z.cp;z.tm=R(0.8,1.4)}}
   else if(!P.dead){
     if(z.wait>0){relPeek(z);z.duck=false;z.wait-=dt;if(z.hp<z.hp0||d<5)z.wait=0;if(d>3){const[nx,nz]=z.los?[dx/d,dz/d]:navTo(z,z.lx,z.lz);spd=1.3;mvx=nx;mvz=nz;fm=true}}
     else if(!gun){z.duck=false;if(d<1.25){z.rot+=angDiff(z.rot,face)*Math.min(1,dt*10);z.atk-=dt;if(z.atk<=0){z.atk=1.3;z.atkA=0.4;setTimeout(()=>{if(!z.dead&&state==='play'&&Math.hypot(P.x-z.x,P.z-z.z)<1.6)hurt(10)},200)}}
       else{const[nx,nz]=z.los?[dx/d,dz/d]:navTo(z,z.lx,z.lz);let wx=nx,wz=nz;
         if(z.los&&d>3.5){const w=Math.sin(tNow*2.6+z.wph)*0.35;wx=nx-nz*w;wz=nz+nx*w;const l=Math.hypot(wx,wz)||1;wx/=l;wz/=l;if(inCol(z.x+wx*0.7,z.z+wz*0.7,0.28)){wx=nx;wz=nz}}
-        spd=z.spd;mvx=wx;mvz=wz;fm=true}}
+        spd=z.spd*(AIR.rush>0?1.35:1);mvx=wx;mvz=wz;fm=true}}
     else if(z.ride){// on the ride: stays put, ducks if something low is next to him
       z.cp=lowL(z.x,z.z,P.x,P.z,1.6)?1:null;if(z.mode!=='hold'){z.mode='hold';z.tm=R(0.2,1.6)}gunCycle(z,dt,d,36)}
     else{
@@ -2781,6 +2846,7 @@ function updHuman(z,dt,dx,dz,d){const h=z.h;
       else if(z.mode==='hold'){z.hold+=dt;
         if(!z.pk){z.reT-=dt;if(z.reT<=0){z.reT=0.5;if((z.cp&&!lowL(z.x,z.z,z.los?P.x:z.lx,z.los?P.z:z.lz,1.9))||d<4||d>30||z.nolos>2.5)z.mode='pick'}}
         if(z.mode==='hold')gunCycle(z,dt,d,34)}}}
+  if(z.dodge>0&&!(z.stag>0)){z.dodge-=dt;relPeek(z);mvx=z.dvx;mvz=z.dvz;spd=4.2;fm=false}
   z.avT-=dt;if(spd>0&&inCol(z.x+mvx*0.7,z.z+mvz*0.7,0.28)){if(z.avT<=0)z.av=rnd()<0.5?1:-1;z.avT=1.2;for(const a of[0.8,1.5,2.2]){const c=Math.cos(a*z.av),sn=Math.sin(a*z.av),nx=mvx*c-mvz*sn,nz=mvx*sn+mvz*c;if(!inCol(z.x+nx*0.7,z.z+nz*0.7,0.28)){mvx=nx;mvz=nz;break}}}
   if(spd>0){z.x+=mvx*spd*dt;z.z+=mvz*spd*dt}
   z.rot+=angDiff(z.rot,fm&&spd>0?Math.atan2(mvx,mvz):face)*Math.min(1,dt*(fm?8:10));
@@ -2819,6 +2885,50 @@ function updGuard(z,dt,dx,dz,d){const h=z.h;
   resolve(z,0.3);h.root.position.set(z.x,gY(z.x,z.z),z.z);h.root.rotation.y=z.rot;z.ph+=dt*(spd>0?spd*2.6:0.6);
   pose(h,{ph:z.ph,amp:spd>0?0.45:0.03,lean:0.04});if(z.kind!=='knife'){h.armR.rotation.x=-0.45;h.armL.rotation.x=-0.2}if(z.smoke&&!spd)h.armL.rotation.x=-1.9+Math.sin(tNow*0.7)*0.15;
   z.mk.material=qMat;z.mk.visible=z.sus>0.15;if(h.flM)h.flM.visible=false}
+/* ---------- smarter gunmen: they talk to each other, rush Tae while he reloads, send one man round the side
+   when Tae sits tight behind cover, duck or sidestep when he aims at them, flinch from near misses, and fall back when hurt ---------- */
+const AIR={rush:0,flT:0,cov:0,shT:-9,lastShot:-9,wasRl:false,seen:new Set()};
+const SH=[];function shEl(){if(!SH.length){const hud=$('#hud');for(let i=0;i<3;i++){const e=document.createElement('div');e.className='shout';hud.append(e);SH.push({e,z:null,t:0})}}return SH}
+function shout(z,txt,force){if(!z||z.dead)return;if(!force&&tNow-AIR.shT<2.2)return;if(tNow-(z.shT||-9)<5)return;AIR.shT=tNow;z.shT=tNow;
+  const s=shEl().reduce((a,b)=>a.t<b.t?a:b);s.z=z;s.t=1.8;s.e.textContent=txt;s.e.style.opacity=1}
+const _sv=new THREE.Vector3();
+function updShouts(dt){for(const s of SH){if(s.t<=0)continue;s.t-=dt;const z=s.z;if(s.t<=0||!z||z.dead){s.t=0;s.e.style.opacity=0;continue}
+  _sv.set(z.x,gY(z.x,z.z)+2.15,z.z).project(camera);if(_sv.z>1||Math.abs(_sv.x)>1.1||Math.abs(_sv.y)>1.1){s.e.style.opacity=0;continue}
+  s.e.style.left=((_sv.x+1)/2*innerWidth).toFixed(0)+'px';s.e.style.top=((1-_sv.y)/2*innerHeight).toFixed(0)+'px';s.e.style.opacity=s.t<0.3?s.t/0.3:1}}
+function aimAt(z){const fx=-Math.sin(yaw),fz=-Math.cos(yaw),dx=z.x-P.x,dz=z.z-P.z,d=Math.hypot(dx,dz)||1;return Math.acos(clamp((fx*dx+fz*dz)/d,-1,1))}
+// Tae fired: whoever the bullet whizzed past flinches
+function aiHeard(h){AIR.lastShot=tNow;camera.getWorldDirection(_sv);const o=camera.position;
+  for(const z of Z){if(z.dead||!z.human||z.boss||z.kind==='knife'||z.state!=='chase'||(h&&h.z===z))continue;const dx=z.x-o.x,dz=z.z-o.z,t=dx*_sv.x+dz*_sv.z;if(t<1||t>35)continue;
+    const px=o.x+_sv.x*t,pz=o.z+_sv.z*t,m=Math.hypot(z.x-px,z.z-pz);if(m>1.5)continue;
+    if(z.pk&&z.cp){relPeek(z);z.duck=true;z.tm=R(0.9,1.5)}else if(!z.cp&&!(z.dodge>0)&&rnd()<0.3)aiDodge(z);
+    if(rnd()<0.4)shout(z,pick(['เกือบโดน!','มันยิงมาแล้ว! หมอบ!','ระวัง!']))}}
+function aiDodge(z){const dx=z.x-P.x,dz=z.z-P.z,d=Math.hypot(dx,dz)||1;let s=rnd()<0.5?1:-1;
+  for(let k=0;k<2;k++,s=-s){const vx=-dz/d*s,vz=dx/d*s;if(!inCol(z.x+vx*1.4,z.z+vz*1.4,0.4)&&fightIn(z.x+vx*1.4,z.z+vz*1.4)){z.dodge=0.42;z.dvx=vx;z.dvz=vz;return true}}return false}
+// called by each gunman every frame: react to being aimed at, fall back when badly hurt
+function aiMan(z,d,dt){if(z.boss||z.kind==='knife'||z.ride)return;z.dgC=(z.dgC||0)-dt;
+  if(z.dgC<=0&&d>5&&z.los&&(P.aim||tNow-AIR.lastShot<0.7)&&aimAt(z)<0.07){z.dgC=R(4.5,7);
+    if(rnd()<0.35){if(z.pk&&z.cp){relPeek(z);z.duck=true;z.tm=R(0.8,1.3);shout(z,'หลบ! มันเล็งอยู่!')}else if(!z.cp&&aiDodge(z))shout(z,'มันเล็งมาทางนี้!')}}
+  if(!z.hurtRun&&z.hp<z.hp0*0.5&&z.hp>0){z.hurtRun=1;z.mode='pick';relPeek(z);shout(z,pick(['โอ๊ย! ถอยก่อน!','กูโดนแล้ว! คุ้มกันที!']),true)}}
+// once a frame: call-outs, the rush while Tae reloads, and the flanker
+function aiDir(dt){if(!coverBounds(part)||part===14)return;updShouts(dt);
+  const men=Z.filter(z=>!z.dead&&z.human&&z.state==='chase'&&!z.cover&&!(z.wait>0));if(!men.length)return;
+  for(const z of men)if(!AIR.seen.has(z)&&z.los){AIR.seen.add(z);if(rnd()<0.6)shout(z,pick(['เจอแล้ว! อยู่นั่น!','มันอยู่ตรงนั้น!','ยิงมัน!']))}
+  for(const z of Z)if(z.dead&&z.human&&!z.deadSeen){z.deadSeen=1;const w=men.find(o=>Math.hypot(o.x-z.x,o.z-z.z)<16);if(w&&rnd()<0.6)shout(w,pick(['มันยิงพวกเราล้มไปคนนึงแล้ว!','ระวัง! มันแม่น!','เชี่ย! ล้มไปอีกคน!']))}
+  // reload: the nearest one shouts and they all push
+  const rl=P.reload>0;if(rl&&!AIR.wasRl){const z=men.filter(z=>z.los).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(z){AIR.rush=1.2;shout(z,'มันรีโหลด! บุกเลย!',true)}}AIR.wasRl=rl;
+  if(AIR.rush>0){AIR.rush-=dt;for(const z of men){if(z.kind==='knife')continue;if(z.mode==='hold'&&!z.pk&&z.tm>0.2)z.tm=0.2}}
+  // Tae dug in behind something low: send one man round the side
+  const covered=P.crouch&&men.some(z=>z.kind!=='knife'&&lowCover(P.x,P.z,z.x,z.z,1.9));AIR.cov=covered?AIR.cov+dt:0;AIR.flT-=dt;
+  if(AIR.cov>3.5&&AIR.flT<=0&&!men.some(z=>z.flank)){AIR.flT=7;
+    const c=men.filter(z=>z.kind!=='knife'&&!z.boss&&!z.hurtRun&&(z.mode==='hold'||z.mode==='pick')).map(z=>[Math.hypot(z.x-P.x,z.z-P.z),z]).filter(a=>a[0]>6&&a[0]<24).sort((a,b)=>a[0]-b[0]);
+    for(const[d0,z]of c){const b=Math.atan2(z.x-P.x,z.z-P.z),s0=rnd()<0.5?1:-1;let ok=null;
+      for(const s of[s0,-s0])for(const a of[1.2,1.6,0.9])for(const r of[9,11,7]){if(ok)break;const ang=b+s*a,tx=P.x+Math.sin(ang)*r,tz=P.z+Math.cos(ang)*r;
+        if(inCol(tx,tz,0.45)||!fightIn(tx,tz)||!losX(tx,tz,P.x,P.z)||lowCover(P.x,P.z,tx,tz,1.9))continue;if(!hasLOS(z.x,z.z,tx,tz)&&Math.hypot(tx-z.x,tz-z.z)>9)continue;ok=[tx,tz]}
+      if(ok){AIR.flT=10;if(z.cp&&z.cp.by===z)z.cp.by=null;z.cp=null;relPeek(z);z.flank=1;z.mode='go';z.gx=ok[0];z.gz=ok[1];z.tm=6;z.push=0;
+        shout(z,pick(['อ้อมไปข้าง ๆ มัน!','กูอ้อมไปทางขวา คุ้มกันที!','ล้อมมันไว้!']),true);break}}}
+  for(const z of men)if(z.flank&&z.mode!=='go')z.flank=0}
+function aiHush(){for(const s of SH){s.t=0;s.z=null;s.e.style.opacity=0}}
+function aiReset(){Object.assign(AIR,{rush:0,flT:0,cov:0,shT:-9,lastShot:-9,wasRl:false});AIR.seen.clear();for(const s of SH){s.t=0;s.z=null;s.e.style.opacity=0}}
 
 /* the shelter in the evening (parts 11 and 12) */
 colRot(1600-7,13.5,1.9,4.3,PI/2,false);
@@ -3308,14 +3418,14 @@ function resumePlay(){state='play';show(null);vm.visible=true;tae.root.visible=f
 /* Jon fights next to Tae (the ram route): ducks behind cover, stands up now and then to shoot one of them */
 const ALLY={on:false,x:0,z:0,ry:0,t:2,aim:0,post:0,tg:null,fl:0};
 function allyOn(x,z,ry){Object.assign(ALLY,{on:true,x,z,ry,t:R(2,3),aim:0,post:0,tg:null,fl:0});jon.root.visible=true;jon.mach.visible=false;jonGun.visible=true;jon.body.rotation.x=0}
-function allyTarget(){let best=null,bd=1e9;for(const z of Z){if(z.dead||z.boss||z.cover||z.wait>0||z.state!=='chase')continue;const d=Math.hypot(z.x-ALLY.x,z.z-ALLY.z);if(d>26||d>bd)continue;if(!hasLOS(ALLY.x,ALLY.z,z.x,z.z))continue;if(z.duck&&lowCover(z.x,z.z,ALLY.x,ALLY.z,1.9))continue;bd=d;best=z}return best}
+function allyTarget(){let best=null,bd=1e9;for(const z of Z){if(z.dead||z.boss||z.cover||z.wait>0||z.state!=='chase')continue;const d=Math.hypot(z.x-ALLY.x,z.z-ALLY.z);if(d>26||d>bd)continue;if(!losX(ALLY.x,ALLY.z,z.x,z.z))continue;if(z.duck&&lowCover(z.x,z.z,ALLY.x,ALLY.z,1.9))continue;bd=d;best=z}return best}
 function allyFire(z){ALLY.fl=0.07;const d=Math.hypot(z.x-ALLY.x,z.z-ALLY.z),rel=angDiff(P.rot,Math.atan2(ALLY.x-P.x,ALLY.z-P.z));if(AC){burst(0.08,2400,0.6,0.7,'bandpass',-Math.sin(rel)*0.7);burst(0.4,1000,0.5,0.6,'lowpass')}
   jonGun.fl.getWorldPosition(_tv);const hit=Math.random()<clamp(0.5-d*0.012,0.25,0.45);_tv2.set(z.x+(hit?0:R(-0.9,0.9)),gY(z.x,z.z)+(hit?1.25:R(1.5,2.2)),z.z+(hit?0:R(-0.9,0.9)));tracer(_tv,_tv2);
   if(hit){bleed(z.x,1.2,z.z,10);sfx.hit();z.hp-=60;z.stag=0.35;if(z.hp<=0){killZ(z,false);if(rnd()<0.6)say([['จอน',pick(['ล้มไปหนึ่ง!','โดนแล้ว!','เก็บได้อีกคน!'])]])}}}
 function updAlly(dt){if(!ALLY.on)return;const h=jon;let stand=false;h.root.visible=true;h.root.position.set(ALLY.x,0,ALLY.z);
   if(ALLY.aim>0){const z=ALLY.tg;if(!z||z.dead)ALLY.aim=0;else{stand=true;h.root.rotation.y=Math.atan2(z.x-ALLY.x,z.z-ALLY.z);ALLY.aim-=dt;if(ALLY.aim<=0){allyFire(z);ALLY.post=0.4}}}
   else if(ALLY.post>0){ALLY.post-=dt;stand=true}
-  else{ALLY.t-=dt;if(ALLY.t<=0){ALLY.t=R(2.2,3.6);const tg=allyTarget();if(tg){ALLY.tg=tg;ALLY.aim=0.5}}}
+  else{ALLY.t-=dt;if(ALLY.t<=0){ALLY.t=R(1.4,2.4);const tg=allyTarget();if(tg){ALLY.tg=tg;ALLY.aim=0.5}}}
   if(stand){pose(h,{});h.armR.rotation.x=-1.5;h.armL.rotation.x=-1.3;h.armL.rotation.z=0.45}else{pose(h,{c:0.72});h.root.rotation.y+=angDiff(h.root.rotation.y,ALLY.ry)*Math.min(1,dt*4);h.armR.rotation.x=-0.8}
   ALLY.fl-=dt;jonGun.fl.visible=ALLY.fl>0;
   const dx=P.x-ALLY.x,dz=P.z-ALLY.z,d=Math.hypot(dx,dz);if(d<0.6&&d>1e-4){P.x=ALLY.x+dx/d*0.6;P.z=ALLY.z+dz/d*0.6}}
@@ -3620,7 +3730,7 @@ function shoot(){if(P.gunCd>0||P.dead||P.reload>0||P.swap>0)return;
   if(P.ammo<=0){if(P.res>0)startReload();else{pop('กระสุนหมด!','#ff6a4a');sfx.click()}return}
   P.ammo--;P.gunCd=0.4;stats.shots++;sfx.gun();shake=0.18;P.recoil=1;pitch=Math.min(1.35,pitch+(P.aim?0.025:0.04));
   flashL.position.set(P.x+Math.sin(P.rot)*0.8,1.4,P.z+Math.cos(P.rot)*0.8);flashL.intensity=4;muzzle.visible=true;setTimeout(()=>muzzle.visible=false,50);
-  const h=rayZ();fxShot(h);
+  const h=rayZ();fxShot(h);aiHeard(h);
   if(h){const z=h.z;bleed(z.x,h.head?1.65:1.2,z.z,h.head?22:14);sfx.hit();
     if(z.boss){z.hp-=h.head?z.bh:z.bb;z.stag=0.2;if(h.head)stats.heads++;if(floorHit(z)){}else if(z.hp<=0)killZ(z,false);else if(z.bname==='เฮียหมี')armorPop(z,h.head&&z.hp<=150?'โดนหัว! อีกนัดเดียว!':'เฮียหมีอึดชะมัด! (ยิงหัว 2 นัด · ยิงตัว 5 นัด)');else armorPop(z,(h.head?'โดนหัว! ':'')+z.bname+' เหลือ: ยิงหัว '+Math.ceil((z.hp-(z.floor||0))/z.bh)+' · ยิงตัว '+Math.ceil((z.hp-(z.floor||0))/z.bb)+' นัด')}
     else if(z.vest&&!h.head){z.hp-=60;z.stag=0.15;if(z.hp<=0)killZ(z,false);else{alertZ(z);armorPop(z,'ชุดหนากันกระสุน! ยิงหัวดีกว่า')}}
@@ -3781,7 +3891,7 @@ let last=performance.now();
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(0.05,(now-last)/1000);last=now;tNow+=dt;
   if(part===6&&(state==='play'||state==='dying')){if(state==='play'){stats.time+=dt;for(const t of TR)if(!t.done&&t.c()){t.done=true;t.f()}updDrive(dt)}if(part===6&&state!=='cut'){updDriveCam(dt);updHUD();updSub(dt);updAudio(dt)}}
   else if(state==='play'||state==='dying'){
-    if(state==='play'){stats.time+=dt;updPlayer(dt);for(const t of TR)if(!t.done&&t.c()){t.done=true;t.f();if(state!=='play')break}if(part===3&&state==='play')updShop(dt);if(part===4&&state==='play')updFort(dt);if(part===5&&state==='play')updEsc(dt);if(part===8&&state==='play')updHotel(dt);if(part===9&&state==='play')updGas(dt);if(part===10&&state==='play')updMkt(dt);if((part===11||part===12)&&state==='play')updBase(dt);if(part===13&&state==='play')updRoad(dt);if(part===14&&state==='play')updRide(dt);if(part===15&&state==='play')updYard(dt);if(part===16&&state==='play')updRoom(dt);if(part===17&&state==='play')updSneak(dt)}else updPlayer(dt);
+    if(state==='play'){stats.time+=dt;updPlayer(dt);for(const t of TR)if(!t.done&&t.c()){t.done=true;t.f();if(state!=='play')break}if(part===3&&state==='play')updShop(dt);if(part===4&&state==='play')updFort(dt);if(part===5&&state==='play')updEsc(dt);if(part===8&&state==='play')updHotel(dt);if(part===9&&state==='play')updGas(dt);if(part===10&&state==='play')updMkt(dt);if((part===11||part===12)&&state==='play')updBase(dt);if(part===13&&state==='play')updRoad(dt);if(part===14&&state==='play')updRide(dt);if(part===15&&state==='play')updYard(dt);if(part===16&&state==='play')updRoom(dt);if(part===17&&state==='play')updSneak(dt);if(state==='play'){jmUpd(dt);aiDir(dt)}}else updPlayer(dt);
     if(state==='play'||state==='dying'){updMols(dt);updZombies(dt);updCamera(dt);updHUD();updSub(dt);updAudio(dt)}}
   else if(state==='cut'){if(cut)updCut(dt)}
   else if(state==='qte'){updQte(dt)}
